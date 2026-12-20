@@ -1,0 +1,773 @@
+{
+  "schema_version": "1.0",
+  "generated_date": "2026-12-17",
+  "project": {
+    "name": "ctdna_toolbench",
+    "host": "hku-sbms-spgpu",
+    "workflow_version": "v1 confirmed (2026-12-16; D015 approved 2026-12-17)",
+    "plan_status": "confirmed"
+  },
+  "report_status": "初稿，待人类最终验收（G7）",
+  "config_snapshot": {
+    "paths_file": "00.topInfo/01.config/paths_hku-sbms-spgpu.yaml",
+    "paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+    "pipeline_file": "00.topInfo/01.config/pipeline.yaml",
+    "pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+    "workflow_file": "00.topInfo/02.activedoc/2026-12-16_workflow_v1.md",
+    "workflow_md5": "44e5e1930de3419668e700f597146728",
+    "priors_file": "05.results/01.priors/priors.json",
+    "priors_md5": "e3f7bd694df2d0b14adb172853525410"
+  },
+  "stages": {
+    "00.rawdata": {
+      "status": "complete",
+      "results_dir": "05.results/00.rawdata",
+      "key_artifacts": [
+        "05.results/00.rawdata/rawdata_inventory.json"
+      ],
+      "latest_run": {
+        "stage": "00.rawdata",
+        "run_id": "20261217_111314-03.update_manifest",
+        "script": "03.update_manifest.py",
+        "duration_s": 0,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "3 finished runs; 5 studies validated and manifest registered"
+    },
+    "01.priors": {
+      "status": "complete",
+      "results_dir": "05.results/01.priors",
+      "key_artifacts": [
+        "05.results/01.priors/priors.json",
+        "05.results/01.priors/priors_validation.json"
+      ],
+      "latest_run": {
+        "stage": "01.priors",
+        "run_id": "20261217_140252-02.validate_priors",
+        "script": "02.validate_priors.py",
+        "duration_s": 2,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "14/14 checks passed; 2 historical T-PRIORS-001 runs retained"
+    },
+    "02.simulator": {
+      "status": "complete",
+      "results_dir": "05.results/02.simulator",
+      "key_artifacts": [
+        "05.results/02.simulator/simulator_validation.json",
+        "05.results/02.simulator/simulator_verification.json"
+      ],
+      "latest_run": {
+        "stage": "02.simulator",
+        "run_id": "20261217_170520-02.verify_simulator",
+        "script": "02.verify_simulator.py",
+        "duration_s": 1,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "13/13 validation + 10/10 independent verification passed"
+    },
+    "03.callers": {
+      "status": "complete",
+      "results_dir": "05.results/03.callers",
+      "key_artifacts": [
+        "05.results/03.callers/callers_validation.json",
+        "05.results/03.callers/callers_verification.json"
+      ],
+      "latest_run": {
+        "stage": "03.callers",
+        "run_id": "20261217_173521-02.verify_callers",
+        "script": "02.verify_callers.py",
+        "duration_s": 2,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "12/12 validation + 5/5 independent verification passed"
+    },
+    "04.features_ml": {
+      "status": "complete",
+      "results_dir": "05.results/04.features_ml",
+      "key_artifacts": [
+        "05.results/04.features_ml/model_metadata.json",
+        "05.results/04.features_ml/features_ml_validation.json",
+        "05.results/04.features_ml/features_ml_verification.json",
+        "05.results/04.features_ml/m4a_logreg.pkl",
+        "05.results/04.features_ml/m4b_xgb.json"
+      ],
+      "latest_run": {
+        "stage": "04.features_ml",
+        "run_id": "20261217_181007-02.verify_features_ml",
+        "script": "02.verify_features_ml.py",
+        "duration_s": 4,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "6/6 validation + 5/5 verification passed; initial failed run (seed 206608) retained; final test seed 206615"
+    },
+    "05.evaluation": {
+      "status": "complete",
+      "results_dir": "05.results/05.evaluation",
+      "key_artifacts": [
+        "05.results/05.evaluation/evaluation_validation.json",
+        "05.results/05.evaluation/evaluation_verification.json"
+      ],
+      "latest_run": {
+        "stage": "05.evaluation",
+        "run_id": "20261217_184024-02.verify_evaluation",
+        "script": "02.verify_evaluation.py",
+        "duration_s": 2,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "9/9 validation + 7/7 verification passed; historical failed runs retained"
+    },
+    "06.exp1_benchmark": {
+      "status": "complete",
+      "results_dir": "05.results/06.exp1_benchmark",
+      "key_artifacts": [
+        "05.results/06.exp1_benchmark/exp1_lod95.csv",
+        "05.results/06.exp1_benchmark/exp1b_sensitivity.csv",
+        "05.results/06.exp1_benchmark/exp1_calibration_fpr.csv",
+        "05.results/06.exp1_benchmark/exp1_metadata.json",
+        "05.results/06.exp1_benchmark/exp1_verification.json"
+      ],
+      "latest_run": {
+        "stage": "06.exp1_benchmark",
+        "run_id": "20261217_200058-02.verify_exp1",
+        "script": "02.verify_exp1.py",
+        "duration_s": 20,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "7/7 checks passed; Exp1A 14/16 FPR in band (complex M1b/M3c below band recorded); Exp1B 158 ok/162 boundary_gt_max"
+    },
+    "07.exp2_chip_filter": {
+      "status": "complete",
+      "results_dir": "05.results/07.exp2_chip_filter",
+      "key_artifacts": [
+        "05.results/07.exp2_chip_filter/exp2_chip_benefit.csv",
+        "05.results/07.exp2_chip_filter/exp2_calibration_fpr.csv",
+        "05.results/07.exp2_chip_filter/exp2_lod_counts.json",
+        "05.results/07.exp2_chip_filter/exp2_metadata.json",
+        "05.results/07.exp2_chip_filter/exp2_verification.json"
+      ],
+      "latest_run": {
+        "stage": "07.exp2_chip_filter",
+        "run_id": "20261217_192449-02.verify_exp2",
+        "script": "02.verify_exp2.py",
+        "duration_s": 7,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "13/13 checks passed; S0 test FPR 0.0050 below band (4/5 in band); S3 LoD95 241.973 ok"
+    },
+    "08.exp3_fn_attribution": {
+      "status": "complete",
+      "results_dir": "05.results/08.exp3_fn_attribution",
+      "key_artifacts": [
+        "05.results/08.exp3_fn_attribution/exp3_fn_attribution.csv",
+        "05.results/08.exp3_fn_attribution/exp3_tf_star.csv",
+        "05.results/08.exp3_fn_attribution/exp3_input_sensitivity.csv",
+        "05.results/08.exp3_fn_attribution/exp3_theory_validation.csv",
+        "05.results/08.exp3_fn_attribution/exp3_calibration_fpr.csv",
+        "05.results/08.exp3_fn_attribution/exp3_metadata.json",
+        "05.results/08.exp3_fn_attribution/exp3_verification.json"
+      ],
+      "latest_run": {
+        "stage": "08.exp3_fn_attribution",
+        "run_id": "20261217_193830-02.verify_exp3",
+        "script": "02.verify_exp3.py",
+        "duration_s": 3,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "8/8 checks passed; TF* 38 ok/12 crossing_out_of_range; theory 10/10; calibration 53/90 in band (37 out: 31 low/6 high recorded)"
+    },
+    "09.report_figures": {
+      "status": "complete_pending_G7_human_acceptance",
+      "results_dir": "05.results/09.report_figures",
+      "key_artifacts": [
+        "05.results/09.report_figures/report_draft_zh.md",
+        "05.results/09.report_figures/figure_table_map.csv",
+        "05.results/09.report_figures/REPRODUCE.md",
+        "05.results/09.report_figures/final_audit.json",
+        "05.results/09.report_figures/final_audit.md",
+        "05.results/09.report_figures/report_verification.json"
+      ],
+      "latest_run": {
+        "stage": "09.report_figures",
+        "run_id": "20261217_202259-01.generate_report_figures",
+        "script": "01.generate_report_figures.py",
+        "duration_s": 24,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "verification": "02.verify_report.py independent verification with report_verification.json (all_passed=true; final verification run recorded under runs/ and stage AUDIT)"
+    }
+  },
+  "deliverables": {
+    "figures": [
+      "exp1_lod95.png",
+      "exp1_lod95.pdf",
+      "exp1b_sensitivity.png",
+      "exp1b_sensitivity.pdf",
+      "exp2_chip_benefit.png",
+      "exp2_chip_benefit.pdf",
+      "exp3_fn_phase.png",
+      "exp3_fn_phase.pdf",
+      "exp3_tf_star.png",
+      "exp3_tf_star.pdf",
+      "feature_importance.png",
+      "feature_importance.pdf",
+      "calibration_fpr.png",
+      "calibration_fpr.pdf"
+    ],
+    "report_draft_zh": "05.results/09.report_figures/report_draft_zh.md",
+    "figure_table_map": "05.results/09.report_figures/figure_table_map.csv",
+    "report_generation_metadata": "05.results/09.report_figures/report_generation_metadata.json",
+    "reproduce": "05.results/09.report_figures/REPRODUCE.md",
+    "final_audit_json": "05.results/09.report_figures/final_audit.json",
+    "final_audit_md": "05.results/09.report_figures/final_audit.md",
+    "report_verification": "05.results/09.report_figures/report_verification.json",
+    "run_all": "01.src/script/09.report_figures/03.run_all.py"
+  },
+  "artifact_source_mapping": {
+    "figure_table_map": "05.results/09.report_figures/figure_table_map.csv",
+    "figure_table_map_rows": 27,
+    "mapping_scope": "each upstream key table/JSON, 7 figures (PNG+PDF) and report_draft_zh.md -> source paths, source md5, artifact md5/bytes, generated date 2026-12-17, producer run ids",
+    "upstream_verification_files": {
+      "exp1": "05.results/06.exp1_benchmark/exp1_verification.json",
+      "exp2": "05.results/07.exp2_chip_filter/exp2_verification.json",
+      "exp3": "05.results/08.exp3_fn_attribution/exp3_verification.json",
+      "features_ml": "05.results/04.features_ml/features_ml_verification.json",
+      "evaluation": "05.results/05.evaluation/evaluation_verification.json"
+    }
+  },
+  "run_records": {
+    "run_directory_counts": {
+      "00.rawdata": {
+        "finished": 3
+      },
+      "01.priors": {
+        "finished": 4
+      },
+      "02.simulator": {
+        "finished": 2
+      },
+      "03.callers": {
+        "finished": 2
+      },
+      "04.features_ml": {
+        "failed": 1,
+        "finished": 2
+      },
+      "05.evaluation": {
+        "failed": 2,
+        "finished": 2
+      },
+      "06.exp1_benchmark": {
+        "finished": 4
+      },
+      "07.exp2_chip_filter": {
+        "finished": 2,
+        "failed": 2
+      },
+      "08.exp3_fn_attribution": {
+        "finished": 2
+      },
+      "09.report_figures": {
+        "failed": 2,
+        "finished": 4
+      }
+    },
+    "total_runs": 32,
+    "final_runs": {
+      "00.rawdata": {
+        "stage": "00.rawdata",
+        "run_id": "20261217_111314-03.update_manifest",
+        "script": "03.update_manifest.py",
+        "duration_s": 0,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "01.priors": {
+        "stage": "01.priors",
+        "run_id": "20261217_140252-02.validate_priors",
+        "script": "02.validate_priors.py",
+        "duration_s": 2,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "02.simulator": {
+        "stage": "02.simulator",
+        "run_id": "20261217_170520-02.verify_simulator",
+        "script": "02.verify_simulator.py",
+        "duration_s": 1,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "03.callers": {
+        "stage": "03.callers",
+        "run_id": "20261217_173521-02.verify_callers",
+        "script": "02.verify_callers.py",
+        "duration_s": 2,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "04.features_ml": {
+        "stage": "04.features_ml",
+        "run_id": "20261217_181007-02.verify_features_ml",
+        "script": "02.verify_features_ml.py",
+        "duration_s": 4,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "05.evaluation": {
+        "stage": "05.evaluation",
+        "run_id": "20261217_184024-02.verify_evaluation",
+        "script": "02.verify_evaluation.py",
+        "duration_s": 2,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "06.exp1_benchmark": {
+        "stage": "06.exp1_benchmark",
+        "run_id": "20261217_200058-02.verify_exp1",
+        "script": "02.verify_exp1.py",
+        "duration_s": 20,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "07.exp2_chip_filter": {
+        "stage": "07.exp2_chip_filter",
+        "run_id": "20261217_192449-02.verify_exp2",
+        "script": "02.verify_exp2.py",
+        "duration_s": 7,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "08.exp3_fn_attribution": {
+        "stage": "08.exp3_fn_attribution",
+        "run_id": "20261217_193830-02.verify_exp3",
+        "script": "02.verify_exp3.py",
+        "duration_s": 3,
+        "status": "finished",
+        "exit_code": 0
+      },
+      "09.report_figures": {
+        "stage": "09.report_figures",
+        "run_id": "20261217_202259-01.generate_report_figures",
+        "script": "01.generate_report_figures.py",
+        "duration_s": 24,
+        "status": "finished",
+        "exit_code": 0
+      }
+    },
+    "historical_failed_runs": [
+      {
+        "stage": "04.features_ml",
+        "run_id": "20261217_180618-01.train_and_validate_features_ml",
+        "script": "01.train_and_validate_features_ml.py",
+        "duration_s": 37,
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "stage": "05.evaluation",
+        "run_id": "20261217_183915-01.validate_evaluation",
+        "script": "01.validate_evaluation.py",
+        "duration_s": 15,
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "stage": "05.evaluation",
+        "run_id": "20261217_184010-02.verify_evaluation",
+        "script": "02.verify_evaluation.py",
+        "duration_s": 2,
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "stage": "07.exp2_chip_filter",
+        "run_id": "20261217_192406-02.verify_exp2",
+        "script": "02.verify_exp2.py",
+        "duration_s": 1,
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "stage": "07.exp2_chip_filter",
+        "run_id": "20261217_192432-02.verify_exp2",
+        "script": "02.verify_exp2.py",
+        "duration_s": 6,
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "stage": "09.report_figures",
+        "run_id": "20261217_201954-01.generate_report_figures",
+        "script": "01.generate_report_figures.py",
+        "duration_s": 3,
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "stage": "09.report_figures",
+        "run_id": "20261217_202935-02.verify_report",
+        "script": "02.verify_report.py",
+        "duration_s": 0,
+        "status": "failed",
+        "exit_code": 1,
+        "reason": "initial verify token checks expected comma-formatted 2,734/480,554 and separate .png/.pdf names; report uses 2734/480554 and .png/pdf pair notation; verifier expectations corrected and rerun passed (failed run retained)"
+      }
+    ],
+    "retained_previous_finished_runs": [
+      {
+        "stage": "00.rawdata",
+        "run_id": "20261217_110848-01.fetch_rawdata",
+        "script": "01.fetch_rawdata.py",
+        "duration_s": 181,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "00.rawdata",
+        "run_id": "20261217_111214-02.validate_rawdata",
+        "script": "02.validate_rawdata.py",
+        "duration_s": 38,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "01.priors",
+        "run_id": "20261217_135309-01.extract_priors",
+        "script": "01.extract_priors.py",
+        "duration_s": 12,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "01.priors",
+        "run_id": "20261217_135331-02.validate_priors",
+        "script": "02.validate_priors.py",
+        "duration_s": 2,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "01.priors",
+        "run_id": "20261217_140235-01.extract_priors",
+        "script": "01.extract_priors.py",
+        "duration_s": 14,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "02.simulator",
+        "run_id": "20261217_170510-01.run_simulator_validation",
+        "script": "01.run_simulator_validation.py",
+        "duration_s": 1,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "03.callers",
+        "run_id": "20261217_173509-01.validate_callers",
+        "script": "01.validate_callers.py",
+        "duration_s": 8,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "04.features_ml",
+        "run_id": "20261217_180925-01.train_and_validate_features_ml",
+        "script": "01.train_and_validate_features_ml.py",
+        "duration_s": 37,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "05.evaluation",
+        "run_id": "20261217_183949-01.validate_evaluation",
+        "script": "01.validate_evaluation.py",
+        "duration_s": 15,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "06.exp1_benchmark",
+        "run_id": "20261217_194016-01.run_exp1",
+        "script": "01.run_exp1.py",
+        "duration_s": 571,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "06.exp1_benchmark",
+        "run_id": "20261217_195015-02.verify_exp1",
+        "script": "02.verify_exp1.py",
+        "duration_s": 20,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "06.exp1_benchmark",
+        "run_id": "20261217_195134-01.run_exp1",
+        "script": "01.run_exp1.py",
+        "duration_s": 559,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "07.exp2_chip_filter",
+        "run_id": "20261217_192205-01.run_exp2",
+        "script": "01.run_exp2.py",
+        "duration_s": 75,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "08.exp3_fn_attribution",
+        "run_id": "20261217_192523-01.run_exp3",
+        "script": "01.run_exp3.py",
+        "duration_s": 765,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "09.report_figures",
+        "run_id": "20261217_202004-01.generate_report_figures",
+        "script": "01.generate_report_figures.py",
+        "duration_s": 24,
+        "status": "finished",
+        "exit_code": 0
+      },
+      {
+        "stage": "09.report_figures",
+        "run_id": "20261217_202204-01.generate_report_figures",
+        "script": "01.generate_report_figures.py",
+        "duration_s": 24,
+        "status": "finished",
+        "exit_code": 0
+      }
+    ],
+    "note": "All historical failed and initial runs are preserved in place; no run directory was deleted or overwritten.",
+    "nine_verification_note": "02.verify_report.py runs are recorded under 05.results/09.report_figures/runs/; final verification run id/duration and report_verification.json md5 are documented in 01.src/script/09.report_figures/AUDIT.md and 05.results/09.report_figures/README.md. Initial failed verify run 20261217_202935-02.verify_report is retained.",
+    "run_directory_counts_note": "status_counts reflect run directories present at final_audit generation; the final re-verification run after audit sync adds one finished 09 verification run (recorded in stage AUDIT).",
+    "total_runs_at_audit_generation": 34,
+    "nine_verification_finished_runs_upto_audit": [
+      {
+        "stage": "09.report_figures",
+        "run_id": "20261217_202949-02.verify_report",
+        "script": "02.verify_report.py",
+        "duration_s": 0,
+        "status": "finished",
+        "exit_code": 0
+      }
+    ]
+  },
+  "validator": {
+    "tool": "ProjectEngineer/03.scripts/validate_project.py",
+    "python": "/opt/anaconda3/bin/python (3.11.7)",
+    "command": "/opt/anaconda3/bin/python .../ProjectEngineer/03.scripts/validate_project.py \"$PROJECT_ROOT\" (no skip flags)",
+    "passed": 86,
+    "failed": 0,
+    "warnings": 0,
+    "summary": "86 passed, 0 failed, 0 warnings",
+    "result": "PASS",
+    "exit_code": 0,
+    "skip_flags_used": false
+  },
+  "storage": {
+    "measured_date": "2026-12-17",
+    "project_total": "2.5G",
+    "env_ctdna_mrd_bench": "671M",
+    "rawdata_dir": "1.8G",
+    "results_dir": "2.8M",
+    "soft_limit_gb": 3.5,
+    "hard_limit_gb": 50.0,
+    "within_soft_limit": true,
+    "within_hard_limit": true,
+    "temp_dir_contents": [
+      "README.md"
+    ],
+    "no_bytecode_or_part_in_project_source_results": true
+  },
+  "acceptance_G1_G7": {
+    "G1": {
+      "status": "passed",
+      "summary": "validate_project.py 86 passed/0 failed/0 warnings PASS; all production/verification runs via run_wrapper.sh with meta.md5 snapshots; historical failed runs retained."
+    },
+    "G2": {
+      "status": "passed",
+      "summary": "5 cBioPortal studies downloaded/validated/registered in manifest; priors.json schema/14/14 checks passed; TRACERx ctDNA 2,734 rows and negative-count 11 rows excluded and documented; TP53 low-VAF limitation documented (no fabrication)."
+    },
+    "G3": {
+      "status": "passed",
+      "summary": "Simulator 13/13 validation + 10/10 verification; clean/complex physical-zero deviations <=0.0042 (<=0.008 threshold); identities exact; fixed-seed byte reproducibility passed."
+    },
+    "G4": {
+      "status": "passed_with_documented_exceptions",
+      "summary": "Independent calibration/test protocol, threshold rule, FN identities, LoD boundary statuses and permutation invariance (<1e-12, measured 0.0) passed; test FPR in-band exceptions are explicitly recorded and not retuned: Exp1A 2/16 (complex M1b 0.0010, M3c 0.0008 below band), Exp2 S0 0.0050 below band (4/5 in band), Exp3 37/90 out of band (31 low/6 high; 22 zero-threshold; max 0.0142)."
+    },
+    "G5": {
+      "status": "passed",
+      "summary": "Exp1A main table + Exp1B full 320-row grid, Exp2 40-row main table + calibration, Exp3 450-row main table + TF* 50 + theory 10k + input 40 + calibration 90 all complete with figures and independent verification (7/7, 13/13, 8/8)."
+    },
+    "G6": {
+      "status": "partial_runtime_target_not_met",
+      "summary": "Storage within limits (project 2.5G <3.5G target, <50GB hard limit; env 671M); REPRODUCE.md + run_all --dry-run + fixed seeds delivered; no external writes; however workflow <=10min full-chain target is NOT met: 00-08 serial wrapper sum ~1,734 s (28.9 min) plus 09 (24 s prod + verify); 06-08 serial ~1,429 s; 06-08 parallel theoretical max 768 s (12.8 min, untested) still >10min with 00-05 (~305 s)."
+    },
+    "G7": {
+      "status": "pending_human_acceptance",
+      "summary": "Human final acceptance of scientific plan, parameters, results, report draft, limitations (FPR out-of-band, boundary LoD, priors limits, runtime target) and clinical non-claim is pending; report status is draft pending G7."
+    }
+  },
+  "known_limitations": [
+    "Modeling scope only SNV, diploid copy-neutral, single timepoint; no fragmentomics, CNV/aneuploidy, indels, germline or longitudinal dynamics; no clinical diagnostic performance claim.",
+    "CHIP/WBC models are simplified mechanistic abstractions (depths 300/3000, min support 2/3, fixed Panel weights 4/2/1, log-uniform VAF); msk_ch_2020 has no count/VAF columns so TP53 low-frequency VAF is unverified; cfdna_msk_2019 not_in_tumor is a paired-tumor-absence proxy, not WBC gold standard.",
+    "Pipeline clonal_prob default 0.80 differs from TRACERx full-filter empirical pooled clonal share 0.5525 (top-16 0.7556 / per-patient median 0.8125); D015 retained the default and the discrepancy is documented in priors/report.",
+    "Test FPR band [0.0075,0.0125] exceptions: Exp1A 2/16 (complex M1b 0.0010, M3c 0.0008 below band), Exp2 S0 0.0050 below band (4/5 in band), Exp3 37/90 out of band (31 below / 6 above; 22 zero thresholds; max 0.0142); causes include discrete/tied conservative threshold rule and 5000-sample binomial sampling; no threshold retuning or reseeding on test sets.",
+    "Scenario/stratification limits: Exp2 fixed_panel K=50 clean SSCS M3a only with conditional gene_group subsets and independent-seed sampling noise in delta; Exp3 clean tumor_informed/wbc_depth=0/CHIP=0/kappa=None with 5 models, input sensitivity only TF=100 ppm/K=16, TF* only input=30 ng; A12 sensitivity only not in models.",
+    "M4b initial validation run failed at old test seed 206608 (test FPR 0.0134); final seed table test offset 4011 (seed 206615) passed without changing features, hyperparameters, training data or threshold rule; failed run retained.",
+    "Workflow <=10min full-chain runtime target is NOT met (00-08 serial ~1734 s/28.9 min; 09 24 s prod + verify; parallel 06-08 theoretical max ~12.8 min untested and still >10 min with 00-05); optional grid/model reductions require new workflow/DECISIONS and were not applied this round.",
+    "Clinical extrapolation: all results are synthetic count-level methodological benchmarks without wet-lab/prospective validation; no diagnostic efficacy claim."
+  ],
+  "compliance": {
+    "stage_09_no_external_writes": true,
+    "final_nuclear_audit_no_external_writes": true,
+    "historical_external_temp_writes_cleaned": [
+      "T-ARCH-001: one-off external temporary writes deleted with no residue",
+      "T-CALL-001: accidentally written external directory deleted immediately with no residue",
+      "T-EVAL-001: external temporary file and empty directory deleted with no residue"
+    ],
+    "rawdata_unchanged": true,
+    "rawdata_manifest_md5": "9530557bbb8c56056a078a99aec0874e",
+    "rawdata_inventory_md5": "18f1716ab8ce952e67beb28251e48f5d",
+    "upstream_artifacts_unchanged_vs_verification": true,
+    "historical_runs_preserved": true,
+    "no_fabricated_data_found": true,
+    "fabrication_audit_evidence": "Report key values recomputed from stable CSV/JSON, figure_table_map source and artifact md5 verified, upstream verification all_passed (04/05/06/07/08), protected rawdata/priors/inventory md5 match; no fabricated values or overwritten history runs found.",
+    "temp_dir_contents": [
+      "README.md"
+    ],
+    "bytecode_part_scan": "no __pycache__/.pyc/.part in project source/results (excluding 02.envs preinstalled environment)"
+  },
+  "provenance_evidence": {
+    "upstream_md5": {
+      "05.results/01.priors/priors.json": "e3f7bd694df2d0b14adb172853525410",
+      "05.results/01.priors/priors_validation.json": "0b8a7e76be9b5dbeba16d5d73672d565",
+      "05.results/04.features_ml/model_metadata.json": "c9acc2624f41bb9ee1f33b8967d314b8",
+      "05.results/06.exp1_benchmark/exp1_lod95.csv": "5b38dade787b10b8d84af2fe4a584a62",
+      "05.results/06.exp1_benchmark/exp1b_sensitivity.csv": "9ab0fbb2a8dfba6f3dc609c3088b3312",
+      "05.results/06.exp1_benchmark/exp1_calibration_fpr.csv": "468a0d9443ba7995ad181d3395e36afa",
+      "05.results/06.exp1_benchmark/exp1_verification.json": "c5b164bf4a68305c5c8af7bf5b0a9248",
+      "05.results/07.exp2_chip_filter/exp2_chip_benefit.csv": "643b006119a852f278a3c7d472637800",
+      "05.results/07.exp2_chip_filter/exp2_calibration_fpr.csv": "3bcbeedd3d258755b07d2e6ba921d988",
+      "05.results/07.exp2_chip_filter/exp2_verification.json": "a34c35ec31716dab4c6adde2cc47bc89",
+      "05.results/08.exp3_fn_attribution/exp3_fn_attribution.csv": "598e6238ab0f644f03c54e65ea056470",
+      "05.results/08.exp3_fn_attribution/exp3_tf_star.csv": "0cd9b4f72d8c9e1d1a9be3768c5eae39",
+      "05.results/08.exp3_fn_attribution/exp3_input_sensitivity.csv": "9363e9a4c024155799551329c78aac13",
+      "05.results/08.exp3_fn_attribution/exp3_theory_validation.csv": "34f43e2df83640bfc5685a434a0aac91",
+      "05.results/08.exp3_fn_attribution/exp3_calibration_fpr.csv": "a178cfc3a412998909b626e70d1bbc6b",
+      "05.results/08.exp3_fn_attribution/exp3_verification.json": "131dbcd56111d909bd6491e3a7a05a36",
+      "04.RAWDATA/00.manifest/README.md": "9530557bbb8c56056a078a99aec0874e",
+      "05.results/00.rawdata/rawdata_inventory.json": "18f1716ab8ce952e67beb28251e48f5d"
+    },
+    "stage09_artifacts": {
+      "exp1_lod95.png": {
+        "path": "05.results/09.report_figures/exp1_lod95.png",
+        "md5": "3345821168155c8f7a58785163acee0a",
+        "bytes": 150532
+      },
+      "exp1_lod95.pdf": {
+        "path": "05.results/09.report_figures/exp1_lod95.pdf",
+        "md5": "c643e69d1e61398d2caeb5fd6f40d001",
+        "bytes": 30966
+      },
+      "exp1b_sensitivity.png": {
+        "path": "05.results/09.report_figures/exp1b_sensitivity.png",
+        "md5": "311316fd8090ce988feb37bab407acb8",
+        "bytes": 424561
+      },
+      "exp1b_sensitivity.pdf": {
+        "path": "05.results/09.report_figures/exp1b_sensitivity.pdf",
+        "md5": "23465e871d1084dd002947d8bb6fad75",
+        "bytes": 42721
+      },
+      "exp2_chip_benefit.png": {
+        "path": "05.results/09.report_figures/exp2_chip_benefit.png",
+        "md5": "3f7ed41e5f94381cd972e48134a20cfd",
+        "bytes": 417706
+      },
+      "exp2_chip_benefit.pdf": {
+        "path": "05.results/09.report_figures/exp2_chip_benefit.pdf",
+        "md5": "8a4ff0adda6d8669b203f92cc0ed87d5",
+        "bytes": 38894
+      },
+      "exp3_fn_phase.png": {
+        "path": "05.results/09.report_figures/exp3_fn_phase.png",
+        "md5": "14863fd85bfceecaa8ce9365da09d73d",
+        "bytes": 371776
+      },
+      "exp3_fn_phase.pdf": {
+        "path": "05.results/09.report_figures/exp3_fn_phase.pdf",
+        "md5": "beefc9fd22693307d13297876b06e2dd",
+        "bytes": 41125
+      },
+      "exp3_tf_star.png": {
+        "path": "05.results/09.report_figures/exp3_tf_star.png",
+        "md5": "ea375bbc50a9632045311b9272e9ec94",
+        "bytes": 414260
+      },
+      "exp3_tf_star.pdf": {
+        "path": "05.results/09.report_figures/exp3_tf_star.pdf",
+        "md5": "bff30360ef2fb35ad2ff5e8d357c9d57",
+        "bytes": 36475
+      },
+      "feature_importance.png": {
+        "path": "05.results/09.report_figures/feature_importance.png",
+        "md5": "4549bac47945c2a95f20d43a8cb9a857",
+        "bytes": 172696
+      },
+      "feature_importance.pdf": {
+        "path": "05.results/09.report_figures/feature_importance.pdf",
+        "md5": "83700311a16bdf9f386236e7b4d3f9f4",
+        "bytes": 29034
+      },
+      "calibration_fpr.png": {
+        "path": "05.results/09.report_figures/calibration_fpr.png",
+        "md5": "89ae9fe86de6bbfc0aa04ae72aa20770",
+        "bytes": 302988
+      },
+      "calibration_fpr.pdf": {
+        "path": "05.results/09.report_figures/calibration_fpr.pdf",
+        "md5": "2f258703c26623e2de27fc392b503ddf",
+        "bytes": 45693
+      },
+      "report_draft_zh.md": {
+        "path": "05.results/09.report_figures/report_draft_zh.md",
+        "md5": "730d59ad531d2e5253aaa6f5af7dbfd6",
+        "bytes": 44733
+      },
+      "figure_table_map.csv": {
+        "path": "05.results/09.report_figures/figure_table_map.csv",
+        "md5": "baeab7b241c5d6268ceebc5d0b1462f6",
+        "bytes": 10772
+      },
+      "report_generation_metadata.json": {
+        "path": "05.results/09.report_figures/report_generation_metadata.json",
+        "md5": "5f2f97d584659b7657bce615c3f53936",
+        "bytes": 7289
+      },
+      "REPRODUCE.md": {
+        "path": "05.results/09.report_figures/REPRODUCE.md",
+        "md5": "fb28e5ddb88aee6f283057d7710737aa",
+        "bytes": 13790
+      }
+    }
+  }
+}

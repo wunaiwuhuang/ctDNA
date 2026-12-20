@@ -1,0 +1,19 @@
+main_rows=450 share_undefined=46 theory_abs_diff_gt_tol=110 max_abs_diff=0.022254315123490964
+calibration_records=90 in_band=53 out_of_band=37 protocol_all_ok=True
+calibration_out_of_band_records=main:K1:input30.0:sscs:M1b:test=0.0000;main:K1:input30.0:sscs:M3b:test=0.0074;main:K1:input30.0:sscs:M3c:test=0.0000;main:K1:input30.0:sscs:M4b:test=0.0036;main:K1:input30.0:duplex:M3a:test=0.0062;main:K1:input30.0:duplex:M1b:test=0.0000;main:K1:input30.0:duplex:M3b:test=0.0040;main:K1:input30.0:duplex:M3c:test=0.0000;main:K1:input30.0:duplex:M4b:test=0.0062;main:K5:input30.0:sscs:M3a:test=0.0128;main:K5:input30.0:sscs:M1b:test=0.0030;main:K5:input30.0:duplex:M1b:test=0.0000;main:K5:input30.0:duplex:M3c:test=0.0002;main:K5:input30.0:duplex:M4b:test=0.0054;main:K16:input30.0:duplex:M3a:test=0.0074;main:K16:input30.0:duplex:M1b:test=0.0000;main:K16:input30.0:duplex:M3c:test=0.0034;main:K16:input30.0:duplex:M4b:test=0.0128;main:K32:input30.0:duplex:M1b:test=0.0000;main:K32:input30.0:duplex:M3b:test=0.0068;main:K32:input30.0:duplex:M4b:test=0.0054;main:K64:input30.0:sscs:M4b:test=0.0142;main:K64:input30.0:duplex:M1b:test=0.0000;input_sensitivity:K16:input10.0:sscs:M3a:test=0.0132;input_sensitivity:K16:input10.0:sscs:M1b:test=0.0008;input_sensitivity:K16:input10.0:sscs:M3b:test=0.0070;input_sensitivity:K16:input10.0:duplex:M1b:test=0.0000;input_sensitivity:K16:input10.0:duplex:M3c:test=0.0002;input_sensitivity:K16:input20.0:duplex:M1b:test=0.0000;input_sensitivity:K16:input20.0:duplex:M3c:test=0.0026;input_sensitivity:K16:input20.0:duplex:M4b:test=0.0130;input_sensitivity:K16:input30.0:sscs:M4b:test=0.0068;input_sensitivity:K16:input30.0:duplex:M1b:test=0.0000;input_sensitivity:K16:input30.0:duplex:M3c:test=0.0036;input_sensitivity:K16:input50.0:sscs:M3a:test=0.0130;input_sensitivity:K16:input50.0:duplex:M3a:test=0.0074;input_sensitivity:K16:input50.0:duplex:M1b:test=0.0000
+theory_10k m3a_both_umi_passed=True all_rows_passed=True max_abs_diff=0.003161500690565769
+theory_10k[sscs]: n=10000 empirical=0.072900 theoretical=0.076062 pre=0.076062 abs_diff=0.003162 passed=True
+theory_10k[duplex]: n=10000 empirical=0.103500 theoretical=0.104958 pre=0.104958 abs_diff=0.001458 passed=True
+tf_star_groups=50 status_counts={'ok': 38, 'crossing_out_of_range': 12, 'insufficient_points': 0}
+tf_star[M3a K=1 sscs]: status=ok tf_star_ppm=656.1235144291746
+tf_star[M3a K=1 duplex]: status=crossing_out_of_range tf_star_ppm=None
+tf_star[M3a K=5 sscs]: status=ok tf_star_ppm=101.84955009409832
+tf_star[M3a K=5 duplex]: status=ok tf_star_ppm=311.810881005441
+tf_star[M3a K=16 sscs]: status=ok tf_star_ppm=27.54793389276146
+tf_star[M3a K=16 duplex]: status=ok tf_star_ppm=400.0
+tf_star[M3a K=32 sscs]: status=ok tf_star_ppm=13.731177042451776
+tf_star[M3a K=32 duplex]: status=ok tf_star_ppm=23.2056249648617
+tf_star[M3a K=64 sscs]: status=crossing_out_of_range tf_star_ppm=None
+tf_star[M3a K=64 duplex]: status=ok tf_star_ppm=10.067098349958709
+input_sensitivity_rows=40 inputs=[10.0, 20.0, 30.0, 50.0] umi=['sscs', 'duplex'] models=['M3a', 'M1b', 'M3b', 'M3c', 'M4b']
+metadata: 05.results/08.exp3_fn_attribution/exp3_metadata.json md5=aa391dacdc9c9c74ffa6e2cf2ad9f7c1 bytes=101880 elapsed_total_s=763.154

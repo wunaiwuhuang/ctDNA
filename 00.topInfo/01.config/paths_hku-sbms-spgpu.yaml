@@ -1,0 +1,67 @@
+# Path registry for ctdna_toolbench on hku-sbms-spgpu.
+# All code must read paths from this file; never hardcode absolute paths.
+
+project:
+  name: ctdna_toolbench
+  root: /data/users/wuguojia/data/projects/ctDNA_Toolbench
+  host: hku-sbms-spgpu
+  shared_fs: ""
+  fs_owner_host: ""
+  workflow: 00.topInfo/02.activedoc/2026-12-16_workflow_v1.md
+
+execution:
+  io_bound_host: ""
+  cpu_bound_host: ""
+  gpu_host: ""
+  # G-EXE-01: measure once on first deployment, then replace null with real values.
+  #   sequential write : dd if=/dev/zero of=./_w bs=1M count=1024 oflag=direct
+  #   small-file write : time (for i in $(seq 1 2000); do : > ./_s/$i; done)
+  #   NFS client write : repeat on the compute node and keep both numbers
+  measured:
+    io_host_write_mb_s: null
+    cpu_host_nfs_write_mb_s: null
+    io_host_small_files_per_s: null
+
+dirs:
+  topinfo: 00.topInfo
+  config: 00.topInfo/01.config
+  activedoc: 00.topInfo/02.activedoc
+  history: 00.topInfo/99.history
+  src: 01.src
+  lib: 01.src/script/lib
+  scripts: 01.src/script
+  logs: 01.src/logs
+  envlists: 01.src/envlists
+  envs: 02.envs
+  tools: 03.tools
+  rawdata: 04.RAWDATA
+  results: 05.results
+  temp: 99.temp
+
+config:
+  pipeline: 00.topInfo/01.config/pipeline.yaml
+
+stages:
+  "00": 00.rawdata
+  "01": 01.priors
+  "02": 02.simulator
+  "03": 03.callers
+  "04": 04.features_ml
+  "05": 05.evaluation
+  "06": 06.exp1_benchmark
+  "07": 07.exp2_chip_filter
+  "08": 08.exp3_fn_attribution
+  "09": 09.report_figures
+
+envs:
+  # Planned environment location; install only after network approval (D010).
+  ctdna_mrd_bench: 02.envs/ctdna_mrd_bench
+
+tools: {}
+
+data:
+  rawdata_manifest: 04.RAWDATA/00.manifest/README.md
+
+# Optional: add this section only when the project consumes an external
+# read-only release; record the release id and resolved paths here.
+upstream: {}

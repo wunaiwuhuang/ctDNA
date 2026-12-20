@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0",
+  "validated_at": "2026-12-17T10:40:26Z",
+  "validation_file": "05.results/05.evaluation/evaluation_validation.json",
+  "validation_md5": "967da1b5fcc58a48908af70126c69a86",
+  "validation_bytes": 58130,
+  "validation_generated_at": "2026-12-17T10:40:04Z",
+  "validation_seed": 202604,
+  "validator_environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "statsmodels": "0.15.0",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.2",
+    "yaml": "6.0.5"
+  },
+  "checks": [
+    {
+      "name": "validation_schema_config_and_required_checks",
+      "passed": true,
+      "metrics": {
+        "validation_file": "05.results/05.evaluation/evaluation_validation.json",
+        "checks": {
+          "validation_file_exists": true,
+          "schema_version_1": true,
+          "generated_at_present": true,
+          "seed_matches": true,
+          "paths_md5_matches": true,
+          "pipeline_md5_matches": true,
+          "priors_md5_matches": true,
+          "workflow_md5_matches": true,
+          "target_fpr_spec_matches": true,
+          "n_calibration_spec_matches": true,
+          "n_test_spec_matches": true,
+          "n_eval_spec_matches": true,
+          "bootstrap_spec_matches": true,
+          "band_spec_matches": true,
+          "seeds_spec_matches": true,
+          "threshold_rule_matches": true,
+          "no_nonfinite_values": true,
+          "artifact_exists_callers_validation_json": true,
+          "artifact_md5_callers_validation_json": true,
+          "artifact_exists_model_metadata_json": true,
+          "artifact_md5_model_metadata_json": true,
+          "artifact_exists_features_ml_validation_json": true,
+          "artifact_md5_features_ml_validation_json": true,
+          "artifact_exists_m4a_logreg_pkl": true,
+          "artifact_md5_m4a_logreg_pkl": true,
+          "artifact_exists_m4b_xgb_json": true,
+          "artifact_md5_m4b_xgb_json": true,
+          "required_check_names_in_order": true,
+          "all_checks_passed_true": true,
+          "summary_counts_consistent": true,
+          "all_passed_true": true
+        },
+        "required_summary": {
+          "n_checks": 9,
+          "n_passed": 9,
+          "check_names": [
+            "environment_config_and_seed_protocol",
+            "probit_numeric_reference_and_bootstrap",
+            "probit_boundaries_and_invalid_inputs",
+            "eight_models_calibration_and_test_fpr",
+            "fn_attribution_mock_and_identities",
+            "fn_attribution_simulated_and_theoretical_zero",
+            "tf_star_scenarios",
+            "interface_isolation_invalid_inputs_and_performance",
+            "api_exports_finite_outputs_and_no_large_matrices"
+          ]
+        }
+      }
+    },
+    {
+      "name": "validation_metric_evidence_consistency",
+      "passed": true,
+      "metrics": {
+        "probit": {
+          "lod95_ppm": 98.99554707675131,
+          "beta0_abs_diff": 3.469402543032629e-11,
+          "beta1_abs_diff": 2.8923086148324728e-11,
+          "lod_vs_theory_rel_error": 0.010044529232486922,
+          "bootstrap": {
+            "iters": 500,
+            "seed": 207610,
+            "success": 500,
+            "failed": 0,
+            "ci_low_ppm": 92.88447902152218,
+            "ci_high_ppm": 106.20585125567273,
+            "reproducible_same_seed": true,
+            "elapsed_s_first_call": 0.011071421205997467
+          }
+        },
+        "fpr": {
+          "models": {
+            "M1a": {
+              "threshold": 1.5852463626758884,
+              "cal_fpr": 0.01,
+              "test_fpr": 0.0106,
+              "in_band": true
+            },
+            "M1b": {
+              "threshold": 0.5271017274651509,
+              "cal_fpr": 0.0098,
+              "test_fpr": 0.0098,
+              "in_band": true
+            },
+            "M2": {
+              "threshold": 4.425263456356968,
+              "cal_fpr": 0.01,
+              "test_fpr": 0.0122,
+              "in_band": true
+            },
+            "M3a": {
+              "threshold": 4.812877956905922,
+              "cal_fpr": 0.01,
+              "test_fpr": 0.011,
+              "in_band": true
+            },
+            "M3b": {
+              "threshold": 4.8129130066940995,
+              "cal_fpr": 0.01,
+              "test_fpr": 0.011,
+              "in_band": true
+            },
+            "M3c": {
+              "threshold": 3.054816787430177,
+              "cal_fpr": 0.01,
+              "test_fpr": 0.0102,
+              "in_band": true
+            },
+            "M4a": {
+              "threshold": 0.8566462303829386,
+              "cal_fpr": 0.01,
+              "test_fpr": 0.0122,
+              "in_band": true
+            },
+            "M4b": {
+              "threshold": 0.8755702972412109,
+              "cal_fpr": 0.0093,
+              "test_fpr": 0.011,
+              "in_band": true
+            }
+          },
+          "stage03_replay": {
+            "stage03_replay_matches": true,
+            "max_threshold_diff": 0.0,
+            "max_test_fpr_diff": 0.0,
+            "max_cal_fpr_diff": 0.0
+          }
+        },
+        "fn_and_misc": {
+          "fn_clean": {
+            "n_pos": 2000,
+            "fn_phys": 158,
+            "fn_algo": 1230,
+            "theoretical_zero_prob": 0.07663959970757439,
+            "empirical_zero_prob": 0.079,
+            "max_diff": 0.0
+          },
+          "fn_complex": {
+            "n_pos": 2000,
+            "fn_phys": 155,
+            "fn_algo": 314,
+            "n_keep_false_loci": 88,
+            "pre_theory": 0.07662014031294831,
+            "kept_theory": 0.077228298138367,
+            "empirical": 0.0775,
+            "max_diff": 0.0
+          },
+          "probit_bootstrap_500": {
+            "bootstrap_iters": 500,
+            "elapsed_s": 0.008965358138084412,
+            "lod95_ppm": 119.37788345741362,
+            "ci": [
+              114.04666176997314,
+              125.22875239369543
+            ],
+            "bootstrap_success": 500,
+            "bootstrap_failed": 0,
+            "checks": {
+              "status_ok": true,
+              "bootstrap_total_matches": true,
+              "bootstrap_has_success": true,
+              "ci_finite_ordered": true,
+              "elapsed_finite_under_5s": true
+            }
+          }
+        },
+        "checks": {
+          "probit_check_passed": true,
+          "probit_internal_checks_all_true": true,
+          "probit_statsmodels_diff_within_tol": true,
+          "probit_theory_error_within_10pct": true,
+          "probit_bootstrap_reproducible": true,
+          "probit_elapsed_finite": true,
+          "boundary_check_passed": true,
+          "boundary_internal_checks_all_true": true,
+          "boundary_gt_max_case": true,
+          "boundary_lt_min_case": true,
+          "boundary_separation_not_estimable": true,
+          "boundary_invalid_all_rejected": true,
+          "fpr_check_passed": true,
+          "eight_models_present": true,
+          "all_models_in_band_flag": true,
+          "target_fpr_pipeline": true,
+          "band_pipeline": true,
+          "n_cal_test_pipeline": true,
+          "all_model_counts_and_band_recomputed": true,
+          "all_model_internal_checks_true": true,
+          "stage03_six_model_replay": true,
+          "fn_mock_passed": true,
+          "fn_mock_counts_exact": true,
+          "fn_sim_passed": true,
+          "fn_clean_identities_and_theory": true,
+          "fn_complex_wbc_pre_kept_and_theory": true,
+          "tf_star_passed": true,
+          "interface_passed": true,
+          "interface_invalid_all_rejected": true,
+          "interface_bootstrap_500_perf": true,
+          "api_check_passed": true,
+          "api_no_missing_symbols_or_docs": true,
+          "api_finite_and_no_large_matrices": true
+        }
+      }
+    },
+    {
+      "name": "independent_probit_reference_and_boundaries",
+      "passed": true,
+      "metrics": {
+        "recorded_case": {
+          "statsmodels_refit": {
+            "beta0": -1.4579835376125754,
+            "beta1": 1.55482702742211,
+            "lod95_ppm": 98.99554708012691,
+            "converged": true
+          },
+          "beta0_abs_diff": 3.469402543032629e-11,
+          "beta1_abs_diff": 2.8923086148324728e-11,
+          "lod_rel_diff": 3.409854176322424e-11,
+          "formula_rel_diff": 0.0
+        },
+        "new_synthetic_case": {
+          "seed": 207616,
+          "bootstrap_seed": 207618,
+          "true_beta0": -1.0,
+          "true_beta1": 1.2,
+          "theoretical_lod95_ppm": 159.97226324297407,
+          "fitted": {
+            "lod95_status": "ok",
+            "lod95_ppm": 157.6164878088539,
+            "ci_low": 145.49995987470948,
+            "ci_high": 171.29868034127676,
+            "beta0": -0.9774755683535074,
+            "beta1": 1.1932686709988942,
+            "bootstrap_success": 200,
+            "bootstrap_failed": 0
+          },
+          "statsmodels_refit": {
+            "beta0": -0.9774755678679248,
+            "beta1": 1.1932686706463094,
+            "lod95_ppm": 157.61648789683002,
+            "converged": true
+          },
+          "diffs": {
+            "beta0_abs_diff": 4.855825741501008e-10,
+            "beta1_abs_diff": 3.5258485020506214e-10,
+            "lod_rel_diff": 5.58165799905509e-10,
+            "theory_rel_error": 0.014726149310909625
+          }
+        },
+        "boundaries": {
+          "gt_max": {
+            "status": "boundary_gt_max",
+            "lod": 40.0
+          },
+          "lt_min": {
+            "status": "boundary_lt_min",
+            "lod": 10.0
+          },
+          "separation": {
+            "status": "not_estimable",
+            "lod": null,
+            "selected_indices": [
+              1,
+              2
+            ]
+          },
+          "negative_slope": {
+            "status": "not_estimable",
+            "lod": null,
+            "beta1": -4.65071483945962
+          }
+        },
+        "checks": {
+          "recorded_statsmodels_matches_beta0": true,
+          "recorded_statsmodels_matches_beta1": true,
+          "recorded_statsmodels_matches_lod": true,
+          "recorded_formula_inversion_matches": true,
+          "recorded_status_ok": true,
+          "recorded_bootstrap_reproducible": true,
+          "recorded_bootstrap_success_positive": true,
+          "recorded_no_nonfinite": true,
+          "new_case_status_ok": true,
+          "new_case_beta0_matches_statsmodels": true,
+          "new_case_beta1_matches_statsmodels": true,
+          "new_case_lod_matches_statsmodels": true,
+          "new_case_lod_within_15pct_theory": true,
+          "new_case_bootstrap_ci_reproducible": true,
+          "new_case_bootstrap_counts": true,
+          "new_case_no_nonfinite": true,
+          "boundary_gt_max_status_and_lod": true,
+          "boundary_lt_min_status_and_lod": true,
+          "boundary_separation_not_estimable": true,
+          "boundary_negative_slope_not_estimable": true,
+          "boundary_outputs_finite": true
+        }
+      }
+    },
+    {
+      "name": "independent_fn_mock_and_identities",
+      "passed": true,
+      "metrics": {
+        "mock": {
+          "counts": {
+            "n_pos": 8,
+            "n_physical_zero": 3,
+            "n_molecule_present": 5,
+            "fn_phys": 1,
+            "fn_algo": 2,
+            "tp_true": 3,
+            "lucky_fp": 2,
+            "fn_total": 3
+          },
+          "expected_counts": {
+            "n_pos": 8,
+            "n_physical_zero": 3,
+            "n_molecule_present": 5,
+            "fn_phys": 1,
+            "fn_algo": 2,
+            "tp_true": 3,
+            "lucky_fp": 2,
+            "fn_total": 3
+          },
+          "rates": {
+            "fnr_total": 0.375,
+            "fnr_phys": 0.125,
+            "fnr_algo": 0.25,
+            "sens_cond": 0.6,
+            "share_phys": 0.3333333333333333,
+            "share_algo": 0.6666666666666666
+          },
+          "theory": {
+            "kept": 0.44932896411722156,
+            "pre": 0.301194211912202,
+            "empirical": 0.375,
+            "max_diff": 0.0,
+            "check_passed": true
+          },
+          "checks": {
+            "counts_exact": true,
+            "rates_and_shares_exact": true,
+            "identities_ok": true,
+            "theory_values_and_pre_kept_order": true,
+            "check_theoretical_zero_passes": true,
+            "mask_selection_counts": true,
+            "mask_with_negative_rejected": true,
+            "n_pos_zero_safe": true,
+            "all_fn_zero_share_none": true,
+            "corrupt_theory_raises": true,
+            "corrupt_theory_check_soft_fails": true,
+            "masked_no_nonfinite": true,
+            "no_nonfinite": true
+          }
+        },
+        "checks": {
+          "counts_exact": true,
+          "rates_and_shares_exact": true,
+          "identities_ok": true,
+          "theory_values_and_pre_kept_order": true,
+          "check_theoretical_zero_passes": true,
+          "mask_selection_counts": true,
+          "mask_with_negative_rejected": true,
+          "n_pos_zero_safe": true,
+          "all_fn_zero_share_none": true,
+          "corrupt_theory_raises": true,
+          "corrupt_theory_check_soft_fails": true,
+          "masked_no_nonfinite": true,
+          "no_nonfinite": true
+        }
+      }
+    },
+    {
+      "name": "independent_tf_star",
+      "passed": true,
+      "metrics": {
+        "tf_star": {
+          "cases": {
+            "midpoint_crossing": {
+              "tf_star_ppm": 31.622776601683793,
+              "status": "ok",
+              "interval": [
+                10.0,
+                100.0
+              ],
+              "expected_tf": 31.622776601683793,
+              "expected_status": "ok"
+            },
+            "exact_upper_hit": {
+              "tf_star_ppm": 100.0,
+              "status": "ok",
+              "interval": [
+                100.0,
+                100.0
+              ],
+              "expected_tf": 100.0,
+              "expected_status": "ok"
+            },
+            "crossing_out_of_range": {
+              "tf_star_ppm": null,
+              "status": "crossing_out_of_range",
+              "interval": null,
+              "expected_tf": null,
+              "expected_status": "crossing_out_of_range"
+            },
+            "insufficient_valid_points": {
+              "tf_star_ppm": null,
+              "status": "insufficient_points",
+              "interval": null,
+              "expected_tf": null,
+              "expected_status": "insufficient_points"
+            },
+            "drop_none_valid_crossing": {
+              "tf_star_ppm": 20.000000000000004,
+              "status": "ok",
+              "interval": [
+                10.0,
+                40.0
+              ],
+              "expected_tf": 20.0,
+              "expected_status": "ok"
+            }
+          }
+        },
+        "checks": {
+          "midpoint_crossing_tf": true,
+          "midpoint_crossing_status": true,
+          "midpoint_crossing_interval": true,
+          "exact_upper_hit_tf": true,
+          "exact_upper_hit_status": true,
+          "exact_upper_hit_interval": true,
+          "crossing_out_of_range_tf": true,
+          "crossing_out_of_range_status": true,
+          "crossing_out_of_range_interval": true,
+          "insufficient_valid_points_tf": true,
+          "insufficient_valid_points_status": true,
+          "insufficient_valid_points_interval": true,
+          "drop_none_valid_crossing_tf": true,
+          "drop_none_valid_crossing_status": true,
+          "drop_none_valid_crossing_interval": true,
+          "share_algo_mismatch_rejected": true,
+          "length_mismatch_rejected": true,
+          "no_nonfinite": true
+        }
+      }
+    },
+    {
+      "name": "independent_calibration_helper",
+      "passed": true,
+      "metrics": {
+        "synthetic_caller": {
+          "threshold": 23.299999999999997,
+          "expected_threshold": 23.299999999999997,
+          "cal_fp": 5,
+          "test_fp": 7,
+          "mutated_test_threshold": 23.299999999999997,
+          "mutated_test_fp": 35,
+          "mutated_cal_threshold": 1423.3
+        },
+        "simulated_m1a_smoke": {
+          "seeds": {
+            "calibration": 207615,
+            "test": 207617
+          },
+          "n_cal": 200,
+          "n_test": 200,
+          "threshold": 0.7568150478983019,
+          "expected_threshold": 0.7568150478983019,
+          "cal_fp": 10,
+          "test_fp": 10,
+          "cal_fpr": 0.05,
+          "test_fpr": 0.05
+        },
+        "checks": {
+          "synthetic_threshold_matches_independent_rule": true,
+          "synthetic_cal_fp_matches_independent": true,
+          "synthetic_test_fp_matches_independent": true,
+          "synthetic_predict_rule_consistent": true,
+          "synthetic_cal_fpr_leq_target": true,
+          "synthetic_test_scores_not_used_for_threshold": true,
+          "synthetic_mutated_test_keeps_threshold": true,
+          "synthetic_mutated_cal_changes_threshold": true,
+          "smoke_m1a_threshold_matches_cal_only": true,
+          "smoke_m1a_cal_fp_and_fpr_match": true,
+          "smoke_m1a_test_fp_and_fpr_match": true,
+          "smoke_m1a_predict_rule_consistent": true,
+          "smoke_m1a_threshold_invariant_to_test_cohort": true,
+          "smoke_m1a_obs_exact_five_keys": true
+        }
+      }
+    },
+    {
+      "name": "api_symbols_and_docstrings",
+      "passed": true,
+      "metrics": {
+        "expected_symbols": [
+          "EvaluationError",
+          "OBS_KEYS",
+          "LOD_STATUSES",
+          "TF_STAR_STATUSES",
+          "load_evaluation_config",
+          "evaluate_calibration_and_test",
+          "classify_lod_status",
+          "probit_lod95",
+          "attribute_false_negatives",
+          "check_theoretical_zero",
+          "compute_tf_star",
+          "derive_evaluation_seeds"
+        ],
+        "missing_symbols": [],
+        "missing_docstrings": [],
+        "checks": {
+          "all_symbols_present": true,
+          "all_in_all": true,
+          "public_callables_documented": true,
+          "public_callables_available": true,
+          "evaluation_error_is_runtime_error": true,
+          "status_sets_exact": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "n_checks": 7,
+    "n_passed": 7,
+    "n_failed": 0,
+    "check_names": [
+      "validation_schema_config_and_required_checks",
+      "validation_metric_evidence_consistency",
+      "independent_probit_reference_and_boundaries",
+      "independent_fn_mock_and_identities",
+      "independent_tf_star",
+      "independent_calibration_helper",
+      "api_symbols_and_docstrings"
+    ]
+  },
+  "all_passed": true
+}

@@ -1,0 +1,15 @@
+[PASS] report_exists: {'bytes': 44733, 'lines': 318}
+[PASS] report_sections_and_meta: {'headings': {'## 摘要': True, '## 方法': True, '## 结果': True, '## 讨论与结论': True, '## 复现摘要': True, '局限与展望': True}}
+[PASS] report_no_placeholders: {'matches': []}
+[PASS] report_no_clinical_claim: {'phrase_found': True}
+[FAIL] report_key_values_recomputed: {'n_tokens': 38, 'missing': ['2,734', '480,554']}
+[FAIL] report_figure_references: {'missing': ['exp1_lod95', 'exp1b_sensitivity', 'exp2_chip_benefit', 'exp3_fn_phase', 'exp3_tf_star', 'feature_importance', 'calibration_fpr']}
+[PASS] figures_present_and_valid: {'problems': []}
+[PASS] generation_metadata: {'problems': [], 'artifacts': 16}
+[PASS] figure_table_map: {'n_rows': 27, 'upstream_rows': 12, 'problems': []}
+[PASS] upstream_tables_and_protected_files_unchanged: {'problems': []}
+[PASS] run_all_dry_run: {'exit_code': 0, 'expected_commands': 21, 'printed_commands': 21, 'missing': [], 'self_called': False, 'temp_unchanged': True, 'stderr': ''}
+[PASS] run_all_dry_run_parallel_subset: {'exit_code': 0, 'n_commands': 6, 'sample': ['[01] PARALLEL 06: PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=$PWD/99.temp/mpl_exp1 PYTHON=02.envs/ctdna_mrd_bench/bin/python bash 01.src/script/lib/run_wrapper.sh 06.exp1_benchmark 01.run_exp1.py']}
+[PASS] final_audit: {'problems': []}
+[PASS] shared_docs_final_state: {'missing': [], 'forbidden': []}
+Summary: 12 passed, 2 failed, all_passed=False

@@ -1,0 +1,19 @@
+config_snapshot: workflow_md5=44e5e1930de3419668e700f597146728 pipeline_md5=972b5590a4537c1166b98d1e0caacfca paths_md5=4594b9f9b03b00a017d561d5a97e8623 priors_md5=e3f7bd694df2d0b14adb172853525410
+artifact: 05.results/09.report_figures/exp1_lod95.png md5=3345821168155c8f7a58785163acee0a bytes=150532
+artifact: 05.results/09.report_figures/exp1_lod95.pdf md5=c643e69d1e61398d2caeb5fd6f40d001 bytes=30966
+artifact: 05.results/09.report_figures/exp1b_sensitivity.png md5=311316fd8090ce988feb37bab407acb8 bytes=424561
+artifact: 05.results/09.report_figures/exp1b_sensitivity.pdf md5=23465e871d1084dd002947d8bb6fad75 bytes=42721
+artifact: 05.results/09.report_figures/exp2_chip_benefit.png md5=3f7ed41e5f94381cd972e48134a20cfd bytes=417706
+artifact: 05.results/09.report_figures/exp2_chip_benefit.pdf md5=8a4ff0adda6d8669b203f92cc0ed87d5 bytes=38894
+artifact: 05.results/09.report_figures/exp3_fn_phase.png md5=14863fd85bfceecaa8ce9365da09d73d bytes=371776
+artifact: 05.results/09.report_figures/exp3_fn_phase.pdf md5=beefc9fd22693307d13297876b06e2dd bytes=41125
+artifact: 05.results/09.report_figures/exp3_tf_star.png md5=ea375bbc50a9632045311b9272e9ec94 bytes=414260
+artifact: 05.results/09.report_figures/exp3_tf_star.pdf md5=bff30360ef2fb35ad2ff5e8d357c9d57 bytes=36475
+artifact: 05.results/09.report_figures/feature_importance.png md5=4549bac47945c2a95f20d43a8cb9a857 bytes=172696
+artifact: 05.results/09.report_figures/feature_importance.pdf md5=83700311a16bdf9f386236e7b4d3f9f4 bytes=29034
+artifact: 05.results/09.report_figures/calibration_fpr.png md5=89ae9fe86de6bbfc0aa04ae72aa20770 bytes=302988
+artifact: 05.results/09.report_figures/calibration_fpr.pdf md5=2f258703c26623e2de27fc392b503ddf bytes=45693
+artifact: 05.results/09.report_figures/report_draft_zh.md md5=730d59ad531d2e5253aaa6f5af7dbfd6 bytes=44733
+artifact: 05.results/09.report_figures/figure_table_map.csv md5=baeab7b241c5d6268ceebc5d0b1462f6 bytes=10772
+artifact: 05.results/09.report_figures/report_generation_metadata.json md5=5f2f97d584659b7657bce615c3f53936 bytes=7289
+report_status: draft pending human final acceptance (G7)

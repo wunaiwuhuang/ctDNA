@@ -1,0 +1,9 @@
+[PASS] validation_schema_and_config
+[PASS] validation_required_checks_passed
+[PASS] validation_model_fpr_and_metrics
+[PASS] validation_edge_case_evidence
+[PASS] independent_smoke
+summary: n_checks=5 n_passed=5 n_failed=0 all_passed=True
+validation_md5=2ef8ba823862c58c4396bd1824f88bfc validation_bytes=19749 smoke_passed=True
+smoke_models={'M1a': {'threshold': 1.8306675484765502, 'predict_matches': True}, 'M1b': {'threshold': 0.8041194464531921, 'predict_matches': True}, 'M2': {'threshold': 4.966949608383369, 'predict_matches': True}, 'M3a': {'threshold': 4.391381105389922, 'predict_matches': True}, 'M3b': {'threshold': 4.391997560034788, 'predict_matches': True}, 'M3c': {'threshold': 1.7513746260268928, 'predict_matches': True}}
+artifact: 05.results/03.callers/callers_verification.json md5=687de27a5d03872f0913b6e98f4aa631 bytes=12219

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "validated_at": "2026-12-17T06:02:54Z",
+  "priors_path": "05.results/01.priors/priors.json",
+  "priors_md5": "e3f7bd694df2d0b14adb172853525410",
+  "priors_bytes": 37799,
+  "all_passed": true,
+  "n_checks": 14,
+  "n_passed": 14,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "top_level_schema",
+      "passed": true,
+      "detail": "required top-level keys present; schema_version=1.0; generated_at=2026-12-17T06:02:49Z"
+    },
+    {
+      "name": "json_no_nan_inf",
+      "passed": true,
+      "detail": "recursive scan found no NaN/Inf values"
+    },
+    {
+      "name": "sources_inventory_and_disk_md5",
+      "passed": true,
+      "detail": "5 studies / 11 files match inventory md5/rows and disk md5"
+    },
+    {
+      "name": "mutation_spectrum_6",
+      "passed": true,
+      "detail": "6 keys valid; sum=1 within 1e-12; counts total=480554"
+    },
+    {
+      "name": "mutation_spectrum_12",
+      "passed": true,
+      "detail": "12 keys valid; sum=1 within 1e-12; mapping_to_6 matches rule"
+    },
+    {
+      "name": "mutation_spectrum_by_study",
+      "passed": true,
+      "detail": "3 study blocks valid; n_kept and counts sum to combined totals"
+    },
+    {
+      "name": "k_avail",
+      "passed": true,
+      "detail": "k_avail n=1153 histogram sums to n; by_study 3 studies sum to n=1153"
+    },
+    {
+      "name": "clonal_fraction",
+      "passed": true,
+      "detail": "clonal defaults match pipeline; empirical n_patients=100 and checks consistent"
+    },
+    {
+      "name": "chip_vaf",
+      "passed": true,
+      "detail": "chip_vaf distribution matches pipeline; n_obs=368 matches main subset; params finite"
+    },
+    {
+      "name": "chip_gene_weights",
+      "passed": true,
+      "detail": "top_15 15 genes; weights=counts/n_snp; sum weights<=1; TP53 present; note documents no VAF"
+    },
+    {
+      "name": "cfdna_input_ng",
+      "passed": true,
+      "detail": "n=96/100 missing=4; range/quantiles monotonic and self-consistent"
+    },
+    {
+      "name": "cfdna_input_ng_source",
+      "passed": true,
+      "detail": "source recomputation matches n=96/100, median and quantiles"
+    },
+    {
+      "name": "notes",
+      "passed": true,
+      "detail": "12 notes strings cover ctDNA/TP53/CHIP-proxy/clonal/fallback facts"
+    },
+    {
+      "name": "filter_audit",
+      "passed": true,
+      "detail": "filter_audit reconciles for all 5 studies"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[PASS] main_table_schema_and_completeness
+[PASS] main_table_counts_and_ratios
+[PASS] main_table_delta_and_groups
+[PASS] notes_seed_fpr_boundary_tokens
+[PASS] metadata_schema_config_model_panel_chip_strategy
+[PASS] metadata_seeds_cohorts_group_counts
+[PASS] calibration_csv_threshold_evidence_and_links
+[PASS] metadata_chip_prevalence_wbc_diagnostics
+[PASS] independent_recalibration_s1a
+[PASS] calibration_only_threshold_and_predict_rule
+[PASS] independent_probit_lod95_rerun
+[PASS] independent_wbc_chip_prevalence_smoke
+[PASS] artifacts_figures_md5_bytes
+[exp2-verify] checks passed=13/13 all_passed=True artifact=05.results/07.exp2_chip_filter/exp2_verification.json md5=a34c35ec31716dab4c6adde2cc47bc89 bytes=13151

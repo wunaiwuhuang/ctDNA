@@ -1,0 +1,18 @@
+[PASS] clean_physical_zero_analytical
+[PASS] complex_wbc_physical_zero_analytical
+[PASS] identity_clean_k16
+[PASS] integrity_clean_k16
+[PASS] identity_complex_k16
+[PASS] integrity_complex_k16
+[PASS] identity_fixed_panel_k50
+[PASS] integrity_fixed_panel_k50
+[PASS] seed_reproducibility
+[PASS] wbc_mechanistic_behavior
+[PASS] tracking_modes_and_scenarios
+[PASS] input_and_parameter_validation
+[PASS] performance_benchmark
+clean zero: empirical=0.080400 theory=0.076269 abs_diff=0.004131 thresh=0.008
+complex zero: empirical=0.081000 theory=0.076798 abs_diff=0.004202 pre_abs_diff=0.004159
+performance: clean_10k_k16_elapsed_s=0.113299 total_bytes=22590000
+summary: n_checks=13 n_passed=13 n_failed=0 all_passed=True
+artifact: 05.results/02.simulator/simulator_validation.json md5=f118e7da98deeff22cceef25b7d8427d bytes=39427

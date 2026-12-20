@@ -1,0 +1,151 @@
+# Method parameters for ctdna_toolbench (single source of numeric defaults).
+# Workflow: 00.topInfo/02.activedoc/2026-12-16_workflow_v1.md
+# Rules: no absolute paths and no secrets here; paths live in paths_<host>.yaml.
+# Values are provisional pending human review (see DECISIONS D005-D011, D013).
+
+project:
+  name: ctdna_toolbench
+  workflow: 2026-12-16_workflow_v1.md
+  seed: 202604
+  plan_status: confirmed
+
+global:
+  target_fpr: 0.01
+  n_calibration_null: 10000
+  n_test_null: 5000
+  n_eval_per_grid: 2000
+  bootstrap_iters: 500
+  lod_grid_primary_ppm: [10, 20, 35, 50, 75, 100, 150, 200, 400, 800]
+  lod_grid_extended_ppm: [0, 1, 2, 5, 10, 20, 35, 50, 75, 100, 200, 400, 800, 1000]
+  fpr_validation_band: [0.0075, 0.0125]
+  storage_soft_limit_gb: 3.5
+  storage_hard_limit_gb: 50.0
+
+simulator:
+  hge_per_ng: 303.03
+  default_input_ng: 30.0
+  input_ng_grid: [10.0, 20.0, 30.0, 50.0]
+  plasma_volume_ml_sensitivity: [4.0, 10.0]
+  conversion_efficiency:
+    sscs: 0.40
+    duplex: 0.35
+  conversion_efficiency_range: [0.20, 0.60]
+  depth_gamma_shape: null
+  optional_depth_gamma_shape_sensitivity: 10.0
+  tracking_modes: [tumor_informed, fixed_panel]
+  clonality:
+    clonal_fraction: 0.5
+    clonal_prob: 0.80
+    subclonal_range: [0.10, 0.35]
+    source: tracerx_empirical_with_literature_fallback
+
+chip:
+  vaf_distribution: log_uniform
+  vaf_range_exp1: [0.0005, 0.05]
+  vaf_range_exp2: [0.0008, 0.08]
+  exp1_complex_sample_prevalence: 0.0875
+  exp2_sample_prevalence: 0.45
+  exp2_max_clones_per_sample: 2
+  tumor_informed_clean_prevalence: 0.0
+  tumor_informed_residual_prevalence: 0.005
+
+error_channels:
+  sscs:
+    C>A: 8.0e-5
+    C>T: 6.0e-5
+    T>C: 2.5e-5
+    T>G: 1.2e-5
+    C>G: 1.0e-5
+    T>A: 8.0e-6
+  duplex:
+    C>A: 3.0e-6
+    C>T: 2.5e-6
+    T>C: 1.0e-6
+    T>G: 5.0e-7
+    C>G: 5.0e-7
+    T>A: 4.0e-7
+
+overdispersion:
+  clean: null
+  complex: 4.0
+  mild: 10.0
+
+wbc_filter:
+  mode: mechanistic
+  mechanistic_depths: [0, 300, 3000]
+  min_support_by_depth:
+    300: 2
+    3000: 3
+  parametric_escape_grid: [0.0, 0.05, 0.15, 0.30, 0.50, 1.0]
+
+callers:
+  models: [M1a, M1b, M2, M3a, M3b, M3c, M4a, M4b]
+  m1a_min_support: 2
+  m1b_min_loci: 2
+  theta_grid_log10_range: [-6.5, -1.0]
+  theta_grid_points: 120
+  m3c_min_k: 5
+  m3c_trim_top_n: 1
+
+features:
+  primary_set: b8
+  sensitivity_set: a12
+  b8_names:
+    - log1p_S_M3a
+    - log1p_S_M3b
+    - S_M1b
+    - S_M2
+    - max_to_sum
+    - frac_loci_positive
+    - frac_loci_single_locus_significant
+    - log10_theta_mle
+
+ml:
+  n_train: 20000
+  n_train_null: 10000
+  n_train_positive: 10000
+  ood_shift: true
+  logreg:
+    max_iter: 1000
+    C: 1.0
+  xgb:
+    n_estimators: 80
+    max_depth: 3
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 50
+    reg_lambda: 5.0
+    eval_metric: logloss
+    random_state: 202604
+
+experiments:
+  exp1:
+    core:
+      K: 16
+      input_ng: 30.0
+      umi_mode: sscs
+      regimes: [clean, complex]
+    expansion_secondary:
+      K_grid: [1, 5, 16, 32, 64]
+      input_ng_grid: [10.0, 20.0, 30.0, 50.0]
+      umi_modes: [sscs, duplex]
+  exp2:
+    panel_K: 50
+    gene_groups:
+      myeloid_chip: 15
+      chip_driver_overlap: 15
+      lung_specific: 20
+    chip_sample_prevalence: 0.45
+    tf_grid: [0.002, 0.004]
+    strategies: [S0_none, S1a_myeloid_blacklist, S1b_aggressive_blacklist, S2_wbc_300x, S3_wbc_3000x]
+    myeloid_genes: [DNMT3A, TET2, ASXL1, PPM1D, JAK2]
+    overlap_genes: [TP53, KRAS, ATM, BRAF]
+    lung_specific_examples: [EGFR, KEAP1, STK11]
+  exp3:
+    primary_tf: 0.0001
+    tf_phase_diagram_ppm: [10, 20, 35, 50, 75, 100, 200, 400, 800]
+    K_grid: [1, 5, 16, 32, 64]
+    umi_modes: [sscs, duplex]
+    primary_model: M3a
+    input_ng_grid: [10.0, 20.0, 30.0, 50.0]

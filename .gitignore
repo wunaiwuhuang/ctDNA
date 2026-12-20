@@ -1,0 +1,21 @@
+# Local runtime environment (~671 MB); recreate from 01.src/envlists/
+02.envs/
+
+# Actual raw data study directories (archives / MAF / clinical tables); fetch per 04.RAWDATA/README.md
+# Keep the text-only manifest directory
+04.RAWDATA/[0-9][0-9].*/
+!04.RAWDATA/00.manifest/
+!04.RAWDATA/00.manifest/**
+
+# Temporary workspace: keep only README.md
+99.temp/*
+!99.temp/README.md
+
+# Python caches and local artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.part
+*.tar.gz
+.DS_Store
+.ipynb_checkpoints/

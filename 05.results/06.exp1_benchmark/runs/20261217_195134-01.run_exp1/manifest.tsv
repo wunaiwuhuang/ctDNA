@@ -1,0 +1,10 @@
+artifact	path	md5	bytes	rows
+exp1_lod95.csv	05.results/06.exp1_benchmark/exp1_lod95.csv	5b38dade787b10b8d84af2fe4a584a62	9179	17
+exp1b_sensitivity.csv	05.results/06.exp1_benchmark/exp1b_sensitivity.csv	9ab0fbb2a8dfba6f3dc609c3088b3312	97732	321
+exp1_calibration_fpr.csv	05.results/06.exp1_benchmark/exp1_calibration_fpr.csv	468a0d9443ba7995ad181d3395e36afa	112908	337
+exp1_counts.json	05.results/06.exp1_benchmark/exp1_counts.json	ce0c7300a88cb76f0fc9a9bc7ec62c43	252400	
+exp1_lod95.png	05.results/06.exp1_benchmark/exp1_lod95.png	f3a9bc34dde2d8c34e70295bc675580e	45976	
+exp1_lod95.pdf	05.results/06.exp1_benchmark/exp1_lod95.pdf	a2e39560110840ec7d5156d1b002ca75	25152	
+exp1b_sensitivity.png	05.results/06.exp1_benchmark/exp1b_sensitivity.png	bbf25493e45b49bb03c8e10c119dd49c	169443	
+exp1b_sensitivity.pdf	05.results/06.exp1_benchmark/exp1b_sensitivity.pdf	e658ceff9b6f5eb40a0e8570bbe9978e	40303	
+exp1_metadata.json	05.results/06.exp1_benchmark/exp1_metadata.json	5e728fda61b4a789fa4bc4f397179854	70582	

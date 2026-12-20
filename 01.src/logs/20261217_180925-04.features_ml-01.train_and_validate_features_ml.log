@@ -1,0 +1,15 @@
+training: total=20000 negative=10000 positive=10000 elapsed_s=8.942713 feature_elapsed_s=8.093306
+M4a: fit_s=0.357375 train_auc=0.828456 logloss=0.403977 file=m4a_logreg.pkl md5=2f28af5ec79905f9076c89932ddb93aa bytes=737
+M4b: fit_s=0.209489 train_auc=0.831752 logloss=0.399474 file=m4b_xgb.json md5=1b30ec57c4454eaca494de424d6efbe4 bytes=71249
+metadata: file=model_metadata.json md5=c9acc2624f41bb9ee1f33b8967d314b8 bytes=9062
+[PASS] feature_contract
+[PASS] permutation_invariance
+[PASS] cohort_seed_isolation_and_ood
+[PASS] independent_calibration_and_test_fpr
+[PASS] model_validity_and_data_checks
+[PASS] artifacts_and_metadata
+M4a: threshold=0.868667352677 fpr_cal=0.010000 fpr_test=0.008800 in_band=True elapsed_s=11.015441
+M4b: threshold=0.593748807907 fpr_cal=0.009700 fpr_test=0.009200 in_band=True elapsed_s=11.176668
+permutation_max_abs_diff={'b8': 0.0, 'a12': 0.0, 'M4a': 0.0, 'M4b': 0.0} sanity={'M4a': {'roc_auc': 0.996583, 'mean_score_negative': 0.2721938189775317, 'mean_score_positive': 0.9895108973806619, 'positive_mean_gt_negative': True, 'score_finite': True, 'passed': True}, 'M4b': {'roc_auc': 0.9967269999999999, 'mean_score_negative': 0.2636181448251009, 'mean_score_positive': 0.9804844301342964, 'positive_mean_gt_negative': True, 'score_finite': True, 'passed': True}}
+summary: n_checks=6 n_passed=6 n_failed=0 all_passed=True
+artifact: 05.results/04.features_ml/features_ml_validation.json md5=3e24d129f63733c16b1477dc4a11dac6 bytes=42960

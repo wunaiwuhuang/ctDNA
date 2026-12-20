@@ -1,0 +1,12 @@
+[PASS] metadata_and_config
+[PASS] main_table_schema_and_identities
+[PASS] tf_star_table_and_flags
+[PASS] input_sensitivity_coverage
+[PASS] theory_validation_10k
+[PASS] calibration_fpr_protocol_and_audit
+[PASS] plots_and_artifacts
+[PASS] independent_resimulation_and_codes
+metadata_md5=aa391dacdc9c9c74ffa6e2cf2ad9f7c1 metadata_bytes=101880 main_rows=450
+calibration: n_test_in_band=53 n_out_of_band=37 all_test_fpr_in_band=False
+summary: n_checks=8 n_passed=8 n_failed=0 all_passed=True
+artifact: 05.results/08.exp3_fn_attribution/exp3_verification.json md5=131dbcd56111d909bd6491e3a7a05a36 bytes=23455

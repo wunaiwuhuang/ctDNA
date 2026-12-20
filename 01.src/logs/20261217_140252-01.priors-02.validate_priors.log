@@ -1,0 +1,15 @@
+[PASS] top_level_schema: required top-level keys present; schema_version=1.0; generated_at=2026-12-17T06:02:49Z
+[PASS] json_no_nan_inf: recursive scan found no NaN/Inf values
+[PASS] sources_inventory_and_disk_md5: 5 studies / 11 files match inventory md5/rows and disk md5
+[PASS] mutation_spectrum_6: 6 keys valid; sum=1 within 1e-12; counts total=480554
+[PASS] mutation_spectrum_12: 12 keys valid; sum=1 within 1e-12; mapping_to_6 matches rule
+[PASS] mutation_spectrum_by_study: 3 study blocks valid; n_kept and counts sum to combined totals
+[PASS] k_avail: k_avail n=1153 histogram sums to n; by_study 3 studies sum to n=1153
+[PASS] clonal_fraction: clonal defaults match pipeline; empirical n_patients=100 and checks consistent
+[PASS] chip_vaf: chip_vaf distribution matches pipeline; n_obs=368 matches main subset; params finite
+[PASS] chip_gene_weights: top_15 15 genes; weights=counts/n_snp; sum weights<=1; TP53 present; note documents no VAF
+[PASS] cfdna_input_ng: n=96/100 missing=4; range/quantiles monotonic and self-consistent
+[PASS] cfdna_input_ng_source: source recomputation matches n=96/100, median and quantiles
+[PASS] notes: 12 notes strings cover ctDNA/TP53/CHIP-proxy/clonal/fallback facts
+[PASS] filter_audit: filter_audit reconciles for all 5 studies
+priors_validation summary: n_checks=14 passed=14 failed=0 all_passed=True

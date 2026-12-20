@@ -1,0 +1,18 @@
+artifact	path	md5	bytes	rows
+exp1_lod95.png	05.results/09.report_figures/exp1_lod95.png	5373c946ba3db00df4e6c71868361b45	149996	
+exp1_lod95.pdf	05.results/09.report_figures/exp1_lod95.pdf	186b8c7d665045b65eecf2469fbf0078	30961	
+exp1b_sensitivity.png	05.results/09.report_figures/exp1b_sensitivity.png	311316fd8090ce988feb37bab407acb8	424561	
+exp1b_sensitivity.pdf	05.results/09.report_figures/exp1b_sensitivity.pdf	45001399b9e38cd4f60e6a9baaedb197	42721	
+exp2_chip_benefit.png	05.results/09.report_figures/exp2_chip_benefit.png	9d0328cf08c531289e80a4d149f49a36	437957	
+exp2_chip_benefit.pdf	05.results/09.report_figures/exp2_chip_benefit.pdf	55f087845ca87abd039662fc9503121b	49407	
+exp3_fn_phase.png	05.results/09.report_figures/exp3_fn_phase.png	14863fd85bfceecaa8ce9365da09d73d	371776	
+exp3_fn_phase.pdf	05.results/09.report_figures/exp3_fn_phase.pdf	d0cf0adbc9d803f7ab737de092c757b7	41125	
+exp3_tf_star.png	05.results/09.report_figures/exp3_tf_star.png	ea375bbc50a9632045311b9272e9ec94	414260	
+exp3_tf_star.pdf	05.results/09.report_figures/exp3_tf_star.pdf	7b79cbe812388bf76d0095ef64d15cd2	36475	
+feature_importance.png	05.results/09.report_figures/feature_importance.png	4549bac47945c2a95f20d43a8cb9a857	172696	
+feature_importance.pdf	05.results/09.report_figures/feature_importance.pdf	f62a17eb6770cf1211476622aed8edbc	29034	
+calibration_fpr.png	05.results/09.report_figures/calibration_fpr.png	89ae9fe86de6bbfc0aa04ae72aa20770	302988	
+calibration_fpr.pdf	05.results/09.report_figures/calibration_fpr.pdf	3a2481f4b1f61005a8532905e2f77370	45693	
+report_draft_zh.md	05.results/09.report_figures/report_draft_zh.md	730d59ad531d2e5253aaa6f5af7dbfd6	44733	
+figure_table_map.csv	05.results/09.report_figures/figure_table_map.csv	8d9490784ae3c41a72f151376db41ccb	10772	28
+report_generation_metadata.json	05.results/09.report_figures/report_generation_metadata.json	b7b2f2e13f8600128d52f70c3751f197	7289	

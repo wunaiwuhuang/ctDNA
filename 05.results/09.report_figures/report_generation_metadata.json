@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "stage": "09.report_figures",
+  "generated_date": "2026-12-17",
+  "report_status": "初稿，待人类最终验收（G7）",
+  "producer_script": "01.generate_report_figures.py",
+  "producer_run_id": "20261217_202259-01.generate_report_figures",
+  "config": {
+    "paths_file": "00.topInfo/01.config/paths_hku-sbms-spgpu.yaml",
+    "paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+    "pipeline_file": "00.topInfo/01.config/pipeline.yaml",
+    "pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+    "workflow_file": "00.topInfo/02.activedoc/2026-12-16_workflow_v1.md",
+    "workflow_md5": "44e5e1930de3419668e700f597146728",
+    "priors_file": "05.results/01.priors/priors.json",
+    "priors_md5": "e3f7bd694df2d0b14adb172853525410"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-4.18.0-553.27.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "statsmodels": "0.15.0",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.2",
+    "matplotlib": "3.11.2",
+    "yaml": "6.0.5"
+  },
+  "source_artifacts": {
+    "evaluation_validation": {
+      "rel_path": "05.results/05.evaluation/evaluation_validation.json",
+      "md5": "967da1b5fcc58a48908af70126c69a86"
+    },
+    "evaluation_verification": {
+      "rel_path": "05.results/05.evaluation/evaluation_verification.json",
+      "md5": "9ed6d1a88e09969ed3cc2d197059ba68"
+    },
+    "exp1_calibration_fpr": {
+      "rel_path": "05.results/06.exp1_benchmark/exp1_calibration_fpr.csv",
+      "md5": "468a0d9443ba7995ad181d3395e36afa"
+    },
+    "exp1_lod95": {
+      "rel_path": "05.results/06.exp1_benchmark/exp1_lod95.csv",
+      "md5": "5b38dade787b10b8d84af2fe4a584a62"
+    },
+    "exp1_metadata": {
+      "rel_path": "05.results/06.exp1_benchmark/exp1_metadata.json",
+      "md5": "5e728fda61b4a789fa4bc4f397179854"
+    },
+    "exp1_verification": {
+      "rel_path": "05.results/06.exp1_benchmark/exp1_verification.json",
+      "md5": "c5b164bf4a68305c5c8af7bf5b0a9248"
+    },
+    "exp1b_sensitivity": {
+      "rel_path": "05.results/06.exp1_benchmark/exp1b_sensitivity.csv",
+      "md5": "9ab0fbb2a8dfba6f3dc609c3088b3312"
+    },
+    "exp2_calibration_fpr": {
+      "rel_path": "05.results/07.exp2_chip_filter/exp2_calibration_fpr.csv",
+      "md5": "3bcbeedd3d258755b07d2e6ba921d988"
+    },
+    "exp2_chip_benefit": {
+      "rel_path": "05.results/07.exp2_chip_filter/exp2_chip_benefit.csv",
+      "md5": "643b006119a852f278a3c7d472637800"
+    },
+    "exp2_lod_counts": {
+      "rel_path": "05.results/07.exp2_chip_filter/exp2_lod_counts.json",
+      "md5": "2a48e4912431d7ebee2f9d0e05f48343"
+    },
+    "exp2_metadata": {
+      "rel_path": "05.results/07.exp2_chip_filter/exp2_metadata.json",
+      "md5": "a04ec8025e27dd3eaf5a167b7196a3b8"
+    },
+    "exp2_verification": {
+      "rel_path": "05.results/07.exp2_chip_filter/exp2_verification.json",
+      "md5": "a34c35ec31716dab4c6adde2cc47bc89"
+    },
+    "exp3_calibration_fpr": {
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_calibration_fpr.csv",
+      "md5": "a178cfc3a412998909b626e70d1bbc6b"
+    },
+    "exp3_fn_attribution": {
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_fn_attribution.csv",
+      "md5": "598e6238ab0f644f03c54e65ea056470"
+    },
+    "exp3_input_sensitivity": {
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_input_sensitivity.csv",
+      "md5": "9363e9a4c024155799551329c78aac13"
+    },
+    "exp3_metadata": {
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_metadata.json",
+      "md5": "aa391dacdc9c9c74ffa6e2cf2ad9f7c1"
+    },
+    "exp3_tf_star": {
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_tf_star.csv",
+      "md5": "0cd9b4f72d8c9e1d1a9be3768c5eae39"
+    },
+    "exp3_theory_validation": {
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_theory_validation.csv",
+      "md5": "34f43e2df83640bfc5685a434a0aac91"
+    },
+    "exp3_verification": {
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_verification.json",
+      "md5": "131dbcd56111d909bd6491e3a7a05a36"
+    },
+    "features_ml_validation": {
+      "rel_path": "05.results/04.features_ml/features_ml_validation.json",
+      "md5": "3e24d129f63733c16b1477dc4a11dac6"
+    },
+    "features_ml_verification": {
+      "rel_path": "05.results/04.features_ml/features_ml_verification.json",
+      "md5": "907362bc9ee5b29951091771342c89a8"
+    },
+    "model_metadata": {
+      "rel_path": "05.results/04.features_ml/model_metadata.json",
+      "md5": "c9acc2624f41bb9ee1f33b8967d314b8"
+    },
+    "priors": {
+      "rel_path": "05.results/01.priors/priors.json",
+      "md5": "e3f7bd694df2d0b14adb172853525410"
+    }
+  },
+  "artifacts": {
+    "exp1_lod95.png": {
+      "md5": "3345821168155c8f7a58785163acee0a",
+      "bytes": 150532
+    },
+    "exp1_lod95.pdf": {
+      "md5": "c643e69d1e61398d2caeb5fd6f40d001",
+      "bytes": 30966
+    },
+    "exp1b_sensitivity.png": {
+      "md5": "311316fd8090ce988feb37bab407acb8",
+      "bytes": 424561
+    },
+    "exp1b_sensitivity.pdf": {
+      "md5": "23465e871d1084dd002947d8bb6fad75",
+      "bytes": 42721
+    },
+    "exp2_chip_benefit.png": {
+      "md5": "3f7ed41e5f94381cd972e48134a20cfd",
+      "bytes": 417706
+    },
+    "exp2_chip_benefit.pdf": {
+      "md5": "8a4ff0adda6d8669b203f92cc0ed87d5",
+      "bytes": 38894
+    },
+    "exp3_fn_phase.png": {
+      "md5": "14863fd85bfceecaa8ce9365da09d73d",
+      "bytes": 371776
+    },
+    "exp3_fn_phase.pdf": {
+      "md5": "beefc9fd22693307d13297876b06e2dd",
+      "bytes": 41125
+    },
+    "exp3_tf_star.png": {
+      "md5": "ea375bbc50a9632045311b9272e9ec94",
+      "bytes": 414260
+    },
+    "exp3_tf_star.pdf": {
+      "md5": "bff30360ef2fb35ad2ff5e8d357c9d57",
+      "bytes": 36475
+    },
+    "feature_importance.png": {
+      "md5": "4549bac47945c2a95f20d43a8cb9a857",
+      "bytes": 172696
+    },
+    "feature_importance.pdf": {
+      "md5": "83700311a16bdf9f386236e7b4d3f9f4",
+      "bytes": 29034
+    },
+    "calibration_fpr.png": {
+      "md5": "89ae9fe86de6bbfc0aa04ae72aa20770",
+      "bytes": 302988
+    },
+    "calibration_fpr.pdf": {
+      "md5": "2f258703c26623e2de27fc392b503ddf",
+      "bytes": 45693
+    },
+    "report_draft_zh.md": {
+      "md5": "730d59ad531d2e5253aaa6f5af7dbfd6",
+      "bytes": 44733
+    },
+    "figure_table_map.csv": {
+      "md5": "baeab7b241c5d6268ceebc5d0b1462f6",
+      "bytes": 10772
+    }
+  },
+  "figure_labels": {
+    "exp1_lod95": "Exp1A clean vs complex LoD95 with CI, boundary and test-FPR status",
+    "exp1b_sensitivity": "Exp1B full 320-row sensitivity grid summary",
+    "exp2_chip_benefit": "Exp2 five CHIP filtering strategies comparison",
+    "exp3_fn_phase": "Exp3 M3a dual-source FN share phase diagram",
+    "exp3_tf_star": "Exp3 50-group TF* values and status matrices",
+    "feature_importance": "B8 feature importance (M4b) and M4a coefficients",
+    "calibration_fpr": "Independent calibration/test FPR summary (Exp1A/Exp2/Exp3)"
+  },
+  "notes": [
+    "All figures use English labels (DejaVu Sans) to avoid missing CJK glyphs; Chinese captions are in report/README.",
+    "All values are read from stable tables under 05.results; no upstream artifact was modified.",
+    "Report status is draft pending human final acceptance (G7); not a clinical diagnostic claim."
+  ]
+}

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/data/users/wuguojia/data/projects/ctDNA_Toolbench/01.src/script/09.report_figures/01.generate_report_figures.py", line 108, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/data/users/wuguojia/data/projects/ctDNA_Toolbench/01.src/script/09.report_figures/01.generate_report_figures.py", line 87, in main
+    fig_paths = _generate_figures(data, out_dir, plt)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/users/wuguojia/data/projects/ctDNA_Toolbench/01.src/script/09.report_figures/01.generate_report_figures.py", line 56, in _generate_figures
+    paths += make_exp1b_sensitivity(data, out_dir, plt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/users/wuguojia/data/projects/ctDNA_Toolbench/01.src/script/09.report_figures/report_fig_exp1.py", line 275, in make_exp1b_sensitivity
+    im_c = _plot_m3a_heatmap(axes[0, 2], rows, "sscs")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/users/wuguojia/data/projects/ctDNA_Toolbench/01.src/script/09.report_figures/report_fig_exp1.py", line 170, in _plot_m3a_heatmap
+    cmap = plt.get_cmap("magma").copy()
+           ^^^
+NameError: name 'plt' is not defined

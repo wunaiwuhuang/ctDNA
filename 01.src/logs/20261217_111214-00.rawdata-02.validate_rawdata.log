@@ -1,0 +1,13 @@
+== validate nsclc_tracerx_2017 ==
+[validated] nsclc_tracerx_2017 archive_md5=c4006c662ece2e125b2f05babcac8345 files=8 mutations=1 clinical=2 meta=5
+== validate luad_tcga_pan_can_atlas_2018 ==
+[validated] luad_tcga_pan_can_atlas_2018 archive_md5=b2f4812aa1c4d686eb9fe091b1b53fe6 files=30 mutations=1 clinical=3 meta=26
+== validate lusc_tcga_pan_can_atlas_2018 ==
+[validated] lusc_tcga_pan_can_atlas_2018 archive_md5=d132c813db1f68310e762406849c06f7 files=30 mutations=1 clinical=3 meta=26
+== validate cfdna_msk_2019 ==
+[validated] cfdna_msk_2019 archive_md5=2a43277d242f2bd49029328d1dc755c6 files=8 mutations=1 clinical=2 meta=5
+== validate msk_ch_2020 ==
+[validated] msk_ch_2020 archive_md5=f8d8779b2bb21b02db92c4f70b6ce004 files=7 mutations=1 clinical=2 meta=4
+[artifacts] registered 05.results/00.rawdata/rawdata_inventory.json
+[summary] studies=5 archives=5 extracted_files=83 total_bytes=2252047052
+[done] 05.results/00.rawdata/rawdata_inventory.json

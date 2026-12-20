@@ -1,0 +1,707 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T09:35:16Z",
+  "run_date": "2026-12-17",
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "yaml": "6.0.5"
+  },
+  "seed": 202604,
+  "config": {
+    "paths_file": "00.topInfo/01.config/paths_hku-sbms-spgpu.yaml",
+    "paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+    "pipeline_file": "00.topInfo/01.config/pipeline.yaml",
+    "pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+    "priors_file": "05.results/01.priors/priors.json",
+    "priors_md5": "e3f7bd694df2d0b14adb172853525410"
+  },
+  "validation_spec": {
+    "models": [
+      "M1a",
+      "M1b",
+      "M2",
+      "M3a",
+      "M3b",
+      "M3c"
+    ],
+    "target_fpr": 0.01,
+    "n_calibration_null": 10000,
+    "n_test_null": 5000,
+    "fpr_validation_band": [
+      0.0075,
+      0.0125
+    ],
+    "scenario_seeds": {
+      "calibration": 205605,
+      "test": 205606,
+      "m3b_complex": 205607
+    },
+    "caller_params": {
+      "m1a_min_support": 2,
+      "m1b_min_loci": 2,
+      "theta_grid_log10_range": [
+        -6.5,
+        -1.0
+      ],
+      "theta_grid_points": 120,
+      "m3c_min_k": 5,
+      "m3c_trim_top_n": 1,
+      "overdispersion": {
+        "clean": null,
+        "complex": 4.0,
+        "mild": 10.0
+      }
+    },
+    "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+    "null_scenario": {
+      "tracking_mode": "tumor_informed",
+      "regime": "clean",
+      "tf": 0.0
+    }
+  },
+  "checks": [
+    {
+      "name": "observation_layer_and_seeds",
+      "passed": true,
+      "metrics": {
+        "calibration_seed": 205605,
+        "test_seed": 205606,
+        "seeds_distinct": 1,
+        "meta_seeds_match": true,
+        "n_calibration_null": 10000,
+        "n_test_null": 5000,
+        "K": 16,
+        "tracking_mode": "tumor_informed",
+        "regime": "clean",
+        "umi_mode": "sscs",
+        "calibration_shape": [
+          10000,
+          16
+        ],
+        "test_shape": [
+          5000,
+          16
+        ],
+        "shape_matches_meta": true,
+        "calibration_obs_keys": [
+          "D",
+          "c",
+          "e_hat",
+          "keep",
+          "n"
+        ],
+        "test_obs_keys": [
+          "D",
+          "c",
+          "e_hat",
+          "keep",
+          "n"
+        ],
+        "expected_obs_keys": [
+          "D",
+          "c",
+          "e_hat",
+          "keep",
+          "n"
+        ],
+        "obs_keys_exact": true,
+        "calibration_truth_overlap": [],
+        "test_truth_overlap": [],
+        "obs_valid": true,
+        "first_rows_D_differ": true
+      }
+    },
+    {
+      "name": "six_models_calibration_and_fpr_band",
+      "passed": true,
+      "metrics": {
+        "target_fpr": 0.01,
+        "fpr_validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "model_count": 6,
+        "models_in_band": 6,
+        "models": {
+          "M1a": {
+            "threshold": 1.5852463626758884,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.0106,
+            "test_fpr_in_band": true,
+            "calibration_exceed_count": 100,
+            "test_exceed_count": 53,
+            "threshold_rule_k": 100,
+            "elapsed_total_s": 0.017566
+          },
+          "M1b": {
+            "threshold": 0.5271017274651509,
+            "calibration_fpr": 0.0098,
+            "test_fpr": 0.0098,
+            "test_fpr_in_band": true,
+            "calibration_exceed_count": 98,
+            "test_exceed_count": 49,
+            "threshold_rule_k": 100,
+            "elapsed_total_s": 0.017126
+          },
+          "M2": {
+            "threshold": 4.425263456356968,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.0122,
+            "test_fpr_in_band": true,
+            "calibration_exceed_count": 100,
+            "test_exceed_count": 61,
+            "threshold_rule_k": 100,
+            "elapsed_total_s": 0.018787
+          },
+          "M3a": {
+            "threshold": 4.812877956905922,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.011,
+            "test_fpr_in_band": true,
+            "calibration_exceed_count": 100,
+            "test_exceed_count": 55,
+            "threshold_rule_k": 100,
+            "elapsed_total_s": 1.161263
+          },
+          "M3b": {
+            "threshold": 4.8129130066940995,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.011,
+            "test_fpr_in_band": true,
+            "calibration_exceed_count": 100,
+            "test_exceed_count": 55,
+            "threshold_rule_k": 100,
+            "elapsed_total_s": 1.933459
+          },
+          "M3c": {
+            "threshold": 3.054816787430177,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.0102,
+            "test_fpr_in_band": true,
+            "calibration_exceed_count": 100,
+            "test_exceed_count": 51,
+            "threshold_rule_k": 100,
+            "elapsed_total_s": 1.493931
+          }
+        }
+      }
+    },
+    {
+      "name": "threshold_calibration_protocol",
+      "passed": true,
+      "metrics": {
+        "calibration_seed": 205605,
+        "test_seed": 205606,
+        "seeds_distinct": true,
+        "n_calibration_null": 10000,
+        "n_test_null": 5000,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "models": {
+          "M1a": {
+            "threshold": 1.5852463626758884,
+            "threshold_rule_k": 100,
+            "expected_k": 100,
+            "calibration_exceed_count": 100,
+            "threshold_recomputed_from_cal_scores": true,
+            "threshold_source": "calibration_null_only",
+            "test_scores_used_for_threshold": false
+          },
+          "M1b": {
+            "threshold": 0.5271017274651509,
+            "threshold_rule_k": 100,
+            "expected_k": 100,
+            "calibration_exceed_count": 98,
+            "threshold_recomputed_from_cal_scores": true,
+            "threshold_source": "calibration_null_only",
+            "test_scores_used_for_threshold": false
+          },
+          "M2": {
+            "threshold": 4.425263456356968,
+            "threshold_rule_k": 100,
+            "expected_k": 100,
+            "calibration_exceed_count": 100,
+            "threshold_recomputed_from_cal_scores": true,
+            "threshold_source": "calibration_null_only",
+            "test_scores_used_for_threshold": false
+          },
+          "M3a": {
+            "threshold": 4.812877956905922,
+            "threshold_rule_k": 100,
+            "expected_k": 100,
+            "calibration_exceed_count": 100,
+            "threshold_recomputed_from_cal_scores": true,
+            "threshold_source": "calibration_null_only",
+            "test_scores_used_for_threshold": false
+          },
+          "M3b": {
+            "threshold": 4.8129130066940995,
+            "threshold_rule_k": 100,
+            "expected_k": 100,
+            "calibration_exceed_count": 100,
+            "threshold_recomputed_from_cal_scores": true,
+            "threshold_source": "calibration_null_only",
+            "test_scores_used_for_threshold": false
+          },
+          "M3c": {
+            "threshold": 3.054816787430177,
+            "threshold_rule_k": 100,
+            "expected_k": 100,
+            "calibration_exceed_count": 100,
+            "threshold_recomputed_from_cal_scores": true,
+            "threshold_source": "calibration_null_only",
+            "test_scores_used_for_threshold": false
+          }
+        }
+      }
+    },
+    {
+      "name": "threshold_rule_contract",
+      "passed": true,
+      "metrics": {
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "exact_k_cut_case": true,
+        "k_zero_uses_max_case": true,
+        "conservative_tie_case": true,
+        "all_equal_safe_case": true,
+        "near_one_boundary_case": true,
+        "invalid_target_fpr_count": 9,
+        "invalid_target_fpr_all_rejected": true,
+        "invalid_scores_count": 6,
+        "invalid_scores_all_rejected": true
+      }
+    },
+    {
+      "name": "interface_and_predict_consistency",
+      "passed": true,
+      "metrics": {
+        "models": {
+          "M1a": {
+            "subset_size": 64,
+            "fit_threshold_equals_from_scores": true,
+            "fit_threshold_returns_python_float": true,
+            "subset_predict_matches_score_gt": true,
+            "strict_gt_at_max_score_all_zero": true,
+            "full_test_predict_matches": true
+          },
+          "M1b": {
+            "subset_size": 64,
+            "fit_threshold_equals_from_scores": true,
+            "fit_threshold_returns_python_float": true,
+            "subset_predict_matches_score_gt": true,
+            "strict_gt_at_max_score_all_zero": true,
+            "full_test_predict_matches": true
+          },
+          "M2": {
+            "subset_size": 64,
+            "fit_threshold_equals_from_scores": true,
+            "fit_threshold_returns_python_float": true,
+            "subset_predict_matches_score_gt": true,
+            "strict_gt_at_max_score_all_zero": true,
+            "full_test_predict_matches": true
+          },
+          "M3a": {
+            "subset_size": 64,
+            "fit_threshold_equals_from_scores": true,
+            "fit_threshold_returns_python_float": true,
+            "subset_predict_matches_score_gt": true,
+            "strict_gt_at_max_score_all_zero": true,
+            "full_test_predict_matches": true
+          },
+          "M3b": {
+            "subset_size": 64,
+            "fit_threshold_equals_from_scores": true,
+            "fit_threshold_returns_python_float": true,
+            "subset_predict_matches_score_gt": true,
+            "strict_gt_at_max_score_all_zero": true,
+            "full_test_predict_matches": true
+          },
+          "M3c": {
+            "subset_size": 64,
+            "fit_threshold_equals_from_scores": true,
+            "fit_threshold_returns_python_float": true,
+            "subset_predict_matches_score_gt": true,
+            "strict_gt_at_max_score_all_zero": true,
+            "full_test_predict_matches": true
+          }
+        }
+      }
+    },
+    {
+      "name": "m3b_kappa_and_binomial_mode",
+      "passed": true,
+      "metrics": {
+        "clean_kappa_effective": "binomial",
+        "clean_mode_is_binomial": true,
+        "clean_score_finite": true,
+        "clean_score_shape": [
+          256
+        ],
+        "complex_kappa_configured": 4.0,
+        "complex_kappa_effective": 4.0,
+        "complex_kappa_effective_matches": true,
+        "complex_smoke_n": 500,
+        "complex_smoke_seed": 205607,
+        "complex_smoke_wbc_depth": 0,
+        "complex_score_finite": true,
+        "complex_score_shape": [
+          500
+        ],
+        "complex_score_max": 9.659479286861263,
+        "samples_differing_from_binomial": 46,
+        "theta_grid_points": 120,
+        "theta_grid_log10_range": [
+          -6.5,
+          -1.0
+        ],
+        "invalid_kappa_count": 7,
+        "invalid_kappa_all_rejected": true
+      }
+    },
+    {
+      "name": "m3c_single_locus_chip_outlier",
+      "passed": true,
+      "metrics": {
+        "K": 20,
+        "outlier_index": 7,
+        "outlier_n": 40,
+        "depth": 3000,
+        "e_hat": 1e-05,
+        "c": 0.5,
+        "m3a_score": 257.14021121960536,
+        "m3a_theta_hat": 0.0012736262949268804,
+        "m3a_theta_status": "ok",
+        "m3c_score": 0.0,
+        "m3c_theta_hat": 0.0,
+        "m3c_theta_status": "boundary_zero",
+        "m3c_status": "ok",
+        "m3c_K_valid": 20,
+        "m3c_K_kept": 19,
+        "m3c_trimmed_indices": [
+          [
+            7
+          ]
+        ],
+        "tie_break_n": [
+          5,
+          5,
+          0,
+          0,
+          0
+        ],
+        "tie_break_trimmed_indices": [
+          [
+            0
+          ]
+        ],
+        "tie_break_K_kept": 4
+      }
+    },
+    {
+      "name": "m1a_m1b_behavior",
+      "passed": true,
+      "metrics": {
+        "single_high_n": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "two_medium_n": [
+          8,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "subthreshold_n": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "single_high_M1a": 47.97988418002288,
+        "single_high_M1b": 0.0,
+        "two_medium_M1a": 15.899624801422899,
+        "two_medium_M1b": 15.899624801422899,
+        "two_medium_M1b_min_loci_3": 0.0,
+        "subthreshold_M1a": 0.0,
+        "subthreshold_M1b": 0.0
+      }
+    },
+    {
+      "name": "zero_and_boundary_cases",
+      "passed": true,
+      "metrics": {
+        "all_zero_scores": {
+          "M1a": 0.0,
+          "M1b": 0.0,
+          "M2": 0.0,
+          "M3a": 0.0,
+          "M3b": 0.0,
+          "M3c": 0.0
+        },
+        "depth_zero_scores": {
+          "M1a": 0.0,
+          "M1b": 0.0,
+          "M2": 0.0,
+          "M3a": 0.0,
+          "M3b": 0.0,
+          "M3c": 0.0
+        },
+        "all_masked_scores": {
+          "M1a": 0.0,
+          "M1b": 0.0,
+          "M2": 0.0,
+          "M3a": 0.0,
+          "M3b": 0.0,
+          "M3c": 0.0
+        },
+        "m2_zero_N_obs": 0,
+        "m2_zero_lambda0": 0.24000000000000002,
+        "masked_M1b_status": [
+          "insufficient_loci",
+          "insufficient_loci"
+        ],
+        "masked_M3a_theta_status": [
+          "no_valid_loci",
+          "no_valid_loci"
+        ],
+        "masked_M3b_theta_status": [
+          "no_valid_loci",
+          "no_valid_loci"
+        ],
+        "masked_M3c_status": [
+          "insufficient_loci",
+          "insufficient_loci"
+        ],
+        "masked_M3c_trimmed_indices": [
+          [],
+          []
+        ],
+        "insufficient_M3c_score": 0.0,
+        "insufficient_M3c_status": "insufficient_loci",
+        "insufficient_M3c_K_valid": 4,
+        "insufficient_M3c_K_kept": 0,
+        "insufficient_M3c_trimmed_indices": []
+      }
+    },
+    {
+      "name": "keep_mask_and_isolation",
+      "passed": true,
+      "metrics": {
+        "partial_keep_max_abs_score_diff": {
+          "M1a": 0.0,
+          "M1b": 0.0,
+          "M2": 0.0,
+          "M3a": 0.0,
+          "M3b": 0.0,
+          "M3c": 0.0
+        },
+        "partial_keep_K_valid_all_5": true,
+        "parametric_obs_keys": [
+          "D",
+          "c",
+          "e_hat",
+          "keep",
+          "n"
+        ],
+        "extra_keys_added": [
+          "e_true",
+          "M_tumor",
+          "truth_shadow"
+        ],
+        "extra_key_max_abs_score_diff": {
+          "M1a": 0.0,
+          "M1b": 0.0,
+          "M2": 0.0,
+          "M3a": 0.0,
+          "M3b": 0.0,
+          "M3c": 0.0
+        },
+        "isolation_rows": 64
+      }
+    },
+    {
+      "name": "invalid_input_errors",
+      "passed": true,
+      "metrics": {
+        "invalid_obs_case_results": {
+          "not_mapping": true,
+          "missing_keep": true,
+          "one_dimensional_D": true,
+          "shape_mismatch": true,
+          "negative_D": true,
+          "negative_n": true,
+          "fractional_D": true,
+          "fractional_n": true,
+          "n_greater_than_D": true,
+          "e_hat_zero": true,
+          "e_hat_one": true,
+          "e_hat_nan": true,
+          "D_nan": true,
+          "D_bool": true,
+          "c_negative": true,
+          "c_inf": true,
+          "keep_non_binary": true,
+          "keep_float": true
+        },
+        "invalid_obs_count": 18,
+        "invalid_obs_all_rejected": true,
+        "models_rejecting_missing_keep_and_negative_n": {
+          "M1a": true,
+          "M1b": true,
+          "M2": true,
+          "M3a": true,
+          "M3b": true,
+          "M3c": true
+        },
+        "all_models_reject_invalid_obs": true,
+        "invalid_constructor_results": {
+          "M1a_min_support_0": true,
+          "M1a_min_support_bool": true,
+          "M1b_min_loci_0": true,
+          "M3a_points_1": true,
+          "M3a_range_reversed": true,
+          "M3b_kappa_negative": true,
+          "M3c_min_k_0": true,
+          "M3c_trim_0": true,
+          "unknown_model_id": true
+        },
+        "invalid_constructor_count": 9,
+        "invalid_constructor_all_rejected": true,
+        "invalid_threshold_count": 6,
+        "invalid_threshold_all_rejected": true,
+        "invalid_target_fpr_count": 5,
+        "invalid_target_fpr_all_rejected": true
+      }
+    },
+    {
+      "name": "ml_caller_adapter",
+      "passed": true,
+      "metrics": {
+        "callable_path": {
+          "is_base_subclass": true,
+          "model_id": "M4a",
+          "predictor_source": "predict_fn",
+          "score_shape": [
+            64
+          ],
+          "score_finite": true,
+          "max_abs_diff_vs_expected": 0.0,
+          "threshold_python_float": true,
+          "threshold_finite": true,
+          "predict_matches_gt": true,
+          "score_details_matches": true
+        },
+        "model_paths": {
+          "sklearn_logistic_C": 1.0,
+          "sklearn_logistic_max_iter": 1000,
+          "sklearn_predict_proba_source": "predict_proba",
+          "sklearn_score_shape": [
+            64
+          ],
+          "sklearn_score_finite": true,
+          "sklearn_proba_max_abs_diff": 0.0,
+          "sklearn_proba_in_01": true,
+          "decision_function_source": "decision_function",
+          "decision_score_finite": true,
+          "decision_max_abs_diff": 0.0,
+          "bad_proba_raises": true
+        },
+        "isolation": {
+          "seen_keys_first_call": [
+            "D",
+            "c",
+            "e_hat",
+            "keep",
+            "n"
+          ],
+          "seen_keys_second_call": [
+            "D",
+            "c",
+            "e_hat",
+            "keep",
+            "n"
+          ],
+          "values_identical": true
+        },
+        "invalid_inputs": {
+          "invalid_case_results": {
+            "feature_1d": true,
+            "feature_nan": true,
+            "feature_wrong_rows": true,
+            "feature_raises": true,
+            "pred_wrong_len": true,
+            "pred_nan": true,
+            "pred_2d": true,
+            "constructor_bad_feature_fn": true,
+            "constructor_both_sources": true,
+            "constructor_no_source": true,
+            "constructor_bad_model": true
+          },
+          "invalid_case_count": 11,
+          "invalid_all_rejected": true
+        },
+        "demo_features_note": "fixture features only; B8/A12 live in 04.features_ml"
+      }
+    }
+  ],
+  "summary": {
+    "n_checks": 12,
+    "n_passed": 12,
+    "n_failed": 0,
+    "check_names": [
+      "observation_layer_and_seeds",
+      "six_models_calibration_and_fpr_band",
+      "threshold_calibration_protocol",
+      "threshold_rule_contract",
+      "interface_and_predict_consistency",
+      "m3b_kappa_and_binomial_mode",
+      "m3c_single_locus_chip_outlier",
+      "m1a_m1b_behavior",
+      "zero_and_boundary_cases",
+      "keep_mask_and_isolation",
+      "invalid_input_errors",
+      "ml_caller_adapter"
+    ]
+  },
+  "all_passed": true
+}

@@ -1,0 +1,1 @@
+05.results/00.rawdata/rawdata_inventory.json

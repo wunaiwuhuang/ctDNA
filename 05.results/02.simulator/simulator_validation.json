@@ -1,0 +1,1274 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T09:05:11Z",
+  "run_date": "2026-12-17",
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "yaml": "6.0.5"
+  },
+  "seed": 202604,
+  "config": {
+    "paths_file": "00.topInfo/01.config/paths_hku-sbms-spgpu.yaml",
+    "paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+    "pipeline_file": "00.topInfo/01.config/pipeline.yaml",
+    "pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+    "priors_file": "05.results/01.priors/priors.json",
+    "priors_md5": "e3f7bd694df2d0b14adb172853525410"
+  },
+  "validation_spec": {
+    "n_zero_samples": 10000,
+    "physical_zero_abs_diff_threshold": 0.008,
+    "performance_budget_s": 600.0,
+    "K_core": 16,
+    "panel_K": 50,
+    "input_ng": 30.0,
+    "tf": 0.0001,
+    "umi_mode": "sscs",
+    "wbc_depth_300": 300,
+    "wbc_depth_3000": 3000,
+    "scenario_seeds": {
+      "clean": 202604,
+      "complex": 202605,
+      "fixed_panel": 202606
+    }
+  },
+  "checks": [
+    {
+      "name": "clean_physical_zero_analytical",
+      "passed": true,
+      "metrics": {
+        "n": 10000,
+        "K": 16,
+        "seed": 202604,
+        "input_ng": 30.0,
+        "tf": 0.0001,
+        "umi_mode": "sscs",
+        "tracking_mode": "tumor_informed",
+        "regime": "clean",
+        "empirical_zero_prob": 0.0804,
+        "theoretical_zero_prob_mean": 0.07626924402529255,
+        "abs_diff": 0.0041307559747074535,
+        "threshold_abs_diff": 0.008,
+        "physical_zero_count": 804,
+        "molecule_present_count": 9196,
+        "pass": true
+      }
+    },
+    {
+      "name": "complex_wbc_physical_zero_analytical",
+      "passed": true,
+      "metrics": {
+        "n": 10000,
+        "K": 16,
+        "seed": 202605,
+        "input_ng": 30.0,
+        "tf": 0.0001,
+        "umi_mode": "sscs",
+        "tracking_mode": "tumor_informed",
+        "regime": "complex",
+        "wbc_depth": 300,
+        "wbc_min_support": 2,
+        "wbc_mode": "mechanistic",
+        "empirical_zero_prob": 0.081,
+        "theoretical_zero_prob_mean": 0.0767977263587234,
+        "abs_diff": 0.004202273641276608,
+        "threshold_abs_diff": 0.008,
+        "empirical_zero_prob_pre_filter": 0.0804,
+        "theoretical_zero_prob_pre_filter_mean": 0.07624147624084734,
+        "abs_diff_pre_filter": 0.004158523759152655,
+        "physical_zero_count": 810,
+        "molecule_present_count": 9190,
+        "physical_zero_pre_filter_count": 804,
+        "molecule_present_pre_filter_count": 9196,
+        "chip_sample_count": 847,
+        "chip_sample_fraction_empirical": 0.0847,
+        "n_wbc_filtered_loci": 418,
+        "n_wbc_filtered_samples": 418,
+        "n_wbc_filtered_chip_loci": 418,
+        "n_wbc_filtered_nonchip_loci": 0,
+        "pass": true,
+        "f_chip_min_observed": 0.000500611024442295,
+        "f_chip_max_observed": 0.04977825008788554,
+        "f_chip_range_configured": [
+          0.0005,
+          0.05
+        ],
+        "chip_sample_prevalence_configured": 0.0875,
+        "chip_locus_count": 847
+      }
+    },
+    {
+      "name": "identity_clean_k16",
+      "passed": true,
+      "metrics": {
+        "items": {
+          "n_identity": {
+            "max_abs_err": 0,
+            "checked_elements": 160000,
+            "passed": true
+          },
+          "D_identity": {
+            "max_abs_err": 0,
+            "checked_elements": 160000,
+            "passed": true
+          },
+          "N_pool_identity": {
+            "max_abs_err": 0,
+            "checked_elements": 160000,
+            "passed": true
+          },
+          "physical_zero_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "physical_zero_pre_filter_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "M_prime_tumor_kept_total_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "M_tumor_total_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "chip_present_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "mechanistic_m_chip_res_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 160000,
+            "passed": true
+          },
+          "theoretical_zero_prob_formula": {
+            "max_abs_err": 0.0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "theoretical_zero_prob_pre_filter_formula": {
+            "max_abs_err": 0.0,
+            "checked_elements": 10000,
+            "passed": true
+          }
+        },
+        "passed": true,
+        "n_samples": 10000,
+        "K": 16,
+        "tracking_mode": "tumor_informed",
+        "regime": "clean",
+        "wbc_depth": 0,
+        "seed": 202604
+      }
+    },
+    {
+      "name": "integrity_clean_k16",
+      "passed": true,
+      "metrics": {
+        "n_samples": 10000,
+        "K": 16,
+        "obs_keys": [
+          "D",
+          "c",
+          "e_hat",
+          "keep",
+          "n"
+        ],
+        "truth_keys": [
+          "M_chip",
+          "M_prime_chip",
+          "M_prime_tumor",
+          "M_prime_tumor_kept_total",
+          "M_prime_wt",
+          "M_tumor",
+          "M_tumor_total",
+          "M_wt",
+          "N_pool",
+          "chip_clone_count",
+          "chip_locus",
+          "chip_present",
+          "e_true",
+          "f_chip",
+          "f_tumor",
+          "m_chip_res",
+          "m_err",
+          "n_wbc",
+          "physical_zero",
+          "physical_zero_pre_filter",
+          "tf",
+          "theoretical_zero_prob",
+          "theoretical_zero_prob_pre_filter"
+        ],
+        "truth_required_fields": [
+          "M_tumor",
+          "M_prime_tumor",
+          "f_tumor",
+          "f_chip",
+          "e_true",
+          "M_prime_chip",
+          "M_prime_wt",
+          "m_chip_res",
+          "m_err",
+          "n_wbc",
+          "physical_zero",
+          "physical_zero_pre_filter",
+          "chip_present",
+          "chip_locus",
+          "M_tumor_total",
+          "M_prime_tumor_kept_total",
+          "theoretical_zero_prob",
+          "theoretical_zero_prob_pre_filter",
+          "tf"
+        ],
+        "truth_extra_fields": [
+          "M_chip",
+          "M_wt",
+          "N_pool",
+          "chip_clone_count"
+        ],
+        "truth_missing_fields": [],
+        "obs_truth_key_overlap": [],
+        "shape_dtype_mismatches": [],
+        "arrays_checked": 28,
+        "numeric_elements_checked": 2780000,
+        "nonfinite_count": 0,
+        "negative_count": 0,
+        "boolean_field_checks": {
+          "obs.keep": {
+            "dtype": "bool",
+            "shape": [
+              10000,
+              16
+            ],
+            "passed": true
+          },
+          "truth.physical_zero": {
+            "dtype": "bool",
+            "shape": [
+              10000
+            ],
+            "passed": true
+          },
+          "truth.physical_zero_pre_filter": {
+            "dtype": "bool",
+            "shape": [
+              10000
+            ],
+            "passed": true
+          },
+          "truth.chip_present": {
+            "dtype": "bool",
+            "shape": [
+              10000
+            ],
+            "passed": true
+          },
+          "truth.chip_locus": {
+            "dtype": "bool",
+            "shape": [
+              10000,
+              16
+            ],
+            "passed": true
+          }
+        },
+        "items": {
+          "obs_keys_exact": true,
+          "truth_required_fields_present": true,
+          "obs_truth_separation": true,
+          "shapes_dtypes_correct": true,
+          "no_nonfinite": true,
+          "no_negative": true,
+          "booleans_correct": true
+        },
+        "passed": true,
+        "tracking_mode": "tumor_informed",
+        "regime": "clean",
+        "wbc_depth": 0,
+        "seed": 202604
+      }
+    },
+    {
+      "name": "identity_complex_k16",
+      "passed": true,
+      "metrics": {
+        "items": {
+          "n_identity": {
+            "max_abs_err": 0,
+            "checked_elements": 160000,
+            "passed": true
+          },
+          "D_identity": {
+            "max_abs_err": 0,
+            "checked_elements": 160000,
+            "passed": true
+          },
+          "N_pool_identity": {
+            "max_abs_err": 0,
+            "checked_elements": 160000,
+            "passed": true
+          },
+          "physical_zero_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "physical_zero_pre_filter_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "M_prime_tumor_kept_total_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "M_tumor_total_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "chip_present_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "mechanistic_m_chip_res_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 160000,
+            "passed": true
+          },
+          "theoretical_zero_prob_formula": {
+            "max_abs_err": 0.0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "theoretical_zero_prob_pre_filter_formula": {
+            "max_abs_err": 0.0,
+            "checked_elements": 10000,
+            "passed": true
+          }
+        },
+        "passed": true,
+        "n_samples": 10000,
+        "K": 16,
+        "tracking_mode": "tumor_informed",
+        "regime": "complex",
+        "wbc_depth": 300,
+        "seed": 202605
+      }
+    },
+    {
+      "name": "integrity_complex_k16",
+      "passed": true,
+      "metrics": {
+        "n_samples": 10000,
+        "K": 16,
+        "obs_keys": [
+          "D",
+          "c",
+          "e_hat",
+          "keep",
+          "n"
+        ],
+        "truth_keys": [
+          "M_chip",
+          "M_prime_chip",
+          "M_prime_tumor",
+          "M_prime_tumor_kept_total",
+          "M_prime_wt",
+          "M_tumor",
+          "M_tumor_total",
+          "M_wt",
+          "N_pool",
+          "chip_clone_count",
+          "chip_locus",
+          "chip_present",
+          "e_true",
+          "f_chip",
+          "f_tumor",
+          "m_chip_res",
+          "m_err",
+          "n_wbc",
+          "physical_zero",
+          "physical_zero_pre_filter",
+          "tf",
+          "theoretical_zero_prob",
+          "theoretical_zero_prob_pre_filter"
+        ],
+        "truth_required_fields": [
+          "M_tumor",
+          "M_prime_tumor",
+          "f_tumor",
+          "f_chip",
+          "e_true",
+          "M_prime_chip",
+          "M_prime_wt",
+          "m_chip_res",
+          "m_err",
+          "n_wbc",
+          "physical_zero",
+          "physical_zero_pre_filter",
+          "chip_present",
+          "chip_locus",
+          "M_tumor_total",
+          "M_prime_tumor_kept_total",
+          "theoretical_zero_prob",
+          "theoretical_zero_prob_pre_filter",
+          "tf"
+        ],
+        "truth_extra_fields": [
+          "M_chip",
+          "M_wt",
+          "N_pool",
+          "chip_clone_count"
+        ],
+        "truth_missing_fields": [],
+        "obs_truth_key_overlap": [],
+        "shape_dtype_mismatches": [],
+        "arrays_checked": 28,
+        "numeric_elements_checked": 2780000,
+        "nonfinite_count": 0,
+        "negative_count": 0,
+        "boolean_field_checks": {
+          "obs.keep": {
+            "dtype": "bool",
+            "shape": [
+              10000,
+              16
+            ],
+            "passed": true
+          },
+          "truth.physical_zero": {
+            "dtype": "bool",
+            "shape": [
+              10000
+            ],
+            "passed": true
+          },
+          "truth.physical_zero_pre_filter": {
+            "dtype": "bool",
+            "shape": [
+              10000
+            ],
+            "passed": true
+          },
+          "truth.chip_present": {
+            "dtype": "bool",
+            "shape": [
+              10000
+            ],
+            "passed": true
+          },
+          "truth.chip_locus": {
+            "dtype": "bool",
+            "shape": [
+              10000,
+              16
+            ],
+            "passed": true
+          }
+        },
+        "items": {
+          "obs_keys_exact": true,
+          "truth_required_fields_present": true,
+          "obs_truth_separation": true,
+          "shapes_dtypes_correct": true,
+          "no_nonfinite": true,
+          "no_negative": true,
+          "booleans_correct": true
+        },
+        "passed": true,
+        "tracking_mode": "tumor_informed",
+        "regime": "complex",
+        "wbc_depth": 300,
+        "seed": 202605
+      }
+    },
+    {
+      "name": "identity_fixed_panel_k50",
+      "passed": true,
+      "metrics": {
+        "items": {
+          "n_identity": {
+            "max_abs_err": 0,
+            "checked_elements": 500000,
+            "passed": true
+          },
+          "D_identity": {
+            "max_abs_err": 0,
+            "checked_elements": 500000,
+            "passed": true
+          },
+          "N_pool_identity": {
+            "max_abs_err": 0,
+            "checked_elements": 500000,
+            "passed": true
+          },
+          "physical_zero_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "physical_zero_pre_filter_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "M_prime_tumor_kept_total_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "M_tumor_total_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "chip_present_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "mechanistic_m_chip_res_definition": {
+            "max_abs_err": 0,
+            "checked_elements": 500000,
+            "passed": true
+          },
+          "theoretical_zero_prob_formula": {
+            "max_abs_err": 0.0,
+            "checked_elements": 10000,
+            "passed": true
+          },
+          "theoretical_zero_prob_pre_filter_formula": {
+            "max_abs_err": 0.0,
+            "checked_elements": 10000,
+            "passed": true
+          }
+        },
+        "passed": true,
+        "n_samples": 10000,
+        "K": 50,
+        "tracking_mode": "fixed_panel",
+        "regime": "complex",
+        "wbc_depth": 300,
+        "seed": 202606
+      }
+    },
+    {
+      "name": "integrity_fixed_panel_k50",
+      "passed": true,
+      "metrics": {
+        "n_samples": 10000,
+        "K": 50,
+        "obs_keys": [
+          "D",
+          "c",
+          "e_hat",
+          "keep",
+          "n"
+        ],
+        "truth_keys": [
+          "M_chip",
+          "M_prime_chip",
+          "M_prime_tumor",
+          "M_prime_tumor_kept_total",
+          "M_prime_wt",
+          "M_tumor",
+          "M_tumor_total",
+          "M_wt",
+          "N_pool",
+          "chip_clone_count",
+          "chip_locus",
+          "chip_present",
+          "e_true",
+          "f_chip",
+          "f_tumor",
+          "m_chip_res",
+          "m_err",
+          "n_wbc",
+          "physical_zero",
+          "physical_zero_pre_filter",
+          "tf",
+          "theoretical_zero_prob",
+          "theoretical_zero_prob_pre_filter"
+        ],
+        "truth_required_fields": [
+          "M_tumor",
+          "M_prime_tumor",
+          "f_tumor",
+          "f_chip",
+          "e_true",
+          "M_prime_chip",
+          "M_prime_wt",
+          "m_chip_res",
+          "m_err",
+          "n_wbc",
+          "physical_zero",
+          "physical_zero_pre_filter",
+          "chip_present",
+          "chip_locus",
+          "M_tumor_total",
+          "M_prime_tumor_kept_total",
+          "theoretical_zero_prob",
+          "theoretical_zero_prob_pre_filter",
+          "tf"
+        ],
+        "truth_extra_fields": [
+          "M_chip",
+          "M_wt",
+          "N_pool",
+          "chip_clone_count"
+        ],
+        "truth_missing_fields": [],
+        "obs_truth_key_overlap": [],
+        "shape_dtype_mismatches": [],
+        "arrays_checked": 28,
+        "numeric_elements_checked": 8560000,
+        "nonfinite_count": 0,
+        "negative_count": 0,
+        "boolean_field_checks": {
+          "obs.keep": {
+            "dtype": "bool",
+            "shape": [
+              10000,
+              50
+            ],
+            "passed": true
+          },
+          "truth.physical_zero": {
+            "dtype": "bool",
+            "shape": [
+              10000
+            ],
+            "passed": true
+          },
+          "truth.physical_zero_pre_filter": {
+            "dtype": "bool",
+            "shape": [
+              10000
+            ],
+            "passed": true
+          },
+          "truth.chip_present": {
+            "dtype": "bool",
+            "shape": [
+              10000
+            ],
+            "passed": true
+          },
+          "truth.chip_locus": {
+            "dtype": "bool",
+            "shape": [
+              10000,
+              50
+            ],
+            "passed": true
+          }
+        },
+        "items": {
+          "obs_keys_exact": true,
+          "truth_required_fields_present": true,
+          "obs_truth_separation": true,
+          "shapes_dtypes_correct": true,
+          "no_nonfinite": true,
+          "no_negative": true,
+          "booleans_correct": true
+        },
+        "passed": true,
+        "tracking_mode": "fixed_panel",
+        "regime": "complex",
+        "wbc_depth": 300,
+        "seed": 202606
+      }
+    },
+    {
+      "name": "seed_reproducibility",
+      "passed": true,
+      "metrics": {
+        "n_samples": 2000,
+        "K": 16,
+        "tf": 0.0001,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "tracking_mode": "tumor_informed",
+        "regime": "complex",
+        "wbc_depth": 300,
+        "seed": 202614,
+        "alternate_seed": 202615,
+        "n_arrays_compared": 28,
+        "arrays_equal": {
+          "obs.D": true,
+          "obs.c": true,
+          "obs.e_hat": true,
+          "obs.keep": true,
+          "obs.n": true,
+          "truth.M_chip": true,
+          "truth.M_prime_chip": true,
+          "truth.M_prime_tumor": true,
+          "truth.M_prime_tumor_kept_total": true,
+          "truth.M_prime_wt": true,
+          "truth.M_tumor": true,
+          "truth.M_tumor_total": true,
+          "truth.M_wt": true,
+          "truth.N_pool": true,
+          "truth.chip_clone_count": true,
+          "truth.chip_locus": true,
+          "truth.chip_present": true,
+          "truth.e_true": true,
+          "truth.f_chip": true,
+          "truth.f_tumor": true,
+          "truth.m_chip_res": true,
+          "truth.m_err": true,
+          "truth.n_wbc": true,
+          "truth.physical_zero": true,
+          "truth.physical_zero_pre_filter": true,
+          "truth.tf": true,
+          "truth.theoretical_zero_prob": true,
+          "truth.theoretical_zero_prob_pre_filter": true
+        },
+        "hashes_equal": {
+          "obs.D": true,
+          "obs.c": true,
+          "obs.e_hat": true,
+          "obs.keep": true,
+          "obs.n": true,
+          "truth.M_chip": true,
+          "truth.M_prime_chip": true,
+          "truth.M_prime_tumor": true,
+          "truth.M_prime_tumor_kept_total": true,
+          "truth.M_prime_wt": true,
+          "truth.M_tumor": true,
+          "truth.M_tumor_total": true,
+          "truth.M_wt": true,
+          "truth.N_pool": true,
+          "truth.chip_clone_count": true,
+          "truth.chip_locus": true,
+          "truth.chip_present": true,
+          "truth.e_true": true,
+          "truth.f_chip": true,
+          "truth.f_tumor": true,
+          "truth.m_chip_res": true,
+          "truth.m_err": true,
+          "truth.n_wbc": true,
+          "truth.physical_zero": true,
+          "truth.physical_zero_pre_filter": true,
+          "truth.tf": true,
+          "truth.theoretical_zero_prob": true,
+          "truth.theoretical_zero_prob_pre_filter": true
+        },
+        "all_arrays_byte_equal": true,
+        "run1_hashes": {
+          "obs.D": "07af56d14520ebee63a87b4988a0c5f8554a80d3f5e82238df82345698ae8e47",
+          "obs.c": "f9bdf3a8c9bcdaed6826933d8dddbd18ef4c0c55baff0b8e5e52b378701c11f1",
+          "obs.e_hat": "a099ea3bb5bb668adffd2b4ce9467d54160e640e6b12d5acaeb0341b917114db",
+          "obs.keep": "ebf6b6740893e94c1d7cf574cff7c7f19a48d84f062d73dcb39f79df45356c35",
+          "obs.n": "2ec003c2cfe1cc3d4fe27fef0ad3dbcc1db8d32814627d625d87c965d7921664",
+          "truth.M_chip": "5cb55135a5b7d47b5b270532d239f5556603c67b486f7ff2dd9c15ba5331e8aa",
+          "truth.M_prime_chip": "f418f0a51b51a559283136bcfb9f83d1b381ce5f85867170c19afb85bb6c5bf1",
+          "truth.M_prime_tumor": "6b5c6a71dd8d27c015a95ca0777926ab0323a960e7aba8928f4b19053ce37f6f",
+          "truth.M_prime_tumor_kept_total": "41381187f871858db7c4169ce6b5608c8f8ad623d49414e99688e67c6d39f188",
+          "truth.M_prime_wt": "cf587a6074e1d25b00663d2ba67e13d9a1357a67746928ad223483dccd116f42",
+          "truth.M_tumor": "952c832f3e7af18db83c48429d7e64b664d9306c6b756a467cfacfa7474b02d0",
+          "truth.M_tumor_total": "c8edfa6c99b61bee5abb57ad451199910de282091c8486a8ab621a99779feb76",
+          "truth.M_wt": "079f63ca7739827b27caa432d85a39cd7c0f0190cad9173642046af576ff00bc",
+          "truth.N_pool": "49cf1be52d19090799b22b5d5dd1ced4d90c6c4898a172e20b184bed81aab55e",
+          "truth.chip_clone_count": "51dbc4b2e6203ee33b1b11fa3daa24de8d1d8442844f94dbfdfb1d374a815a70",
+          "truth.chip_locus": "b766285cbf6cbb65fb0a5cd9ff01c56de2894e4399aa56409dc0fa928f65e394",
+          "truth.chip_present": "8318e1c2260673a626a1ffcc70af2ad51cd6c009b9e0cc136380d4d66a29b6c2",
+          "truth.e_true": "8bce66447cd40ee295fd479d1f4c72b942c4557b4f682b1dd91dcf995fd66163",
+          "truth.f_chip": "5e479e64af09661083262022c43df8561e1b35b08ee8524347c3d4d54ee23495",
+          "truth.f_tumor": "a4a32e6df4b6733c9854ea08ac1053ea674312fc85b44f18e290c762bc2ecf4f",
+          "truth.m_chip_res": "2225c2a9a72f7a54473e6c776af864324855fb0147c65cf0576b8fd59fbfc63c",
+          "truth.m_err": "8f7f5b7fe1e9dd6a8aacb9a1ede21cdd94c0a7407a4647ac31da7126dfde43ff",
+          "truth.n_wbc": "edece0b4a60374b83b5364ebf4b5cd2428ad3d014704d6681a9fd0e80f1a908a",
+          "truth.physical_zero": "96b02dcb301e8cec238b95c25a2f5c07358c9c0dd67abbcb72bf60f280bcdaa0",
+          "truth.physical_zero_pre_filter": "07ebdceb706b9ff5e4cda86b29b69760264b144a7c05337d682f859a4e92222e",
+          "truth.tf": "3fdb1eff02f7ef64095ead89667cea943c9b46dfbc87e707ff68b0f37ddbbc7a",
+          "truth.theoretical_zero_prob": "0e9e5f3c4b8f6378c1b2612c453f0fd4baef3b105f317c9bc8e5be0649ed3ebc",
+          "truth.theoretical_zero_prob_pre_filter": "47d17a261a74ec4489eff9ec74ef913785cc13c929653fa82e6b8736ccaadc30"
+        },
+        "run2_hashes": {
+          "obs.D": "07af56d14520ebee63a87b4988a0c5f8554a80d3f5e82238df82345698ae8e47",
+          "obs.c": "f9bdf3a8c9bcdaed6826933d8dddbd18ef4c0c55baff0b8e5e52b378701c11f1",
+          "obs.e_hat": "a099ea3bb5bb668adffd2b4ce9467d54160e640e6b12d5acaeb0341b917114db",
+          "obs.keep": "ebf6b6740893e94c1d7cf574cff7c7f19a48d84f062d73dcb39f79df45356c35",
+          "obs.n": "2ec003c2cfe1cc3d4fe27fef0ad3dbcc1db8d32814627d625d87c965d7921664",
+          "truth.M_chip": "5cb55135a5b7d47b5b270532d239f5556603c67b486f7ff2dd9c15ba5331e8aa",
+          "truth.M_prime_chip": "f418f0a51b51a559283136bcfb9f83d1b381ce5f85867170c19afb85bb6c5bf1",
+          "truth.M_prime_tumor": "6b5c6a71dd8d27c015a95ca0777926ab0323a960e7aba8928f4b19053ce37f6f",
+          "truth.M_prime_tumor_kept_total": "41381187f871858db7c4169ce6b5608c8f8ad623d49414e99688e67c6d39f188",
+          "truth.M_prime_wt": "cf587a6074e1d25b00663d2ba67e13d9a1357a67746928ad223483dccd116f42",
+          "truth.M_tumor": "952c832f3e7af18db83c48429d7e64b664d9306c6b756a467cfacfa7474b02d0",
+          "truth.M_tumor_total": "c8edfa6c99b61bee5abb57ad451199910de282091c8486a8ab621a99779feb76",
+          "truth.M_wt": "079f63ca7739827b27caa432d85a39cd7c0f0190cad9173642046af576ff00bc",
+          "truth.N_pool": "49cf1be52d19090799b22b5d5dd1ced4d90c6c4898a172e20b184bed81aab55e",
+          "truth.chip_clone_count": "51dbc4b2e6203ee33b1b11fa3daa24de8d1d8442844f94dbfdfb1d374a815a70",
+          "truth.chip_locus": "b766285cbf6cbb65fb0a5cd9ff01c56de2894e4399aa56409dc0fa928f65e394",
+          "truth.chip_present": "8318e1c2260673a626a1ffcc70af2ad51cd6c009b9e0cc136380d4d66a29b6c2",
+          "truth.e_true": "8bce66447cd40ee295fd479d1f4c72b942c4557b4f682b1dd91dcf995fd66163",
+          "truth.f_chip": "5e479e64af09661083262022c43df8561e1b35b08ee8524347c3d4d54ee23495",
+          "truth.f_tumor": "a4a32e6df4b6733c9854ea08ac1053ea674312fc85b44f18e290c762bc2ecf4f",
+          "truth.m_chip_res": "2225c2a9a72f7a54473e6c776af864324855fb0147c65cf0576b8fd59fbfc63c",
+          "truth.m_err": "8f7f5b7fe1e9dd6a8aacb9a1ede21cdd94c0a7407a4647ac31da7126dfde43ff",
+          "truth.n_wbc": "edece0b4a60374b83b5364ebf4b5cd2428ad3d014704d6681a9fd0e80f1a908a",
+          "truth.physical_zero": "96b02dcb301e8cec238b95c25a2f5c07358c9c0dd67abbcb72bf60f280bcdaa0",
+          "truth.physical_zero_pre_filter": "07ebdceb706b9ff5e4cda86b29b69760264b144a7c05337d682f859a4e92222e",
+          "truth.tf": "3fdb1eff02f7ef64095ead89667cea943c9b46dfbc87e707ff68b0f37ddbbc7a",
+          "truth.theoretical_zero_prob": "0e9e5f3c4b8f6378c1b2612c453f0fd4baef3b105f317c9bc8e5be0649ed3ebc",
+          "truth.theoretical_zero_prob_pre_filter": "47d17a261a74ec4489eff9ec74ef913785cc13c929653fa82e6b8736ccaadc30"
+        },
+        "different_seed_differs_obs_D": true,
+        "different_seed_differs_truth_M_tumor": true,
+        "alternate_seed_obs_D_sha256": "02a6d7a64f6b8b779876c481257030ed3be85a66a979298dcd3b91c94652b8b1",
+        "pass": true
+      }
+    },
+    {
+      "name": "wbc_mechanistic_behavior",
+      "passed": true,
+      "metrics": {
+        "config": {
+          "config_mechanistic_depths": [
+            0,
+            300,
+            3000
+          ],
+          "config_min_support_by_depth": {
+            "300": 2,
+            "3000": 3
+          },
+          "configured_min_support_300": 2,
+          "configured_min_support_3000": 3,
+          "config_ok": true
+        },
+        "depth0": {
+          "n_samples": 200,
+          "K": 4,
+          "seed": 202634,
+          "keep_all_true": true,
+          "n_wbc_all_zero": true,
+          "m_chip_res_equals_M_prime_chip": true,
+          "chip_locus_count": 200,
+          "wbc_depth_meta": 0,
+          "wbc_min_support_meta": 0,
+          "passed": true
+        },
+        "depth300_high_vaf": {
+          "n_samples": 500,
+          "K": 4,
+          "seed": 202635,
+          "vaf_range": [
+            0.05,
+            0.1
+          ],
+          "wbc_depth": 300,
+          "wbc_min_support": 2,
+          "rule_keep_equals_not_ge_min_support": true,
+          "chip_locus_count": 500,
+          "filtered_chip_loci": 500,
+          "kept_chip_loci": 0,
+          "filtered_chip_fraction": 1.0,
+          "kept_chip_fraction": 0.0,
+          "n_wbc_chip_min": 7,
+          "n_wbc_chip_max": 40,
+          "n_wbc_chip_mean": 21.698,
+          "n_wbc_ge_min_support_count": 500,
+          "passed": true
+        },
+        "depth300_low_vaf": {
+          "n_samples": 500,
+          "K": 4,
+          "seed": 202636,
+          "vaf_range": [
+            1e-05,
+            2e-05
+          ],
+          "wbc_depth": 300,
+          "wbc_min_support": 2,
+          "rule_keep_equals_not_ge_min_support": true,
+          "chip_locus_count": 500,
+          "filtered_chip_loci": 0,
+          "kept_chip_loci": 500,
+          "filtered_chip_fraction": 0.0,
+          "kept_chip_fraction": 1.0,
+          "n_wbc_chip_min": 0,
+          "n_wbc_chip_max": 1,
+          "n_wbc_chip_mean": 0.008,
+          "n_wbc_ge_min_support_count": 0,
+          "passed": true
+        },
+        "threshold3_vs_2": {
+          "depth3000_seed": 202637,
+          "depth300_seed": 202638,
+          "depth3000_rule_keep_equals_not_ge_3": true,
+          "depth300_rule_keep_equals_not_ge_2": true,
+          "depth3000_n_wbc_eq2_count": 278,
+          "depth3000_n_wbc_eq2_kept_count": 278,
+          "depth3000_n_wbc_ge3_count": 342,
+          "depth3000_n_wbc_ge3_filtered_count": 342,
+          "depth300_n_wbc_eq2_count": 17,
+          "depth300_n_wbc_eq2_filtered_count": 17,
+          "passed": true
+        },
+        "parametric_mode": {
+          "n_samples": 1000,
+          "K": 4,
+          "seed": 202639,
+          "beta_escape": 0.3,
+          "empirical_escape_fraction": 0.288,
+          "escape_tolerance": 0.05071981861166303,
+          "chip_loci_with_M_prime_chip_positive": 1000,
+          "m_chip_res_binary_subset_of_M_prime_chip": true,
+          "keep_all_true_in_parametric_mode": true,
+          "n_identity_holds": true,
+          "note": "parametric mode is sensitivity-only; main analysis uses mechanistic",
+          "passed": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "name": "tracking_modes_and_scenarios",
+      "passed": true,
+      "metrics": {
+        "fixed_panel_metadata": {
+          "K": 50,
+          "group_sizes": {
+            "myeloid_chip": 15,
+            "chip_driver_overlap": 15,
+            "lung_specific": 20
+          },
+          "expected_group_sizes": {
+            "myeloid_chip": 15,
+            "chip_driver_overlap": 15,
+            "lung_specific": 20
+          },
+          "labels_length": 50,
+          "label_counts": {
+            "myeloid_chip": 15,
+            "chip_driver_overlap": 15,
+            "lung_specific": 20
+          },
+          "group_indices_partition_complete": true,
+          "equal_group_locus_weights_sum": 0.9999999999999978,
+          "example_genes_keys": [
+            "lung_specific_examples",
+            "myeloid_genes",
+            "overlap_genes"
+          ],
+          "passed": true
+        },
+        "fixed_panel_scenario": {
+          "n_samples": 10000,
+          "K": 50,
+          "tracking_mode": "fixed_panel",
+          "regime": "complex",
+          "seed": 202606,
+          "chip_sample_prevalence_configured": 0.45,
+          "chip_sample_prevalence_empirical": 0.4486,
+          "prevalence_abs_diff": 0.0014000000000000123,
+          "prevalence_ci95_halfwidth": 0.009750876883644875,
+          "prevalence_within_ci95": true,
+          "chip_present_count": 4486,
+          "chip_locus_count": 6737,
+          "chip_max_clones_configured": 2,
+          "chip_max_clones_observed": 2,
+          "chip_locus_per_present_min": 1,
+          "chip_locus_per_present_max": 2,
+          "chip_clone_rule_ok": true,
+          "f_chip_min_observed": 0.000800432657389472,
+          "f_chip_max_observed": 0.07994078852470779,
+          "f_chip_range_configured": [
+            0.0008,
+            0.08
+          ],
+          "f_chip_within_range": true,
+          "config_matches_pipeline": true,
+          "chip_locus_group_counts": {
+            "myeloid_chip": 2032,
+            "chip_driver_overlap": 2029,
+            "lung_specific": 2676
+          },
+          "passed": true,
+          "wbc_depth": 300,
+          "wbc_min_support": 2,
+          "wbc_keep_shape": [
+            10000,
+            50
+          ],
+          "wbc_keep_dtype": "bool",
+          "wbc_keep_rule_holds": true,
+          "wbc_filtered_loci": 3991,
+          "e_hat_constant_across_samples": true,
+          "channel_mode_effective": "per_locus",
+          "channel_ok": true,
+          "pass": true
+        },
+        "tumor_informed_clean_and_complex": {
+          "clean": {
+            "chip_present_count": 0,
+            "chip_locus_count": 0,
+            "chip_sample_prevalence_empirical": 0.0,
+            "chip_sample_prevalence_configured": 0.0,
+            "expected_prevalence": 0.0,
+            "config_matches_pipeline": true,
+            "keep_all_true": true,
+            "unique_e_hat_rows": 10000,
+            "channel_mode_effective": "per_sample",
+            "passed": true
+          },
+          "complex": {
+            "n_samples": 10000,
+            "seed": 202605,
+            "chip_sample_prevalence_configured": 0.0875,
+            "expected_prevalence": 0.0875,
+            "config_matches_pipeline": true,
+            "chip_sample_prevalence_empirical": 0.0847,
+            "prevalence_abs_diff": 0.002799999999999997,
+            "prevalence_ci95_halfwidth": 0.005538300732174084,
+            "prevalence_within_ci95": true,
+            "chip_present_count": 847,
+            "chip_locus_count": 847,
+            "one_chip_locus_per_present_sample": true,
+            "f_chip_min_observed": 0.000500611024442295,
+            "f_chip_max_observed": 0.04977825008788554,
+            "f_chip_range_configured": [
+              0.0005,
+              0.05
+            ],
+            "f_chip_within_range": true,
+            "wbc_depth": 300,
+            "wbc_min_support": 2,
+            "wbc_keep_rule_holds": true,
+            "wbc_filtered_chip_loci": 418,
+            "wbc_filtered_nonchip_loci": 0,
+            "passed": true
+          },
+          "passed": true
+        },
+        "residual_scenario": {
+          "n_samples": 5000,
+          "K": 16,
+          "seed": 202607,
+          "configured_prevalence": 0.005,
+          "empirical_prevalence": 0.0032,
+          "prevalence_tolerance_3.5sd": 0.0034912390350705005,
+          "prevalence_within_tolerance": true,
+          "chip_present_count": 16,
+          "overdispersion_kappa": null,
+          "overdispersion_residual_maps_to_clean_null": true,
+          "contract_ok": true,
+          "vaf_range_ok": true,
+          "vaf_range_configured": [
+            0.0005,
+            0.05
+          ],
+          "passed": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "name": "input_and_parameter_validation",
+      "passed": true,
+      "metrics": {
+        "invalid_cases": {
+          "n_samples_zero": true,
+          "K_zero": true,
+          "tf_negative": true,
+          "tf_ge_one": true,
+          "tf_nan": true,
+          "input_ng_negative": true,
+          "umi_mode_invalid": true,
+          "tracking_mode_invalid": true,
+          "regime_invalid": true,
+          "fixed_panel_residual": true,
+          "wbc_depth_negative": true,
+          "wbc_depth_unsupported": true,
+          "prevalence_out_of_range": true,
+          "max_clones_zero": true,
+          "vaf_range_reversed": true,
+          "vaf_range_zero_bound": true,
+          "channel_indices_wrong_shape": true,
+          "channel_indices_out_of_range": true,
+          "c_override_negative": true,
+          "c_override_nan": true,
+          "c_override_wrong_shape": true,
+          "beta_escape_out_of_range": true,
+          "kappa_negative": true,
+          "kappa_bad_string": true,
+          "depth_gamma_shape_negative": true,
+          "min_support_override_zero": true,
+          "tf_vector_wrong_length": true,
+          "input_vector_wrong_length": true
+        },
+        "n_invalid_cases": 28,
+        "n_invalid_raised": 28,
+        "failed_invalid_cases": [],
+        "feature_cases": {
+          "wbc_override_accepted": true,
+          "explicit_channel_indices_applied": true,
+          "c_override_applied": true,
+          "depth_gamma_shape_applied": true,
+          "tf_and_input_ng_vectors": true,
+          "duplex_and_mild_kappa": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "name": "performance_benchmark",
+      "passed": true,
+      "metrics": {
+        "n_samples": 10000,
+        "K": 16,
+        "clean_10k_k16_elapsed_s": 0.11329898051917553,
+        "budget_s": 600.0,
+        "within_10min_budget": true,
+        "obs_bytes": 5280000,
+        "truth_bytes": 17310000,
+        "total_result_bytes": 22590000,
+        "peak_rss_kb": 162588,
+        "array_shapes": {
+          "obs": {
+            "D": [
+              10000,
+              16
+            ],
+            "n": [
+              10000,
+              16
+            ],
+            "e_hat": [
+              10000,
+              16
+            ],
+            "c": [
+              10000,
+              16
+            ],
+            "keep": [
+              10000,
+              16
+            ]
+          },
+          "truth": {
+            "M_tumor": [
+              10000,
+              16
+            ],
+            "M_prime_tumor": [
+              10000,
+              16
+            ],
+            "f_tumor": [
+              10000,
+              16
+            ],
+            "f_chip": [
+              10000,
+              16
+            ],
+            "e_true": [
+              10000,
+              16
+            ],
+            "M_prime_chip": [
+              10000,
+              16
+            ],
+            "M_prime_wt": [
+              10000,
+              16
+            ],
+            "m_chip_res": [
+              10000,
+              16
+            ],
+            "m_err": [
+              10000,
+              16
+            ],
+            "n_wbc": [
+              10000,
+              16
+            ],
+            "physical_zero": [
+              10000
+            ],
+            "physical_zero_pre_filter": [
+              10000
+            ],
+            "chip_present": [
+              10000
+            ],
+            "chip_locus": [
+              10000,
+              16
+            ],
+            "M_tumor_total": [
+              10000
+            ],
+            "M_prime_tumor_kept_total": [
+              10000
+            ],
+            "theoretical_zero_prob": [
+              10000
+            ],
+            "theoretical_zero_prob_pre_filter": [
+              10000
+            ],
+            "tf": [
+              10000
+            ],
+            "M_chip": [
+              10000,
+              16
+            ],
+            "M_wt": [
+              10000,
+              16
+            ],
+            "N_pool": [
+              10000,
+              16
+            ],
+            "chip_clone_count": [
+              10000
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "n_checks": 13,
+    "n_passed": 13,
+    "n_failed": 0,
+    "check_names": [
+      "clean_physical_zero_analytical",
+      "complex_wbc_physical_zero_analytical",
+      "identity_clean_k16",
+      "integrity_clean_k16",
+      "identity_complex_k16",
+      "integrity_complex_k16",
+      "identity_fixed_panel_k50",
+      "integrity_fixed_panel_k50",
+      "seed_reproducibility",
+      "wbc_mechanistic_behavior",
+      "tracking_modes_and_scenarios",
+      "input_and_parameter_validation",
+      "performance_benchmark"
+    ]
+  },
+  "all_passed": true
+}

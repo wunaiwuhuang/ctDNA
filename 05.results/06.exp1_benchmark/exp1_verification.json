@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T12:01:00Z",
+  "run_date": "2026-12-17",
+  "stage": "06.exp1_benchmark",
+  "verifier": "02.verify_exp1.py",
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.2",
+    "yaml": "6.0.5"
+  },
+  "config": {
+    "paths_file": "00.topInfo/01.config/paths_hku-sbms-spgpu.yaml",
+    "paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+    "pipeline_file": "00.topInfo/01.config/pipeline.yaml",
+    "pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+    "priors_file": "05.results/01.priors/priors.json",
+    "priors_md5": "e3f7bd694df2d0b14adb172853525410",
+    "workflow_file": "00.topInfo/02.activedoc/2026-12-16_workflow_v1.md",
+    "workflow_md5": "44e5e1930de3419668e700f597146728"
+  },
+  "artifacts": {
+    "exp1_lod95.csv": {
+      "file": "exp1_lod95.csv",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_lod95.csv",
+      "md5": "5b38dade787b10b8d84af2fe4a584a62",
+      "bytes": 9179,
+      "expected_rows": 16
+    },
+    "exp1b_sensitivity.csv": {
+      "file": "exp1b_sensitivity.csv",
+      "rel_path": "05.results/06.exp1_benchmark/exp1b_sensitivity.csv",
+      "md5": "9ab0fbb2a8dfba6f3dc609c3088b3312",
+      "bytes": 97732,
+      "expected_rows": 320
+    },
+    "exp1_calibration_fpr.csv": {
+      "file": "exp1_calibration_fpr.csv",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_calibration_fpr.csv",
+      "md5": "468a0d9443ba7995ad181d3395e36afa",
+      "bytes": 112908,
+      "expected_rows": 336
+    },
+    "exp1_counts.json": {
+      "file": "exp1_counts.json",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_counts.json",
+      "md5": "ce0c7300a88cb76f0fc9a9bc7ec62c43",
+      "bytes": 252400
+    },
+    "exp1_metadata.json": {
+      "file": "exp1_metadata.json",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_metadata.json",
+      "md5": "5e728fda61b4a789fa4bc4f397179854",
+      "bytes": 70582
+    },
+    "exp1_lod95.png": {
+      "file": "exp1_lod95.png",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_lod95.png",
+      "md5": "f3a9bc34dde2d8c34e70295bc675580e",
+      "bytes": 45976
+    },
+    "exp1_lod95.pdf": {
+      "file": "exp1_lod95.pdf",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_lod95.pdf",
+      "md5": "a2e39560110840ec7d5156d1b002ca75",
+      "bytes": 25152
+    },
+    "exp1b_sensitivity.png": {
+      "file": "exp1b_sensitivity.png",
+      "rel_path": "05.results/06.exp1_benchmark/exp1b_sensitivity.png",
+      "md5": "bbf25493e45b49bb03c8e10c119dd49c",
+      "bytes": 169443
+    },
+    "exp1b_sensitivity.pdf": {
+      "file": "exp1b_sensitivity.pdf",
+      "rel_path": "05.results/06.exp1_benchmark/exp1b_sensitivity.pdf",
+      "md5": "e658ceff9b6f5eb40a0e8570bbe9978e",
+      "bytes": 40303
+    }
+  },
+  "csv_digests": {
+    "exp1_lod95.csv": {
+      "md5": "5b38dade787b10b8d84af2fe4a584a62",
+      "bytes": 9179,
+      "rows": 16
+    },
+    "exp1b_sensitivity.csv": {
+      "md5": "9ab0fbb2a8dfba6f3dc609c3088b3312",
+      "bytes": 97732,
+      "rows": 320
+    }
+  },
+  "metadata_md5": "5e728fda61b4a789fa4bc4f397179854",
+  "metadata_bytes": 70582,
+  "counts_md5": "ce0c7300a88cb76f0fc9a9bc7ec62c43",
+  "counts_bytes": 252400,
+  "fpr_validation_band": [
+    0.0075,
+    0.0125
+  ],
+  "fpr_band_violations": [
+    {
+      "regime": "complex",
+      "model": "M1b",
+      "empirical_fpr_test": 0.001,
+      "test_fp": 5,
+      "n_test": 5000,
+      "band": [
+        0.0075,
+        0.0125
+      ]
+    },
+    {
+      "regime": "complex",
+      "model": "M3c",
+      "empirical_fpr_test": 0.0008,
+      "test_fp": 4,
+      "n_test": 5000,
+      "band": [
+        0.0075,
+        0.0125
+      ]
+    }
+  ],
+  "acceptance": {
+    "fpr_test_all_in_band": false,
+    "n_fpr_band_violations": 2,
+    "fpr_band_violations_reported": true,
+    "core_integrity_all_passed": true
+  },
+  "checks": [
+    {
+      "name": "exp1a_schema_and_status_rules",
+      "passed": true,
+      "summary": "exp1a schema/status rules: rows=16 errors=0",
+      "metrics": {
+        "n_rows": 16,
+        "n_errors": 0,
+        "errors": [],
+        "status_counts": {
+          "boundary_gt_max": 5,
+          "ok": 11
+        },
+        "test_in_band_count": 14
+      }
+    },
+    {
+      "name": "exp1b_schema_and_status_rules",
+      "passed": true,
+      "summary": "exp1b schema/status rules: rows=320 expected=320 errors=0",
+      "metrics": {
+        "n_rows": 320,
+        "n_expected_rows": 320,
+        "n_errors": 0,
+        "errors": [],
+        "status_counts": {
+          "boundary_gt_max": 162,
+          "ok": 158
+        },
+        "grid_coverage_ok": true
+      }
+    },
+    {
+      "name": "calibration_csv_consistency",
+      "passed": true,
+      "summary": "calibration csv: rows=336 exp1a=16 exp1b=320 errors=0",
+      "metrics": {
+        "n_rows": 336,
+        "n_exp1a_rows": 16,
+        "n_exp1b_rows": 320,
+        "n_errors": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "counts_and_probit_recompute",
+      "passed": true,
+      "summary": "probit recompute rows=336 mismatches=0 elapsed_s=2.43",
+      "metrics": {
+        "rows_checked": 336,
+        "exp1a_rows": 16,
+        "exp1b_rows": 320,
+        "all_match": true,
+        "n_mismatches": 0,
+        "mismatches": [],
+        "max_abs_diffs": {
+          "lod95_ppm": 0.0,
+          "equivalent_vaf_pct": 0.0,
+          "lod95_status": 0.0,
+          "probit_beta0": 0.0,
+          "probit_beta1": 0.0,
+          "probit_converged": 0.0,
+          "lod95_ci_low_ppm": 0.0,
+          "lod95_ci_high_ppm": 0.0
+        },
+        "bootstrap_iters": 500,
+        "elapsed_seconds": 2.428102668374777
+      }
+    },
+    {
+      "name": "independent_simulation_scoring_and_cache_equivalence",
+      "passed": true,
+      "summary": "spot simulation/cache: exp1a_clean + exp1b_cond0 + cache errors=0",
+      "metrics": {
+        "exp1a_clean_spot": {
+          "grid_index_checked": 5,
+          "tf_ppm_checked": 100.0,
+          "models_checked": 8,
+          "n_test_fpr_checked": 8
+        },
+        "exp1b_condition0_spot": {
+          "condition": {
+            "K": 1,
+            "input_ng": 10.0,
+            "umi_mode": "sscs"
+          },
+          "models_checked": 8,
+          "grids_checked": 10
+        },
+        "cache_equivalence": {
+          "complex": {
+            "max_abs_score_diff": {
+              "M1a": 0.0,
+              "M1b": 0.0,
+              "M2": 0.0,
+              "M3a": 0.0,
+              "M3b": 0.0,
+              "M3c": 0.0,
+              "M4a": 0.0,
+              "M4b": 0.0
+            },
+            "cache_stats": {
+              "calls": 2,
+              "hits": 1,
+              "misses": 1,
+              "max_entries": 4,
+              "entries": 1
+            },
+            "m3b_kappa": 4.0
+          },
+          "clean": {
+            "max_abs_score_diff": {
+              "M1a": 0.0,
+              "M1b": 0.0,
+              "M2": 0.0,
+              "M3a": 0.0,
+              "M3b": 0.0,
+              "M3c": 0.0,
+              "M4a": 0.0,
+              "M4b": 0.0
+            },
+            "cache_stats": {
+              "calls": 2,
+              "hits": 1,
+              "misses": 1,
+              "max_entries": 4,
+              "entries": 1
+            },
+            "m3b_kappa": null
+          }
+        },
+        "n_errors": 0,
+        "errors": [],
+        "elapsed_seconds": 15.633987698704004
+      }
+    },
+    {
+      "name": "metadata_artifacts_digests_and_hygiene",
+      "passed": true,
+      "summary": "metadata/artifacts/hygiene errors=0 artifacts=9",
+      "metrics": {
+        "metadata_md5": "5e728fda61b4a789fa4bc4f397179854",
+        "metadata_bytes": 70582,
+        "artifacts": {
+          "exp1_lod95.csv": {
+            "md5": "5b38dade787b10b8d84af2fe4a584a62",
+            "bytes": 9179
+          },
+          "exp1b_sensitivity.csv": {
+            "md5": "9ab0fbb2a8dfba6f3dc609c3088b3312",
+            "bytes": 97732
+          },
+          "exp1_calibration_fpr.csv": {
+            "md5": "468a0d9443ba7995ad181d3395e36afa",
+            "bytes": 112908
+          },
+          "exp1_counts.json": {
+            "md5": "ce0c7300a88cb76f0fc9a9bc7ec62c43",
+            "bytes": 252400
+          },
+          "exp1_lod95.png": {
+            "md5": "f3a9bc34dde2d8c34e70295bc675580e",
+            "bytes": 45976
+          },
+          "exp1_lod95.pdf": {
+            "md5": "a2e39560110840ec7d5156d1b002ca75",
+            "bytes": 25152
+          },
+          "exp1b_sensitivity.png": {
+            "md5": "bbf25493e45b49bb03c8e10c119dd49c",
+            "bytes": 169443
+          },
+          "exp1b_sensitivity.pdf": {
+            "md5": "e658ceff9b6f5eb40a0e8570bbe9978e",
+            "bytes": 40303
+          },
+          "exp1_metadata.json": {
+            "md5": "5e728fda61b4a789fa4bc4f397179854",
+            "bytes": 70582
+          }
+        },
+        "n_errors": 0,
+        "errors": [],
+        "hygiene_ok": true
+      }
+    },
+    {
+      "name": "fpr_band_reporting_and_seed_protocol",
+      "passed": true,
+      "summary": "FPR reporting + seed protocol: violations=2 seed_errors=0",
+      "metrics": {
+        "fpr_validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "fpr_test_all_in_band": false,
+        "n_fpr_band_violations": 2,
+        "fpr_band_violations": [
+          {
+            "regime": "complex",
+            "model": "M1b",
+            "empirical_fpr_test": 0.001,
+            "test_fp": 5,
+            "n_test": 5000,
+            "band": [
+              0.0075,
+              0.0125
+            ]
+          },
+          {
+            "regime": "complex",
+            "model": "M3c",
+            "empirical_fpr_test": 0.0008,
+            "test_fp": 4,
+            "n_test": 5000,
+            "band": [
+              0.0075,
+              0.0125
+            ]
+          }
+        ],
+        "seed_protocol": {
+          "n_distinct_seeds": 800,
+          "offset_min": 6001,
+          "offset_max": 7219
+        },
+        "n_errors": 0,
+        "errors": []
+      }
+    }
+  ],
+  "summary": {
+    "n_checks": 7,
+    "n_passed": 7,
+    "n_failed": 0,
+    "all_passed": true
+  },
+  "all_passed": true
+}

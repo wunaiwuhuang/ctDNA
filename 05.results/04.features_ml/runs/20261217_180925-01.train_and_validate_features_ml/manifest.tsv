@@ -1,0 +1,5 @@
+artifact	path	md5	bytes	rows
+m4a_logreg.pkl	05.results/04.features_ml/m4a_logreg.pkl	2f28af5ec79905f9076c89932ddb93aa	737	
+m4b_xgb.json	05.results/04.features_ml/m4b_xgb.json	1b30ec57c4454eaca494de424d6efbe4	71249	
+model_metadata.json	05.results/04.features_ml/model_metadata.json	c9acc2624f41bb9ee1f33b8967d314b8	9062	
+features_ml_validation.json	05.results/04.features_ml/features_ml_validation.json	3e24d129f63733c16b1477dc4a11dac6	42960	

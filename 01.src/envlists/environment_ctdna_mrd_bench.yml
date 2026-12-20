@@ -1,0 +1,29 @@
+# ACTIVE installed recipe for ctdna_mrd_bench (D010-D015 approved; installed 2026-12-17).
+# Created in 02.envs/ctdna_mrd_bench from the project root with caches/temp HOME under 99.temp/.
+# Install command (from project root; HOME/cache redirected into 99.temp/conda_build/):
+#   /opt/anaconda3/bin/conda env create -p "$PWD/02.envs/ctdna_mrd_bench" \
+#     -f 01.src/envlists/environment_ctdna_mrd_bench.yml
+# Optional JupyterLab (jupyterlab>=4.0) is intentionally omitted to stay within the
+# 3.5 GB soft storage target (D012/D015); core simulation/statistics/ML/plotting/test
+# packages are kept. To keep the CPU-only environment lightweight, xgboost is pinned
+# to its CPU build (no CUDA/NCCL) and matplotlib uses matplotlib-base (same `matplotlib`
+# module without the Qt/PySide6 GUI stack). Exact installed versions are in
+# ctdna_mrd_bench.lock.yml.
+
+name: ctdna_mrd_bench
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.24
+  - scipy>=1.10
+  - pandas>=2.0
+  - pyarrow>=12.0
+  - statsmodels>=0.14
+  - scikit-learn>=1.3
+  - xgboost>=2.0=cpu*
+  - matplotlib-base>=3.7
+  - seaborn>=0.12
+  - pyyaml>=6.0
+  - tqdm>=4.65
+  - pytest>=7.4

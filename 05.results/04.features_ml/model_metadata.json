@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T10:09:36Z",
+  "run_date": "2026-12-17",
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.2",
+    "yaml": "6.0.5"
+  },
+  "config": {
+    "paths_file": "00.topInfo/01.config/paths_hku-sbms-spgpu.yaml",
+    "paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+    "pipeline_file": "00.topInfo/01.config/pipeline.yaml",
+    "pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+    "priors_file": "05.results/01.priors/priors.json",
+    "priors_md5": "e3f7bd694df2d0b14adb172853525410",
+    "workflow_file": "00.topInfo/02.activedoc/2026-12-16_workflow_v1.md",
+    "workflow_md5": "44e5e1930de3419668e700f597146728"
+  },
+  "feature_contract": {
+    "primary_set": "b8",
+    "sensitivity_set": "a12",
+    "b8_names": [
+      "log1p_S_M3a",
+      "log1p_S_M3b",
+      "S_M1b",
+      "S_M2",
+      "max_to_sum",
+      "frac_loci_positive",
+      "frac_loci_single_locus_significant",
+      "log10_theta_mle"
+    ],
+    "a12_names": [
+      "feat_01_total_alt",
+      "feat_02_expected_bg",
+      "feat_03_agg_snr",
+      "feat_04_llr_full",
+      "feat_05_theta_mle",
+      "feat_06_llr_trimmed",
+      "feat_07_pos_breadth_ge1",
+      "feat_08_pos_breadth_ge2",
+      "feat_09_max_locus_share",
+      "feat_10_vaf_gini",
+      "feat_11_gof_dispersion",
+      "feat_12_total_hge_screened"
+    ],
+    "feature_dim": 8,
+    "feature_input_keys": [
+      "D",
+      "n",
+      "e_hat",
+      "c",
+      "keep"
+    ],
+    "model_input_contract": "fixed B8 (S,8) float64; raw locus matrices are never passed to linear/tree models",
+    "training_feature_kappa": 10.0,
+    "training_m3b_kappa_effective": 10.0,
+    "kappa_semantics": "None=clean/binomial M3b; positive float=Beta-Binomial; training uses pipeline overdispersion.mild; inference must pass scenario kappa (complex=4.0, mild=10.0, clean=None)",
+    "a12_role": "sensitivity_only_not_used_in_training",
+    "permutation_invariant": true
+  },
+  "training_design": {
+    "tracking_mode": "tumor_informed",
+    "K": 16,
+    "input_ng": 30.0,
+    "umi_mode": "sscs",
+    "regime": "mild",
+    "kappa": 10.0,
+    "chip_sample_prevalence": 0.04375,
+    "chip_max_clones_per_sample": 1,
+    "chip_vaf_range": [
+      0.0005,
+      0.05
+    ],
+    "wbc_depth": 0,
+    "tf_null": 0.0,
+    "tf_positive_range": [
+      1e-06,
+      0.01
+    ],
+    "tf_positive_distribution": "log_uniform",
+    "tf_positive_drawn": {
+      "min": 1.0020762548138968e-06,
+      "max": 0.009984796774687919,
+      "mean": 0.0010697933805488553,
+      "n": 10000,
+      "distribution": "log_uniform",
+      "range": [
+        1e-06,
+        0.01
+      ]
+    },
+    "n_train": 20000,
+    "n_train_null": 10000,
+    "n_train_positive": 10000,
+    "label_counts": {
+      "negative": 10000,
+      "positive": 10000,
+      "total": 20000
+    },
+    "label_source": "training simulator truth.tf > 0 only",
+    "features_from_obs_only": true,
+    "design_note": "light OOD training: mild kappa=10 and half complex CHIP prevalence without WBC filtering; evaluation uses complex kappa=4 with full CHIP prevalence and WBC 300x",
+    "seed_derivation": "project.seed + SEED_OFFSETS (4001..4011, 04.features_ml)",
+    "seeds_used": {
+      "training_null": 206605,
+      "training_positive": 206606,
+      "training_tf_draw": 206614
+    },
+    "observed_simulator_meta": {
+      "null": {
+        "seed": 206605,
+        "n_samples": 10000,
+        "K": 16,
+        "tracking_mode": "tumor_informed",
+        "regime": "mild",
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "overdispersion_kappa": 10.0,
+        "chip_sample_prevalence": 0.04375,
+        "chip_max_clones_per_sample": 1,
+        "chip_vaf_range": [
+          0.0005,
+          0.05
+        ],
+        "wbc_depth": 0,
+        "wbc_mode": "mechanistic",
+        "tf_summary": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "n_samples": 10000,
+          "n_positive": 0
+        }
+      },
+      "positive": {
+        "seed": 206606,
+        "n_samples": 10000,
+        "K": 16,
+        "tracking_mode": "tumor_informed",
+        "regime": "mild",
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "overdispersion_kappa": 10.0,
+        "chip_sample_prevalence": 0.04375,
+        "chip_max_clones_per_sample": 1,
+        "chip_vaf_range": [
+          0.0005,
+          0.05
+        ],
+        "wbc_depth": 0,
+        "wbc_mode": "mechanistic",
+        "tf_summary": {
+          "min": 1.0020762548138968e-06,
+          "max": 0.009984796774687919,
+          "mean": 0.0010697933805488553,
+          "n_samples": 10000,
+          "n_positive": 10000
+        }
+      }
+    },
+    "early_stopping_used": false,
+    "threshold_calibration_used_in_training": false,
+    "test_data_used_in_training": false
+  },
+  "seeds": {
+    "training_null": 206605,
+    "training_positive": 206606,
+    "calibration_null": 206607,
+    "test_null": 206615,
+    "sanity_null": 206609,
+    "sanity_positive": 206610,
+    "permutation_test": 206611,
+    "contract_sample": 206612,
+    "verification_smoke": 206613,
+    "training_tf_draw": 206614
+  },
+  "model_specs": {
+    "M4a": {
+      "class": "sklearn.linear_model.LogisticRegression",
+      "params": {
+        "C": 1.0,
+        "max_iter": 1000
+      },
+      "solver": "lbfgs",
+      "penalty": "l2",
+      "random_state": 202604,
+      "feature_names": [
+        "log1p_S_M3a",
+        "log1p_S_M3b",
+        "S_M1b",
+        "S_M2",
+        "max_to_sum",
+        "frac_loci_positive",
+        "frac_loci_single_locus_significant",
+        "log10_theta_mle"
+      ],
+      "n_features_in": 8,
+      "coefficients": [
+        -0.3868007203025997,
+        2.662230596983977,
+        -0.016650917971050234,
+        0.003848214954385596,
+        -1.646382333450924,
+        1.5369720855781517,
+        -4.10618179804018,
+        -0.14232761696407442
+      ],
+      "intercept": -2.7969412843083674,
+      "n_iter": 242,
+      "converged": true,
+      "training_metrics": {
+        "log_loss": 0.40397736774706516,
+        "accuracy": 0.81905,
+        "roc_auc": 0.8284562,
+        "mean_probability_negative": 0.268501225849494,
+        "mean_probability_positive": 0.7314740660795515,
+        "probability_min": 0.03180899506238302,
+        "probability_max": 0.9999679689662824
+      },
+      "elapsed_fit_s": 0.357375
+    },
+    "M4b": {
+      "class": "xgboost.XGBClassifier",
+      "params": {
+        "n_estimators": 80,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 50.0,
+        "reg_lambda": 5.0,
+        "eval_metric": "logloss",
+        "random_state": 202604,
+        "tree_method": "hist",
+        "n_jobs": 1,
+        "objective": "binary:logistic",
+        "verbosity": 0
+      },
+      "feature_names": [
+        "log1p_S_M3a",
+        "log1p_S_M3b",
+        "S_M1b",
+        "S_M2",
+        "max_to_sum",
+        "frac_loci_positive",
+        "frac_loci_single_locus_significant",
+        "log10_theta_mle"
+      ],
+      "n_features_in": 8,
+      "feature_importances": [
+        0.0038382529746741056,
+        0.2515137493610382,
+        0.09391190111637115,
+        0.05594654753804207,
+        0.09510674327611923,
+        0.37699049711227417,
+        0.11405495554208755,
+        0.008637377992272377
+      ],
+      "gain": [
+        6.264846324920654,
+        410.5240173339844,
+        153.2842254638672,
+        91.31668090820312,
+        155.23446655273438,
+        615.3287963867188,
+        186.1619873046875,
+        14.098040580749512
+      ],
+      "weight": [
+        11.0,
+        128.0,
+        1.0,
+        65.0,
+        41.0,
+        48.0,
+        8.0,
+        16.0
+      ],
+      "early_stopping_used": false,
+      "cpu_deterministic_settings": {
+        "tree_method": "hist",
+        "n_jobs": 1,
+        "objective": "binary:logistic"
+      },
+      "training_metrics": {
+        "log_loss": 0.39947426319122314,
+        "accuracy": 0.8251,
+        "roc_auc": 0.831751965,
+        "mean_probability_negative": 0.266544908285141,
+        "mean_probability_positive": 0.7318615913391113,
+        "probability_min": 0.2125781625509262,
+        "probability_max": 0.9892405867576599
+      },
+      "elapsed_fit_s": 0.209489
+    }
+  },
+  "artifacts": {
+    "M4a": {
+      "file": "m4a_logreg.pkl",
+      "rel_path": "05.results/04.features_ml/m4a_logreg.pkl",
+      "md5": "2f28af5ec79905f9076c89932ddb93aa",
+      "bytes": 737
+    },
+    "M4b": {
+      "file": "m4b_xgb.json",
+      "rel_path": "05.results/04.features_ml/m4b_xgb.json",
+      "md5": "1b30ec57c4454eaca494de424d6efbe4",
+      "bytes": 71249
+    },
+    "metadata_file": "model_metadata.json"
+  },
+  "training_metrics": {
+    "n_train": 20000,
+    "n_train_null": 10000,
+    "n_train_positive": 10000,
+    "feature_extraction_elapsed_s": 8.093306,
+    "m4a_fit_elapsed_s": 0.357375,
+    "m4b_fit_elapsed_s": 0.209489,
+    "total_training_elapsed_s": 8.942713
+  }
+}

@@ -1,0 +1,2826 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T11:51:37Z",
+  "run_date": "2026-12-17",
+  "stage": "06.exp1_benchmark",
+  "experiment": "exp1",
+  "producer_run_id": "20261217_195134-01.run_exp1",
+  "producer_log": "01.src/logs/20261217_195134-06.exp1_benchmark-01.run_exp1.log",
+  "seed": 202604,
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.2",
+    "yaml": "6.0.5",
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "paths_file": "00.topInfo/01.config/paths_hku-sbms-spgpu.yaml",
+    "paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+    "pipeline_file": "00.topInfo/01.config/pipeline.yaml",
+    "pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+    "priors_file": "05.results/01.priors/priors.json",
+    "priors_md5": "e3f7bd694df2d0b14adb172853525410",
+    "workflow_file": "00.topInfo/02.activedoc/2026-12-16_workflow_v1.md",
+    "workflow_md5": "44e5e1930de3419668e700f597146728",
+    "upstream_artifacts": {
+      "callers_validation.json": {
+        "file": "callers_validation.json",
+        "rel_path": "05.results/03.callers/callers_validation.json",
+        "md5": "2ef8ba823862c58c4396bd1824f88bfc",
+        "bytes": 19749
+      },
+      "model_metadata.json": {
+        "file": "model_metadata.json",
+        "rel_path": "05.results/04.features_ml/model_metadata.json",
+        "md5": "c9acc2624f41bb9ee1f33b8967d314b8",
+        "bytes": 9062
+      },
+      "features_ml_validation.json": {
+        "file": "features_ml_validation.json",
+        "rel_path": "05.results/04.features_ml/features_ml_validation.json",
+        "md5": "3e24d129f63733c16b1477dc4a11dac6",
+        "bytes": 42960
+      },
+      "m4a_logreg.pkl": {
+        "file": "m4a_logreg.pkl",
+        "rel_path": "05.results/04.features_ml/m4a_logreg.pkl",
+        "md5": "2f28af5ec79905f9076c89932ddb93aa",
+        "bytes": 737
+      },
+      "m4b_xgb.json": {
+        "file": "m4b_xgb.json",
+        "rel_path": "05.results/04.features_ml/m4b_xgb.json",
+        "md5": "1b30ec57c4454eaca494de424d6efbe4",
+        "bytes": 71249
+      },
+      "evaluation_validation.json": {
+        "file": "evaluation_validation.json",
+        "rel_path": "05.results/05.evaluation/evaluation_validation.json",
+        "md5": "967da1b5fcc58a48908af70126c69a86",
+        "bytes": 58130
+      },
+      "evaluation_verification.json": {
+        "file": "evaluation_verification.json",
+        "rel_path": "05.results/05.evaluation/evaluation_verification.json",
+        "md5": "9ed6d1a88e09969ed3cc2d197059ba68",
+        "bytes": 18660
+      }
+    }
+  },
+  "evaluation_params": {
+    "target_fpr": 0.01,
+    "n_calibration_null": 10000,
+    "n_test_null": 5000,
+    "n_eval_per_grid": 2000,
+    "bootstrap_iters": 500,
+    "lod_grid_primary_ppm": [
+      10.0,
+      20.0,
+      35.0,
+      50.0,
+      75.0,
+      100.0,
+      150.0,
+      200.0,
+      400.0,
+      800.0
+    ],
+    "fpr_validation_band": [
+      0.0075,
+      0.0125
+    ],
+    "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+    "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100",
+    "target_response": 0.95
+  },
+  "scenarios": {
+    "clean": {
+      "scenario": {
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "tracking_mode": "tumor_informed",
+        "regime": "clean",
+        "wbc_depth": 0,
+        "kappa": null
+      },
+      "m3b_kappa": null,
+      "simulator_meta_summary": {
+        "schema_version": "1.0",
+        "n_samples": 10000,
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "tracking_mode": "tumor_informed",
+        "regime": "clean",
+        "overdispersion_kappa": null,
+        "overdispersion_kappa_requested": "explicit_null",
+        "overdispersion_pipeline": {
+          "clean": null,
+          "complex": 4.0,
+          "mild": 10.0
+        },
+        "chip": {
+          "sample_prevalence": 0.0,
+          "max_clones_per_sample": 1,
+          "clone_count_rule": "exactly_1",
+          "vaf_distribution": "log_uniform",
+          "vaf_range": [
+            0.0005,
+            0.05
+          ],
+          "locus_weights_mode": "uniform",
+          "locus_weights_normalized": null
+        },
+        "wbc": {
+          "wbc_depth": 0,
+          "wbc_mode": "mechanistic",
+          "wbc_min_support": 0,
+          "beta_escape": 0.0,
+          "min_support_override": null,
+          "min_support_by_depth": {
+            "300": 2,
+            "3000": 3
+          },
+          "keep_rule": "keep = ~((wbc_depth>0) & (n_wbc>=wbc_min_support))",
+          "m_chip_res_rule": "I(keep=1)*M_prime_chip"
+        },
+        "conversion_efficiency": 0.4,
+        "hge_per_ng": 303.03,
+        "clonality": {
+          "clonal_prob": 0.8,
+          "clonal_fraction": 0.5,
+          "subclonal_range": [
+            0.1,
+            0.35
+          ],
+          "c_override_used": false,
+          "c_source": "pipeline_clonality_prior"
+        },
+        "channel_mode_effective": "per_sample",
+        "channel_source": "sampled_spectrum",
+        "channel_error_rates": {
+          "C>A": 8e-05,
+          "C>T": 6e-05,
+          "T>C": 2.5e-05,
+          "T>G": 1.2e-05,
+          "C>G": 1e-05,
+          "T>A": 8e-06
+        },
+        "depth_gamma_shape": null,
+        "depth_gamma_applied": false,
+        "rng": "numpy.random.Generator(PCG64(seed))",
+        "main_analysis_wbc_mode": "mechanistic",
+        "parametric_wbc_scope": "sensitivity_only",
+        "truth_layer_separate": true
+      }
+    },
+    "complex": {
+      "scenario": {
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "tracking_mode": "tumor_informed",
+        "regime": "complex",
+        "wbc_depth": 300,
+        "kappa": 4.0
+      },
+      "m3b_kappa": 4.0,
+      "simulator_meta_summary": {
+        "schema_version": "1.0",
+        "n_samples": 10000,
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "tracking_mode": "tumor_informed",
+        "regime": "complex",
+        "overdispersion_kappa": 4.0,
+        "overdispersion_kappa_requested": "explicit",
+        "overdispersion_pipeline": {
+          "clean": null,
+          "complex": 4.0,
+          "mild": 10.0
+        },
+        "chip": {
+          "sample_prevalence": 0.0875,
+          "max_clones_per_sample": 1,
+          "clone_count_rule": "exactly_1",
+          "vaf_distribution": "log_uniform",
+          "vaf_range": [
+            0.0005,
+            0.05
+          ],
+          "locus_weights_mode": "uniform",
+          "locus_weights_normalized": null
+        },
+        "wbc": {
+          "wbc_depth": 300,
+          "wbc_mode": "mechanistic",
+          "wbc_min_support": 2,
+          "beta_escape": 0.0,
+          "min_support_override": null,
+          "min_support_by_depth": {
+            "300": 2,
+            "3000": 3
+          },
+          "keep_rule": "keep = ~((wbc_depth>0) & (n_wbc>=wbc_min_support))",
+          "m_chip_res_rule": "I(keep=1)*M_prime_chip"
+        },
+        "conversion_efficiency": 0.4,
+        "hge_per_ng": 303.03,
+        "clonality": {
+          "clonal_prob": 0.8,
+          "clonal_fraction": 0.5,
+          "subclonal_range": [
+            0.1,
+            0.35
+          ],
+          "c_override_used": false,
+          "c_source": "pipeline_clonality_prior"
+        },
+        "channel_mode_effective": "per_sample",
+        "channel_source": "sampled_spectrum",
+        "channel_error_rates": {
+          "C>A": 8e-05,
+          "C>T": 6e-05,
+          "T>C": 2.5e-05,
+          "T>G": 1.2e-05,
+          "C>G": 1e-05,
+          "T>A": 8e-06
+        },
+        "depth_gamma_shape": null,
+        "depth_gamma_applied": false,
+        "rng": "numpy.random.Generator(PCG64(seed))",
+        "main_analysis_wbc_mode": "mechanistic",
+        "parametric_wbc_scope": "sensitivity_only",
+        "truth_layer_separate": true
+      }
+    }
+  },
+  "exp1b_scope": {
+    "grid_source": "pipeline.experiments.exp1.expansion_secondary",
+    "K_grid": [
+      1,
+      5,
+      16,
+      32,
+      64
+    ],
+    "input_ng_grid": [
+      10.0,
+      20.0,
+      30.0,
+      50.0
+    ],
+    "umi_modes": [
+      "sscs",
+      "duplex"
+    ],
+    "n_conditions": 40,
+    "condition_order": "K outer, input_ng middle, umi_mode inner",
+    "regime": "clean",
+    "tracking_mode": "tumor_informed",
+    "wbc_depth": 0,
+    "kappa": null,
+    "m3b_kappa": null,
+    "baseline_note": "clean tumor_informed scenario with wbc_depth=0 and kappa=None used as the Exp1B sensitivity baseline",
+    "reduction_applied": false,
+    "reduction_note": "full configured expansion_secondary grid and all 8 models executed without reduction",
+    "n_models": 8,
+    "n_rows": 320,
+    "calibration_null_per_condition": 10000,
+    "n_eval_per_grid": 2000,
+    "test_null_used": false
+  },
+  "timings_seconds": {
+    "exp1a_total": 42.4063475728035,
+    "exp1a_regimes": {
+      "clean": 13.387088805437088,
+      "complex": 29.018798196688294
+    },
+    "exp1b_total": 509.2348758354783,
+    "exp1b_conditions": [
+      {
+        "condition_index": 0,
+        "K": 1,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 2.0022249333560467,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 1,
+        "K": 1,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 1.9494720418006182,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 2,
+        "K": 1,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 2.154265744611621,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 3,
+        "K": 1,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 1.9269852936267853,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 4,
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 2.0951077807694674,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 5,
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 1.9844796974211931,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 6,
+        "K": 1,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 2.1700396928936243,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 7,
+        "K": 1,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 2.048652146011591,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 8,
+        "K": 5,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 5.010111536830664,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 9,
+        "K": 5,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 4.830593960359693,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 10,
+        "K": 5,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 5.093340774998069,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 11,
+        "K": 5,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 4.810756077989936,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 12,
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 5.295890850946307,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 13,
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 4.941273577511311,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 14,
+        "K": 5,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 5.5898268930613995,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 15,
+        "K": 5,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 5.236666841432452,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 16,
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 8.978990642353892,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 17,
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 8.564386114478111,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 18,
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 9.679267890751362,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "boundary_gt_max",
+          "ok",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 19,
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 9.068611225113273,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 20,
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 10.443551693111658,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 21,
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 9.58425566740334,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 22,
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 11.464690087363124,
+        "statuses": [
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 23,
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 9.895976278930902,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 24,
+        "K": 32,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 16.029602566733956,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "boundary_gt_max"
+        ]
+      },
+      {
+        "condition_index": 25,
+        "K": 32,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 14.849039506167173,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 26,
+        "K": 32,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 17.22612921334803,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 27,
+        "K": 32,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 15.602040234953165,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 28,
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 17.9176330473274,
+        "statuses": [
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 29,
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 15.916256170719862,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 30,
+        "K": 32,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 19.78258884511888,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 31,
+        "K": 32,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 16.744232630357146,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 32,
+        "K": 64,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 29.41643837839365,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 33,
+        "K": 64,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 25.765187479555607,
+        "statuses": [
+          "boundary_gt_max",
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 34,
+        "K": 64,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 31.01550904288888,
+        "statuses": [
+          "boundary_gt_max",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 35,
+        "K": 64,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 26.75184446386993,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 36,
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 32.75862245261669,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 37,
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 27.900290083140135,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 38,
+        "K": 64,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "elapsed_seconds": 37.34711002930999,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "condition_index": 39,
+        "K": 64,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "elapsed_seconds": 29.255878580734134,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      }
+    ],
+    "total_production": 556.1670577917248
+  },
+  "exp1a_calibration": {
+    "clean": {
+      "M1a": {
+        "threshold": 1.8880734023067458,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 47,
+        "test_fpr": 0.0094,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M1b": {
+        "threshold": 0.526871697213024,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 57,
+        "test_fpr": 0.0114,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M2": {
+        "threshold": 4.388871345863021,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 58,
+        "test_fpr": 0.0116,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M3a": {
+        "threshold": 4.569957755291561,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 56,
+        "test_fpr": 0.0112,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M3b": {
+        "threshold": 4.569985657704468,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 56,
+        "test_fpr": 0.0112,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M3c": {
+        "threshold": 2.822608941402919,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 55,
+        "test_fpr": 0.011,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M4a": {
+        "threshold": 0.85138333045444,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 60,
+        "test_fpr": 0.012,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M4b": {
+        "threshold": 0.8713756799697876,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 98,
+        "cal_fpr": 0.0098,
+        "test_fp": 56,
+        "test_fpr": 0.0112,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      }
+    },
+    "complex": {
+      "M1a": {
+        "threshold": 70.9096881623492,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 48,
+        "test_fpr": 0.0096,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M1b": {
+        "threshold": 0.0,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 6,
+        "cal_fpr": 0.0006,
+        "test_fp": 5,
+        "test_fpr": 0.001,
+        "calibration_leq_target": true,
+        "test_in_band": false,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M2": {
+        "threshold": 61.26400267415231,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 50,
+        "test_fpr": 0.01,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M3a": {
+        "threshold": 138.96384104419639,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 49,
+        "test_fpr": 0.0098,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M3b": {
+        "threshold": 8.811030497615501,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 43,
+        "test_fpr": 0.0086,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M3c": {
+        "threshold": 0.0,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 5,
+        "cal_fpr": 0.0005,
+        "test_fp": 4,
+        "test_fpr": 0.0008,
+        "calibration_leq_target": true,
+        "test_in_band": false,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M4a": {
+        "threshold": 0.8761454522850455,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 42,
+        "test_fpr": 0.0084,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      },
+      "M4b": {
+        "threshold": 0.5771365165710449,
+        "target_fpr": 0.01,
+        "validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "n_cal": 10000,
+        "n_test": 5000,
+        "cal_fp": 100,
+        "cal_fpr": 0.01,
+        "test_fp": 47,
+        "test_fpr": 0.0094,
+        "calibration_leq_target": true,
+        "test_in_band": true,
+        "predict_equals_score_gt_threshold": true,
+        "test_scores_used_for_threshold": false,
+        "threshold_source": "calibration_null_only",
+        "threshold_recomputed_from_cal_scores": true,
+        "threshold_rule": "k=floor(target_fpr*N); k<=0 -> threshold=max(null_scores); otherwise threshold=sorted_ascending[N-k-1]; predict iff score > threshold",
+        "obs_keys_forwarded": [
+          "D",
+          "n",
+          "e_hat",
+          "c",
+          "keep"
+        ]
+      }
+    }
+  },
+  "exp1a_fpr_band": [
+    0.0075,
+    0.0125
+  ],
+  "exp1a_fpr_band_violations": [
+    {
+      "regime": "complex",
+      "model": "M1b",
+      "empirical_fpr_test": 0.001,
+      "test_fp": 5,
+      "n_test": 5000,
+      "band": [
+        0.0075,
+        0.0125
+      ]
+    },
+    {
+      "regime": "complex",
+      "model": "M3c",
+      "empirical_fpr_test": 0.0008,
+      "test_fp": 4,
+      "n_test": 5000,
+      "band": [
+        0.0075,
+        0.0125
+      ]
+    }
+  ],
+  "exp1a_fpr_test_all_in_band": false,
+  "exp1b_calibration_summary": {
+    "n_conditions": 40,
+    "n_models": 8,
+    "n_calibration_rows": 320,
+    "test_null_evaluated": false,
+    "summary_file": "exp1_calibration_fpr.csv",
+    "all_calibration_leq_target": true
+  },
+  "probit": {
+    "target_response": 0.95,
+    "bootstrap_iters": 500,
+    "tf_grid_ppm": [
+      10.0,
+      20.0,
+      35.0,
+      50.0,
+      75.0,
+      100.0,
+      150.0,
+      200.0,
+      400.0,
+      800.0
+    ],
+    "status_counts": {
+      "exp1a": {
+        "boundary_gt_max": 5,
+        "ok": 11
+      },
+      "exp1b": {
+        "boundary_gt_max": 162,
+        "ok": 158
+      }
+    },
+    "recompute_counts_file": "exp1_counts.json"
+  },
+  "row_counts": {
+    "exp1a": 16,
+    "exp1b": 320,
+    "exp1_calibration_fpr": 336,
+    "exp1_counts_exp1a": 16,
+    "exp1_counts_exp1b": 320
+  },
+  "seeds": {
+    "derivation": "project.seed + fixed offsets; stage06 reserves offsets 6001-8999; non-overlapping with stages 02-05",
+    "project_seed": 202604,
+    "exp1a": {
+      "clean": {
+        "cal": 208605,
+        "test": 208606,
+        "positive": [
+          208704,
+          208705,
+          208706,
+          208707,
+          208708,
+          208709,
+          208710,
+          208711,
+          208712,
+          208713
+        ],
+        "probit": {
+          "M1a": 208744,
+          "M1b": 208745,
+          "M2": 208746,
+          "M3a": 208747,
+          "M3b": 208748,
+          "M3c": 208749,
+          "M4a": 208750,
+          "M4b": 208751
+        }
+      },
+      "complex": {
+        "cal": 208607,
+        "test": 208608,
+        "positive": [
+          208724,
+          208725,
+          208726,
+          208727,
+          208728,
+          208729,
+          208730,
+          208731,
+          208732,
+          208733
+        ],
+        "probit": {
+          "M1a": 208754,
+          "M1b": 208755,
+          "M2": 208756,
+          "M3a": 208757,
+          "M3b": 208758,
+          "M3c": 208759,
+          "M4a": 208760,
+          "M4b": 208761
+        }
+      }
+    },
+    "exp1b": {
+      "conditions": [
+        {
+          "condition_index": 0,
+          "K": 1,
+          "input_ng": 10.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208904,
+          "positive_seeds": [
+            209004,
+            209005,
+            209006,
+            209007,
+            209008,
+            209009,
+            209010,
+            209011,
+            209012,
+            209013
+          ],
+          "probit_seeds": {
+            "M1a": 209504,
+            "M1b": 209505,
+            "M2": 209506,
+            "M3a": 209507,
+            "M3b": 209508,
+            "M3c": 209509,
+            "M4a": 209510,
+            "M4b": 209511
+          }
+        },
+        {
+          "condition_index": 1,
+          "K": 1,
+          "input_ng": 10.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208905,
+          "positive_seeds": [
+            209014,
+            209015,
+            209016,
+            209017,
+            209018,
+            209019,
+            209020,
+            209021,
+            209022,
+            209023
+          ],
+          "probit_seeds": {
+            "M1a": 209512,
+            "M1b": 209513,
+            "M2": 209514,
+            "M3a": 209515,
+            "M3b": 209516,
+            "M3c": 209517,
+            "M4a": 209518,
+            "M4b": 209519
+          }
+        },
+        {
+          "condition_index": 2,
+          "K": 1,
+          "input_ng": 20.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208906,
+          "positive_seeds": [
+            209024,
+            209025,
+            209026,
+            209027,
+            209028,
+            209029,
+            209030,
+            209031,
+            209032,
+            209033
+          ],
+          "probit_seeds": {
+            "M1a": 209520,
+            "M1b": 209521,
+            "M2": 209522,
+            "M3a": 209523,
+            "M3b": 209524,
+            "M3c": 209525,
+            "M4a": 209526,
+            "M4b": 209527
+          }
+        },
+        {
+          "condition_index": 3,
+          "K": 1,
+          "input_ng": 20.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208907,
+          "positive_seeds": [
+            209034,
+            209035,
+            209036,
+            209037,
+            209038,
+            209039,
+            209040,
+            209041,
+            209042,
+            209043
+          ],
+          "probit_seeds": {
+            "M1a": 209528,
+            "M1b": 209529,
+            "M2": 209530,
+            "M3a": 209531,
+            "M3b": 209532,
+            "M3c": 209533,
+            "M4a": 209534,
+            "M4b": 209535
+          }
+        },
+        {
+          "condition_index": 4,
+          "K": 1,
+          "input_ng": 30.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208908,
+          "positive_seeds": [
+            209044,
+            209045,
+            209046,
+            209047,
+            209048,
+            209049,
+            209050,
+            209051,
+            209052,
+            209053
+          ],
+          "probit_seeds": {
+            "M1a": 209536,
+            "M1b": 209537,
+            "M2": 209538,
+            "M3a": 209539,
+            "M3b": 209540,
+            "M3c": 209541,
+            "M4a": 209542,
+            "M4b": 209543
+          }
+        },
+        {
+          "condition_index": 5,
+          "K": 1,
+          "input_ng": 30.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208909,
+          "positive_seeds": [
+            209054,
+            209055,
+            209056,
+            209057,
+            209058,
+            209059,
+            209060,
+            209061,
+            209062,
+            209063
+          ],
+          "probit_seeds": {
+            "M1a": 209544,
+            "M1b": 209545,
+            "M2": 209546,
+            "M3a": 209547,
+            "M3b": 209548,
+            "M3c": 209549,
+            "M4a": 209550,
+            "M4b": 209551
+          }
+        },
+        {
+          "condition_index": 6,
+          "K": 1,
+          "input_ng": 50.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208910,
+          "positive_seeds": [
+            209064,
+            209065,
+            209066,
+            209067,
+            209068,
+            209069,
+            209070,
+            209071,
+            209072,
+            209073
+          ],
+          "probit_seeds": {
+            "M1a": 209552,
+            "M1b": 209553,
+            "M2": 209554,
+            "M3a": 209555,
+            "M3b": 209556,
+            "M3c": 209557,
+            "M4a": 209558,
+            "M4b": 209559
+          }
+        },
+        {
+          "condition_index": 7,
+          "K": 1,
+          "input_ng": 50.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208911,
+          "positive_seeds": [
+            209074,
+            209075,
+            209076,
+            209077,
+            209078,
+            209079,
+            209080,
+            209081,
+            209082,
+            209083
+          ],
+          "probit_seeds": {
+            "M1a": 209560,
+            "M1b": 209561,
+            "M2": 209562,
+            "M3a": 209563,
+            "M3b": 209564,
+            "M3c": 209565,
+            "M4a": 209566,
+            "M4b": 209567
+          }
+        },
+        {
+          "condition_index": 8,
+          "K": 5,
+          "input_ng": 10.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208912,
+          "positive_seeds": [
+            209084,
+            209085,
+            209086,
+            209087,
+            209088,
+            209089,
+            209090,
+            209091,
+            209092,
+            209093
+          ],
+          "probit_seeds": {
+            "M1a": 209568,
+            "M1b": 209569,
+            "M2": 209570,
+            "M3a": 209571,
+            "M3b": 209572,
+            "M3c": 209573,
+            "M4a": 209574,
+            "M4b": 209575
+          }
+        },
+        {
+          "condition_index": 9,
+          "K": 5,
+          "input_ng": 10.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208913,
+          "positive_seeds": [
+            209094,
+            209095,
+            209096,
+            209097,
+            209098,
+            209099,
+            209100,
+            209101,
+            209102,
+            209103
+          ],
+          "probit_seeds": {
+            "M1a": 209576,
+            "M1b": 209577,
+            "M2": 209578,
+            "M3a": 209579,
+            "M3b": 209580,
+            "M3c": 209581,
+            "M4a": 209582,
+            "M4b": 209583
+          }
+        },
+        {
+          "condition_index": 10,
+          "K": 5,
+          "input_ng": 20.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208914,
+          "positive_seeds": [
+            209104,
+            209105,
+            209106,
+            209107,
+            209108,
+            209109,
+            209110,
+            209111,
+            209112,
+            209113
+          ],
+          "probit_seeds": {
+            "M1a": 209584,
+            "M1b": 209585,
+            "M2": 209586,
+            "M3a": 209587,
+            "M3b": 209588,
+            "M3c": 209589,
+            "M4a": 209590,
+            "M4b": 209591
+          }
+        },
+        {
+          "condition_index": 11,
+          "K": 5,
+          "input_ng": 20.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208915,
+          "positive_seeds": [
+            209114,
+            209115,
+            209116,
+            209117,
+            209118,
+            209119,
+            209120,
+            209121,
+            209122,
+            209123
+          ],
+          "probit_seeds": {
+            "M1a": 209592,
+            "M1b": 209593,
+            "M2": 209594,
+            "M3a": 209595,
+            "M3b": 209596,
+            "M3c": 209597,
+            "M4a": 209598,
+            "M4b": 209599
+          }
+        },
+        {
+          "condition_index": 12,
+          "K": 5,
+          "input_ng": 30.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208916,
+          "positive_seeds": [
+            209124,
+            209125,
+            209126,
+            209127,
+            209128,
+            209129,
+            209130,
+            209131,
+            209132,
+            209133
+          ],
+          "probit_seeds": {
+            "M1a": 209600,
+            "M1b": 209601,
+            "M2": 209602,
+            "M3a": 209603,
+            "M3b": 209604,
+            "M3c": 209605,
+            "M4a": 209606,
+            "M4b": 209607
+          }
+        },
+        {
+          "condition_index": 13,
+          "K": 5,
+          "input_ng": 30.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208917,
+          "positive_seeds": [
+            209134,
+            209135,
+            209136,
+            209137,
+            209138,
+            209139,
+            209140,
+            209141,
+            209142,
+            209143
+          ],
+          "probit_seeds": {
+            "M1a": 209608,
+            "M1b": 209609,
+            "M2": 209610,
+            "M3a": 209611,
+            "M3b": 209612,
+            "M3c": 209613,
+            "M4a": 209614,
+            "M4b": 209615
+          }
+        },
+        {
+          "condition_index": 14,
+          "K": 5,
+          "input_ng": 50.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208918,
+          "positive_seeds": [
+            209144,
+            209145,
+            209146,
+            209147,
+            209148,
+            209149,
+            209150,
+            209151,
+            209152,
+            209153
+          ],
+          "probit_seeds": {
+            "M1a": 209616,
+            "M1b": 209617,
+            "M2": 209618,
+            "M3a": 209619,
+            "M3b": 209620,
+            "M3c": 209621,
+            "M4a": 209622,
+            "M4b": 209623
+          }
+        },
+        {
+          "condition_index": 15,
+          "K": 5,
+          "input_ng": 50.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208919,
+          "positive_seeds": [
+            209154,
+            209155,
+            209156,
+            209157,
+            209158,
+            209159,
+            209160,
+            209161,
+            209162,
+            209163
+          ],
+          "probit_seeds": {
+            "M1a": 209624,
+            "M1b": 209625,
+            "M2": 209626,
+            "M3a": 209627,
+            "M3b": 209628,
+            "M3c": 209629,
+            "M4a": 209630,
+            "M4b": 209631
+          }
+        },
+        {
+          "condition_index": 16,
+          "K": 16,
+          "input_ng": 10.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208920,
+          "positive_seeds": [
+            209164,
+            209165,
+            209166,
+            209167,
+            209168,
+            209169,
+            209170,
+            209171,
+            209172,
+            209173
+          ],
+          "probit_seeds": {
+            "M1a": 209632,
+            "M1b": 209633,
+            "M2": 209634,
+            "M3a": 209635,
+            "M3b": 209636,
+            "M3c": 209637,
+            "M4a": 209638,
+            "M4b": 209639
+          }
+        },
+        {
+          "condition_index": 17,
+          "K": 16,
+          "input_ng": 10.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208921,
+          "positive_seeds": [
+            209174,
+            209175,
+            209176,
+            209177,
+            209178,
+            209179,
+            209180,
+            209181,
+            209182,
+            209183
+          ],
+          "probit_seeds": {
+            "M1a": 209640,
+            "M1b": 209641,
+            "M2": 209642,
+            "M3a": 209643,
+            "M3b": 209644,
+            "M3c": 209645,
+            "M4a": 209646,
+            "M4b": 209647
+          }
+        },
+        {
+          "condition_index": 18,
+          "K": 16,
+          "input_ng": 20.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208922,
+          "positive_seeds": [
+            209184,
+            209185,
+            209186,
+            209187,
+            209188,
+            209189,
+            209190,
+            209191,
+            209192,
+            209193
+          ],
+          "probit_seeds": {
+            "M1a": 209648,
+            "M1b": 209649,
+            "M2": 209650,
+            "M3a": 209651,
+            "M3b": 209652,
+            "M3c": 209653,
+            "M4a": 209654,
+            "M4b": 209655
+          }
+        },
+        {
+          "condition_index": 19,
+          "K": 16,
+          "input_ng": 20.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208923,
+          "positive_seeds": [
+            209194,
+            209195,
+            209196,
+            209197,
+            209198,
+            209199,
+            209200,
+            209201,
+            209202,
+            209203
+          ],
+          "probit_seeds": {
+            "M1a": 209656,
+            "M1b": 209657,
+            "M2": 209658,
+            "M3a": 209659,
+            "M3b": 209660,
+            "M3c": 209661,
+            "M4a": 209662,
+            "M4b": 209663
+          }
+        },
+        {
+          "condition_index": 20,
+          "K": 16,
+          "input_ng": 30.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208924,
+          "positive_seeds": [
+            209204,
+            209205,
+            209206,
+            209207,
+            209208,
+            209209,
+            209210,
+            209211,
+            209212,
+            209213
+          ],
+          "probit_seeds": {
+            "M1a": 209664,
+            "M1b": 209665,
+            "M2": 209666,
+            "M3a": 209667,
+            "M3b": 209668,
+            "M3c": 209669,
+            "M4a": 209670,
+            "M4b": 209671
+          }
+        },
+        {
+          "condition_index": 21,
+          "K": 16,
+          "input_ng": 30.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208925,
+          "positive_seeds": [
+            209214,
+            209215,
+            209216,
+            209217,
+            209218,
+            209219,
+            209220,
+            209221,
+            209222,
+            209223
+          ],
+          "probit_seeds": {
+            "M1a": 209672,
+            "M1b": 209673,
+            "M2": 209674,
+            "M3a": 209675,
+            "M3b": 209676,
+            "M3c": 209677,
+            "M4a": 209678,
+            "M4b": 209679
+          }
+        },
+        {
+          "condition_index": 22,
+          "K": 16,
+          "input_ng": 50.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208926,
+          "positive_seeds": [
+            209224,
+            209225,
+            209226,
+            209227,
+            209228,
+            209229,
+            209230,
+            209231,
+            209232,
+            209233
+          ],
+          "probit_seeds": {
+            "M1a": 209680,
+            "M1b": 209681,
+            "M2": 209682,
+            "M3a": 209683,
+            "M3b": 209684,
+            "M3c": 209685,
+            "M4a": 209686,
+            "M4b": 209687
+          }
+        },
+        {
+          "condition_index": 23,
+          "K": 16,
+          "input_ng": 50.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208927,
+          "positive_seeds": [
+            209234,
+            209235,
+            209236,
+            209237,
+            209238,
+            209239,
+            209240,
+            209241,
+            209242,
+            209243
+          ],
+          "probit_seeds": {
+            "M1a": 209688,
+            "M1b": 209689,
+            "M2": 209690,
+            "M3a": 209691,
+            "M3b": 209692,
+            "M3c": 209693,
+            "M4a": 209694,
+            "M4b": 209695
+          }
+        },
+        {
+          "condition_index": 24,
+          "K": 32,
+          "input_ng": 10.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208928,
+          "positive_seeds": [
+            209244,
+            209245,
+            209246,
+            209247,
+            209248,
+            209249,
+            209250,
+            209251,
+            209252,
+            209253
+          ],
+          "probit_seeds": {
+            "M1a": 209696,
+            "M1b": 209697,
+            "M2": 209698,
+            "M3a": 209699,
+            "M3b": 209700,
+            "M3c": 209701,
+            "M4a": 209702,
+            "M4b": 209703
+          }
+        },
+        {
+          "condition_index": 25,
+          "K": 32,
+          "input_ng": 10.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208929,
+          "positive_seeds": [
+            209254,
+            209255,
+            209256,
+            209257,
+            209258,
+            209259,
+            209260,
+            209261,
+            209262,
+            209263
+          ],
+          "probit_seeds": {
+            "M1a": 209704,
+            "M1b": 209705,
+            "M2": 209706,
+            "M3a": 209707,
+            "M3b": 209708,
+            "M3c": 209709,
+            "M4a": 209710,
+            "M4b": 209711
+          }
+        },
+        {
+          "condition_index": 26,
+          "K": 32,
+          "input_ng": 20.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208930,
+          "positive_seeds": [
+            209264,
+            209265,
+            209266,
+            209267,
+            209268,
+            209269,
+            209270,
+            209271,
+            209272,
+            209273
+          ],
+          "probit_seeds": {
+            "M1a": 209712,
+            "M1b": 209713,
+            "M2": 209714,
+            "M3a": 209715,
+            "M3b": 209716,
+            "M3c": 209717,
+            "M4a": 209718,
+            "M4b": 209719
+          }
+        },
+        {
+          "condition_index": 27,
+          "K": 32,
+          "input_ng": 20.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208931,
+          "positive_seeds": [
+            209274,
+            209275,
+            209276,
+            209277,
+            209278,
+            209279,
+            209280,
+            209281,
+            209282,
+            209283
+          ],
+          "probit_seeds": {
+            "M1a": 209720,
+            "M1b": 209721,
+            "M2": 209722,
+            "M3a": 209723,
+            "M3b": 209724,
+            "M3c": 209725,
+            "M4a": 209726,
+            "M4b": 209727
+          }
+        },
+        {
+          "condition_index": 28,
+          "K": 32,
+          "input_ng": 30.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208932,
+          "positive_seeds": [
+            209284,
+            209285,
+            209286,
+            209287,
+            209288,
+            209289,
+            209290,
+            209291,
+            209292,
+            209293
+          ],
+          "probit_seeds": {
+            "M1a": 209728,
+            "M1b": 209729,
+            "M2": 209730,
+            "M3a": 209731,
+            "M3b": 209732,
+            "M3c": 209733,
+            "M4a": 209734,
+            "M4b": 209735
+          }
+        },
+        {
+          "condition_index": 29,
+          "K": 32,
+          "input_ng": 30.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208933,
+          "positive_seeds": [
+            209294,
+            209295,
+            209296,
+            209297,
+            209298,
+            209299,
+            209300,
+            209301,
+            209302,
+            209303
+          ],
+          "probit_seeds": {
+            "M1a": 209736,
+            "M1b": 209737,
+            "M2": 209738,
+            "M3a": 209739,
+            "M3b": 209740,
+            "M3c": 209741,
+            "M4a": 209742,
+            "M4b": 209743
+          }
+        },
+        {
+          "condition_index": 30,
+          "K": 32,
+          "input_ng": 50.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208934,
+          "positive_seeds": [
+            209304,
+            209305,
+            209306,
+            209307,
+            209308,
+            209309,
+            209310,
+            209311,
+            209312,
+            209313
+          ],
+          "probit_seeds": {
+            "M1a": 209744,
+            "M1b": 209745,
+            "M2": 209746,
+            "M3a": 209747,
+            "M3b": 209748,
+            "M3c": 209749,
+            "M4a": 209750,
+            "M4b": 209751
+          }
+        },
+        {
+          "condition_index": 31,
+          "K": 32,
+          "input_ng": 50.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208935,
+          "positive_seeds": [
+            209314,
+            209315,
+            209316,
+            209317,
+            209318,
+            209319,
+            209320,
+            209321,
+            209322,
+            209323
+          ],
+          "probit_seeds": {
+            "M1a": 209752,
+            "M1b": 209753,
+            "M2": 209754,
+            "M3a": 209755,
+            "M3b": 209756,
+            "M3c": 209757,
+            "M4a": 209758,
+            "M4b": 209759
+          }
+        },
+        {
+          "condition_index": 32,
+          "K": 64,
+          "input_ng": 10.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208936,
+          "positive_seeds": [
+            209324,
+            209325,
+            209326,
+            209327,
+            209328,
+            209329,
+            209330,
+            209331,
+            209332,
+            209333
+          ],
+          "probit_seeds": {
+            "M1a": 209760,
+            "M1b": 209761,
+            "M2": 209762,
+            "M3a": 209763,
+            "M3b": 209764,
+            "M3c": 209765,
+            "M4a": 209766,
+            "M4b": 209767
+          }
+        },
+        {
+          "condition_index": 33,
+          "K": 64,
+          "input_ng": 10.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208937,
+          "positive_seeds": [
+            209334,
+            209335,
+            209336,
+            209337,
+            209338,
+            209339,
+            209340,
+            209341,
+            209342,
+            209343
+          ],
+          "probit_seeds": {
+            "M1a": 209768,
+            "M1b": 209769,
+            "M2": 209770,
+            "M3a": 209771,
+            "M3b": 209772,
+            "M3c": 209773,
+            "M4a": 209774,
+            "M4b": 209775
+          }
+        },
+        {
+          "condition_index": 34,
+          "K": 64,
+          "input_ng": 20.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208938,
+          "positive_seeds": [
+            209344,
+            209345,
+            209346,
+            209347,
+            209348,
+            209349,
+            209350,
+            209351,
+            209352,
+            209353
+          ],
+          "probit_seeds": {
+            "M1a": 209776,
+            "M1b": 209777,
+            "M2": 209778,
+            "M3a": 209779,
+            "M3b": 209780,
+            "M3c": 209781,
+            "M4a": 209782,
+            "M4b": 209783
+          }
+        },
+        {
+          "condition_index": 35,
+          "K": 64,
+          "input_ng": 20.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208939,
+          "positive_seeds": [
+            209354,
+            209355,
+            209356,
+            209357,
+            209358,
+            209359,
+            209360,
+            209361,
+            209362,
+            209363
+          ],
+          "probit_seeds": {
+            "M1a": 209784,
+            "M1b": 209785,
+            "M2": 209786,
+            "M3a": 209787,
+            "M3b": 209788,
+            "M3c": 209789,
+            "M4a": 209790,
+            "M4b": 209791
+          }
+        },
+        {
+          "condition_index": 36,
+          "K": 64,
+          "input_ng": 30.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208940,
+          "positive_seeds": [
+            209364,
+            209365,
+            209366,
+            209367,
+            209368,
+            209369,
+            209370,
+            209371,
+            209372,
+            209373
+          ],
+          "probit_seeds": {
+            "M1a": 209792,
+            "M1b": 209793,
+            "M2": 209794,
+            "M3a": 209795,
+            "M3b": 209796,
+            "M3c": 209797,
+            "M4a": 209798,
+            "M4b": 209799
+          }
+        },
+        {
+          "condition_index": 37,
+          "K": 64,
+          "input_ng": 30.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208941,
+          "positive_seeds": [
+            209374,
+            209375,
+            209376,
+            209377,
+            209378,
+            209379,
+            209380,
+            209381,
+            209382,
+            209383
+          ],
+          "probit_seeds": {
+            "M1a": 209800,
+            "M1b": 209801,
+            "M2": 209802,
+            "M3a": 209803,
+            "M3b": 209804,
+            "M3c": 209805,
+            "M4a": 209806,
+            "M4b": 209807
+          }
+        },
+        {
+          "condition_index": 38,
+          "K": 64,
+          "input_ng": 50.0,
+          "umi_mode": "sscs",
+          "cal_seed": 208942,
+          "positive_seeds": [
+            209384,
+            209385,
+            209386,
+            209387,
+            209388,
+            209389,
+            209390,
+            209391,
+            209392,
+            209393
+          ],
+          "probit_seeds": {
+            "M1a": 209808,
+            "M1b": 209809,
+            "M2": 209810,
+            "M3a": 209811,
+            "M3b": 209812,
+            "M3c": 209813,
+            "M4a": 209814,
+            "M4b": 209815
+          }
+        },
+        {
+          "condition_index": 39,
+          "K": 64,
+          "input_ng": 50.0,
+          "umi_mode": "duplex",
+          "cal_seed": 208943,
+          "positive_seeds": [
+            209394,
+            209395,
+            209396,
+            209397,
+            209398,
+            209399,
+            209400,
+            209401,
+            209402,
+            209403
+          ],
+          "probit_seeds": {
+            "M1a": 209816,
+            "M1b": 209817,
+            "M2": 209818,
+            "M3a": 209819,
+            "M3b": 209820,
+            "M3c": 209821,
+            "M4a": 209822,
+            "M4b": 209823
+          }
+        }
+      ]
+    }
+  },
+  "optimization": {
+    "shared_b8_feature_cache": {
+      "enabled": true,
+      "description": "M4a/M4b share one cached B8 feature_fn result per obs batch (LRU max 4 entries keyed by obs array identity); M3 batch_size=16 for cache efficiency; statistical callers and thresholds unchanged; scores verified equal to direct callers",
+      "exp1a": {
+        "clean": {
+          "calls": 26,
+          "hits": 14,
+          "misses": 12,
+          "max_entries": 4,
+          "entries": 4
+        },
+        "complex": {
+          "calls": 26,
+          "hits": 14,
+          "misses": 12,
+          "max_entries": 4,
+          "entries": 4
+        }
+      },
+      "exp1b": {
+        "calls": 880,
+        "hits": 440,
+        "misses": 440,
+        "max_entries": 4,
+        "entries": 4
+      },
+      "equivalence_checked_in_verification": true
+    }
+  },
+  "artifacts": {
+    "exp1_lod95.csv": {
+      "file": "exp1_lod95.csv",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_lod95.csv",
+      "md5": "5b38dade787b10b8d84af2fe4a584a62",
+      "bytes": 9179,
+      "rows": 16
+    },
+    "exp1b_sensitivity.csv": {
+      "file": "exp1b_sensitivity.csv",
+      "rel_path": "05.results/06.exp1_benchmark/exp1b_sensitivity.csv",
+      "md5": "9ab0fbb2a8dfba6f3dc609c3088b3312",
+      "bytes": 97732,
+      "rows": 320
+    },
+    "exp1_calibration_fpr.csv": {
+      "file": "exp1_calibration_fpr.csv",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_calibration_fpr.csv",
+      "md5": "468a0d9443ba7995ad181d3395e36afa",
+      "bytes": 112908,
+      "rows": 336
+    },
+    "exp1_counts.json": {
+      "file": "exp1_counts.json",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_counts.json",
+      "md5": "ce0c7300a88cb76f0fc9a9bc7ec62c43",
+      "bytes": 252400
+    },
+    "exp1_lod95.png": {
+      "file": "exp1_lod95.png",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_lod95.png",
+      "md5": "f3a9bc34dde2d8c34e70295bc675580e",
+      "bytes": 45976
+    },
+    "exp1_lod95.pdf": {
+      "file": "exp1_lod95.pdf",
+      "rel_path": "05.results/06.exp1_benchmark/exp1_lod95.pdf",
+      "md5": "a2e39560110840ec7d5156d1b002ca75",
+      "bytes": 25152
+    },
+    "exp1b_sensitivity.png": {
+      "file": "exp1b_sensitivity.png",
+      "rel_path": "05.results/06.exp1_benchmark/exp1b_sensitivity.png",
+      "md5": "bbf25493e45b49bb03c8e10c119dd49c",
+      "bytes": 169443
+    },
+    "exp1b_sensitivity.pdf": {
+      "file": "exp1b_sensitivity.pdf",
+      "rel_path": "05.results/06.exp1_benchmark/exp1b_sensitivity.pdf",
+      "md5": "e658ceff9b6f5eb40a0e8570bbe9978e",
+      "bytes": 40303
+    }
+  },
+  "notes": [
+    "Exp1A clean: tumor_informed K=16 input_ng=30 SSCS wbc_depth=0 kappa=None CHIP prevalence 0",
+    "Exp1A complex: tumor_informed K=16 input_ng=30 SSCS wbc_depth=300 kappa=4.0 CHIP prevalence 0.0875 max 1 clone/sample VAF log_uniform [0.0005,0.05]",
+    "Exp1B baseline: clean tumor_informed wbc_depth=0 kappa=None across full configured 5x4x2 grid and all 8 models; no reduction applied",
+    "FPR test out-of-band rows (if any) are recorded in notes/exp1a_fpr_band_violations and never used to retune thresholds or reseed",
+    "M3b uses explicit scenario kappa (None clean, 4.0 complex) consistent with 03/04/05 semantics"
+  ]
+}

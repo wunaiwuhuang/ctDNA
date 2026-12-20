@@ -1,0 +1,4455 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T11:38:03Z",
+  "run_date": "2026-12-17",
+  "stage": "08.exp3_fn_attribution",
+  "experiment": "exp3_fn_attribution",
+  "task_id": "T-EXP3-001",
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.2",
+    "matplotlib": "3.11.2",
+    "yaml": "6.0.5"
+  },
+  "config": {
+    "paths_rel": "00.topInfo/01.config/paths_hku-sbms-spgpu.yaml",
+    "pipeline_rel": "00.topInfo/01.config/pipeline.yaml",
+    "priors_rel": "05.results/01.priors/priors.json",
+    "workflow_file": "00.topInfo/02.activedoc/2026-12-16_workflow_v1.md",
+    "paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+    "pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+    "priors_md5": "e3f7bd694df2d0b14adb172853525410",
+    "workflow_md5": "44e5e1930de3419668e700f597146728",
+    "stage03_rel": "05.results/03.callers",
+    "stage04_rel": "05.results/04.features_ml",
+    "stage05_rel": "05.results/05.evaluation",
+    "upstream_artifacts": [
+      {
+        "stage": "stage03",
+        "file": "callers_validation.json",
+        "rel_path": "05.results/03.callers/callers_validation.json",
+        "md5": "2ef8ba823862c58c4396bd1824f88bfc",
+        "bytes": 19749
+      },
+      {
+        "stage": "stage03",
+        "file": "callers_verification.json",
+        "rel_path": "05.results/03.callers/callers_verification.json",
+        "md5": "687de27a5d03872f0913b6e98f4aa631",
+        "bytes": 12219
+      },
+      {
+        "stage": "stage04",
+        "file": "model_metadata.json",
+        "rel_path": "05.results/04.features_ml/model_metadata.json",
+        "md5": "c9acc2624f41bb9ee1f33b8967d314b8",
+        "bytes": 9062
+      },
+      {
+        "stage": "stage04",
+        "file": "m4a_logreg.pkl",
+        "rel_path": "05.results/04.features_ml/m4a_logreg.pkl",
+        "md5": "2f28af5ec79905f9076c89932ddb93aa",
+        "bytes": 737
+      },
+      {
+        "stage": "stage04",
+        "file": "m4b_xgb.json",
+        "rel_path": "05.results/04.features_ml/m4b_xgb.json",
+        "md5": "1b30ec57c4454eaca494de424d6efbe4",
+        "bytes": 71249
+      },
+      {
+        "stage": "stage04",
+        "file": "features_ml_validation.json",
+        "rel_path": "05.results/04.features_ml/features_ml_validation.json",
+        "md5": "3e24d129f63733c16b1477dc4a11dac6",
+        "bytes": 42960
+      },
+      {
+        "stage": "stage05",
+        "file": "evaluation_validation.json",
+        "rel_path": "05.results/05.evaluation/evaluation_validation.json",
+        "md5": "967da1b5fcc58a48908af70126c69a86",
+        "bytes": 58130
+      },
+      {
+        "stage": "stage05",
+        "file": "evaluation_verification.json",
+        "rel_path": "05.results/05.evaluation/evaluation_verification.json",
+        "md5": "9ed6d1a88e09969ed3cc2d197059ba68",
+        "bytes": 18660
+      }
+    ]
+  },
+  "exp3_spec": {
+    "experiment": "exp3_fn_attribution",
+    "scenario": {
+      "tracking_mode": "tumor_informed",
+      "regime": "clean",
+      "wbc_depth": 0,
+      "kappa": null,
+      "overdispersion_kappa": null,
+      "clean_chip_prevalence": 0.0,
+      "main_input_ng": 30.0,
+      "umi_modes": [
+        "sscs",
+        "duplex"
+      ]
+    },
+    "primary_model": "M3a",
+    "reference_models": [
+      "M1b",
+      "M3b",
+      "M3c",
+      "M4b"
+    ],
+    "models": [
+      "M3a",
+      "M1b",
+      "M3b",
+      "M3c",
+      "M4b"
+    ],
+    "primary_tf": 0.0001,
+    "primary_tf_ppm": 100.0,
+    "tf_ppm_grid": [
+      10,
+      20,
+      35,
+      50,
+      75,
+      100,
+      200,
+      400,
+      800
+    ],
+    "K_grid": [
+      1,
+      5,
+      16,
+      32,
+      64
+    ],
+    "umi_modes": [
+      "sscs",
+      "duplex"
+    ],
+    "input_ng_grid": [
+      10.0,
+      20.0,
+      30.0,
+      50.0
+    ],
+    "input_sensitivity_K": 16,
+    "input_sensitivity_tf_ppm": 100.0,
+    "target_fpr": 0.01,
+    "n_calibration_null": 10000,
+    "n_test_null": 5000,
+    "n_eval_per_grid": 2000,
+    "n_theory_validation": 10000,
+    "theory_tolerance": 0.008,
+    "fpr_validation_band": [
+      0.0075,
+      0.0125
+    ],
+    "seed": 202604
+  },
+  "seeds": {
+    "project_seed": 202604,
+    "derivation_rule": "project.seed + fixed production offsets 8000-8499",
+    "offset_ranges": {
+      "calibration_main": [
+        8000,
+        8049
+      ],
+      "calibration_input_sensitivity": [
+        8050,
+        8089
+      ],
+      "test_main": [
+        8100,
+        8149
+      ],
+      "test_input_sensitivity": [
+        8150,
+        8189
+      ],
+      "positive_main": [
+        8200,
+        8289
+      ],
+      "positive_input_sensitivity": [
+        8300,
+        8307
+      ],
+      "theory_validation": [
+        8400,
+        8401
+      ]
+    },
+    "prior_used_offsets_ranges": [
+      "0-24",
+      "3001-3011",
+      "4001-4021",
+      "5003-5014",
+      "9001-9003"
+    ],
+    "prior_offsets_disjoint": true,
+    "all_unique": true,
+    "n_total": 280,
+    "calibration": [
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8000,
+        "seed": 210604
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8001,
+        "seed": 210605
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8002,
+        "seed": 210606
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8003,
+        "seed": 210607
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8004,
+        "seed": 210608
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8005,
+        "seed": 210609
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8006,
+        "seed": 210610
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8007,
+        "seed": 210611
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8008,
+        "seed": 210612
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8009,
+        "seed": 210613
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8010,
+        "seed": 210614
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8011,
+        "seed": 210615
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8012,
+        "seed": 210616
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8013,
+        "seed": 210617
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8014,
+        "seed": 210618
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8015,
+        "seed": 210619
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8016,
+        "seed": 210620
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8017,
+        "seed": 210621
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8018,
+        "seed": 210622
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8019,
+        "seed": 210623
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8020,
+        "seed": 210624
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8021,
+        "seed": 210625
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8022,
+        "seed": 210626
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8023,
+        "seed": 210627
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8024,
+        "seed": 210628
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8025,
+        "seed": 210629
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8026,
+        "seed": 210630
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8027,
+        "seed": 210631
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8028,
+        "seed": 210632
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8029,
+        "seed": 210633
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8030,
+        "seed": 210634
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8031,
+        "seed": 210635
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8032,
+        "seed": 210636
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8033,
+        "seed": 210637
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8034,
+        "seed": 210638
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8035,
+        "seed": 210639
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8036,
+        "seed": 210640
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8037,
+        "seed": 210641
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8038,
+        "seed": 210642
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8039,
+        "seed": 210643
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8040,
+        "seed": 210644
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8041,
+        "seed": 210645
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8042,
+        "seed": 210646
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8043,
+        "seed": 210647
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8044,
+        "seed": 210648
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8045,
+        "seed": 210649
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8046,
+        "seed": 210650
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8047,
+        "seed": 210651
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8048,
+        "seed": 210652
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8049,
+        "seed": 210653
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8050,
+        "seed": 210654
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8051,
+        "seed": 210655
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8052,
+        "seed": 210656
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8053,
+        "seed": 210657
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8054,
+        "seed": 210658
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8055,
+        "seed": 210659
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8056,
+        "seed": 210660
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8057,
+        "seed": 210661
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8058,
+        "seed": 210662
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8059,
+        "seed": 210663
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8060,
+        "seed": 210664
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8061,
+        "seed": 210665
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8062,
+        "seed": 210666
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8063,
+        "seed": 210667
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8064,
+        "seed": 210668
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8065,
+        "seed": 210669
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8066,
+        "seed": 210670
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8067,
+        "seed": 210671
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8068,
+        "seed": 210672
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8069,
+        "seed": 210673
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8070,
+        "seed": 210674
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8071,
+        "seed": 210675
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8072,
+        "seed": 210676
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8073,
+        "seed": 210677
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8074,
+        "seed": 210678
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8075,
+        "seed": 210679
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8076,
+        "seed": 210680
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8077,
+        "seed": 210681
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8078,
+        "seed": 210682
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8079,
+        "seed": 210683
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8080,
+        "seed": 210684
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8081,
+        "seed": 210685
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8082,
+        "seed": 210686
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8083,
+        "seed": 210687
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8084,
+        "seed": 210688
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8085,
+        "seed": 210689
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8086,
+        "seed": 210690
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8087,
+        "seed": 210691
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8088,
+        "seed": 210692
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8089,
+        "seed": 210693
+      }
+    ],
+    "test": [
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8100,
+        "seed": 210704
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8101,
+        "seed": 210705
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8102,
+        "seed": 210706
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8103,
+        "seed": 210707
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8104,
+        "seed": 210708
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8105,
+        "seed": 210709
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8106,
+        "seed": 210710
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8107,
+        "seed": 210711
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8108,
+        "seed": 210712
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8109,
+        "seed": 210713
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8110,
+        "seed": 210714
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8111,
+        "seed": 210715
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8112,
+        "seed": 210716
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8113,
+        "seed": 210717
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8114,
+        "seed": 210718
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8115,
+        "seed": 210719
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8116,
+        "seed": 210720
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8117,
+        "seed": 210721
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8118,
+        "seed": 210722
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8119,
+        "seed": 210723
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8120,
+        "seed": 210724
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8121,
+        "seed": 210725
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8122,
+        "seed": 210726
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8123,
+        "seed": 210727
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8124,
+        "seed": 210728
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8125,
+        "seed": 210729
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8126,
+        "seed": 210730
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8127,
+        "seed": 210731
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8128,
+        "seed": 210732
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8129,
+        "seed": 210733
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8130,
+        "seed": 210734
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8131,
+        "seed": 210735
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8132,
+        "seed": 210736
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8133,
+        "seed": 210737
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8134,
+        "seed": 210738
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8135,
+        "seed": 210739
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8136,
+        "seed": 210740
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8137,
+        "seed": 210741
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8138,
+        "seed": 210742
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8139,
+        "seed": 210743
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8140,
+        "seed": 210744
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8141,
+        "seed": 210745
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8142,
+        "seed": 210746
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8143,
+        "seed": 210747
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8144,
+        "seed": 210748
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8145,
+        "seed": 210749
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8146,
+        "seed": 210750
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8147,
+        "seed": 210751
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8148,
+        "seed": 210752
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8149,
+        "seed": 210753
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8150,
+        "seed": 210754
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8151,
+        "seed": 210755
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8152,
+        "seed": 210756
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8153,
+        "seed": 210757
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8154,
+        "seed": 210758
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8155,
+        "seed": 210759
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8156,
+        "seed": 210760
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8157,
+        "seed": 210761
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8158,
+        "seed": 210762
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8159,
+        "seed": 210763
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8160,
+        "seed": 210764
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8161,
+        "seed": 210765
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8162,
+        "seed": 210766
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8163,
+        "seed": 210767
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8164,
+        "seed": 210768
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8165,
+        "seed": 210769
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8166,
+        "seed": 210770
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8167,
+        "seed": 210771
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8168,
+        "seed": 210772
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8169,
+        "seed": 210773
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8170,
+        "seed": 210774
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8171,
+        "seed": 210775
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8172,
+        "seed": 210776
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8173,
+        "seed": 210777
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8174,
+        "seed": 210778
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8175,
+        "seed": 210779
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8176,
+        "seed": 210780
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8177,
+        "seed": 210781
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8178,
+        "seed": 210782
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8179,
+        "seed": 210783
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "offset": 8180,
+        "seed": 210784
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "offset": 8181,
+        "seed": 210785
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "offset": 8182,
+        "seed": 210786
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "offset": 8183,
+        "seed": 210787
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "offset": 8184,
+        "seed": 210788
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "offset": 8185,
+        "seed": 210789
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "offset": 8186,
+        "seed": 210790
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "offset": 8187,
+        "seed": 210791
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "offset": 8188,
+        "seed": 210792
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "offset": 8189,
+        "seed": 210793
+      }
+    ],
+    "positive_main": [
+      {
+        "tf_ppm": 10,
+        "K": 1,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8200,
+        "seed": 210804
+      },
+      {
+        "tf_ppm": 10,
+        "K": 1,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8201,
+        "seed": 210805
+      },
+      {
+        "tf_ppm": 10,
+        "K": 5,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8202,
+        "seed": 210806
+      },
+      {
+        "tf_ppm": 10,
+        "K": 5,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8203,
+        "seed": 210807
+      },
+      {
+        "tf_ppm": 10,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8204,
+        "seed": 210808
+      },
+      {
+        "tf_ppm": 10,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8205,
+        "seed": 210809
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8206,
+        "seed": 210810
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8207,
+        "seed": 210811
+      },
+      {
+        "tf_ppm": 10,
+        "K": 64,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8208,
+        "seed": 210812
+      },
+      {
+        "tf_ppm": 10,
+        "K": 64,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8209,
+        "seed": 210813
+      },
+      {
+        "tf_ppm": 20,
+        "K": 1,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8210,
+        "seed": 210814
+      },
+      {
+        "tf_ppm": 20,
+        "K": 1,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8211,
+        "seed": 210815
+      },
+      {
+        "tf_ppm": 20,
+        "K": 5,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8212,
+        "seed": 210816
+      },
+      {
+        "tf_ppm": 20,
+        "K": 5,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8213,
+        "seed": 210817
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8214,
+        "seed": 210818
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8215,
+        "seed": 210819
+      },
+      {
+        "tf_ppm": 20,
+        "K": 32,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8216,
+        "seed": 210820
+      },
+      {
+        "tf_ppm": 20,
+        "K": 32,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8217,
+        "seed": 210821
+      },
+      {
+        "tf_ppm": 20,
+        "K": 64,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8218,
+        "seed": 210822
+      },
+      {
+        "tf_ppm": 20,
+        "K": 64,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8219,
+        "seed": 210823
+      },
+      {
+        "tf_ppm": 35,
+        "K": 1,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8220,
+        "seed": 210824
+      },
+      {
+        "tf_ppm": 35,
+        "K": 1,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8221,
+        "seed": 210825
+      },
+      {
+        "tf_ppm": 35,
+        "K": 5,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8222,
+        "seed": 210826
+      },
+      {
+        "tf_ppm": 35,
+        "K": 5,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8223,
+        "seed": 210827
+      },
+      {
+        "tf_ppm": 35,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8224,
+        "seed": 210828
+      },
+      {
+        "tf_ppm": 35,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8225,
+        "seed": 210829
+      },
+      {
+        "tf_ppm": 35,
+        "K": 32,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8226,
+        "seed": 210830
+      },
+      {
+        "tf_ppm": 35,
+        "K": 32,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8227,
+        "seed": 210831
+      },
+      {
+        "tf_ppm": 35,
+        "K": 64,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8228,
+        "seed": 210832
+      },
+      {
+        "tf_ppm": 35,
+        "K": 64,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8229,
+        "seed": 210833
+      },
+      {
+        "tf_ppm": 50,
+        "K": 1,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8230,
+        "seed": 210834
+      },
+      {
+        "tf_ppm": 50,
+        "K": 1,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8231,
+        "seed": 210835
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8232,
+        "seed": 210836
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8233,
+        "seed": 210837
+      },
+      {
+        "tf_ppm": 50,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8234,
+        "seed": 210838
+      },
+      {
+        "tf_ppm": 50,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8235,
+        "seed": 210839
+      },
+      {
+        "tf_ppm": 50,
+        "K": 32,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8236,
+        "seed": 210840
+      },
+      {
+        "tf_ppm": 50,
+        "K": 32,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8237,
+        "seed": 210841
+      },
+      {
+        "tf_ppm": 50,
+        "K": 64,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8238,
+        "seed": 210842
+      },
+      {
+        "tf_ppm": 50,
+        "K": 64,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8239,
+        "seed": 210843
+      },
+      {
+        "tf_ppm": 75,
+        "K": 1,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8240,
+        "seed": 210844
+      },
+      {
+        "tf_ppm": 75,
+        "K": 1,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8241,
+        "seed": 210845
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8242,
+        "seed": 210846
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8243,
+        "seed": 210847
+      },
+      {
+        "tf_ppm": 75,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8244,
+        "seed": 210848
+      },
+      {
+        "tf_ppm": 75,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8245,
+        "seed": 210849
+      },
+      {
+        "tf_ppm": 75,
+        "K": 32,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8246,
+        "seed": 210850
+      },
+      {
+        "tf_ppm": 75,
+        "K": 32,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8247,
+        "seed": 210851
+      },
+      {
+        "tf_ppm": 75,
+        "K": 64,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8248,
+        "seed": 210852
+      },
+      {
+        "tf_ppm": 75,
+        "K": 64,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8249,
+        "seed": 210853
+      },
+      {
+        "tf_ppm": 100,
+        "K": 1,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8250,
+        "seed": 210854
+      },
+      {
+        "tf_ppm": 100,
+        "K": 1,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8251,
+        "seed": 210855
+      },
+      {
+        "tf_ppm": 100,
+        "K": 5,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8252,
+        "seed": 210856
+      },
+      {
+        "tf_ppm": 100,
+        "K": 5,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8253,
+        "seed": 210857
+      },
+      {
+        "tf_ppm": 100,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8254,
+        "seed": 210858
+      },
+      {
+        "tf_ppm": 100,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8255,
+        "seed": 210859
+      },
+      {
+        "tf_ppm": 100,
+        "K": 32,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8256,
+        "seed": 210860
+      },
+      {
+        "tf_ppm": 100,
+        "K": 32,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8257,
+        "seed": 210861
+      },
+      {
+        "tf_ppm": 100,
+        "K": 64,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8258,
+        "seed": 210862
+      },
+      {
+        "tf_ppm": 100,
+        "K": 64,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8259,
+        "seed": 210863
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8260,
+        "seed": 210864
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8261,
+        "seed": 210865
+      },
+      {
+        "tf_ppm": 200,
+        "K": 5,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8262,
+        "seed": 210866
+      },
+      {
+        "tf_ppm": 200,
+        "K": 5,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8263,
+        "seed": 210867
+      },
+      {
+        "tf_ppm": 200,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8264,
+        "seed": 210868
+      },
+      {
+        "tf_ppm": 200,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8265,
+        "seed": 210869
+      },
+      {
+        "tf_ppm": 200,
+        "K": 32,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8266,
+        "seed": 210870
+      },
+      {
+        "tf_ppm": 200,
+        "K": 32,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8267,
+        "seed": 210871
+      },
+      {
+        "tf_ppm": 200,
+        "K": 64,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8268,
+        "seed": 210872
+      },
+      {
+        "tf_ppm": 200,
+        "K": 64,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8269,
+        "seed": 210873
+      },
+      {
+        "tf_ppm": 400,
+        "K": 1,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8270,
+        "seed": 210874
+      },
+      {
+        "tf_ppm": 400,
+        "K": 1,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8271,
+        "seed": 210875
+      },
+      {
+        "tf_ppm": 400,
+        "K": 5,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8272,
+        "seed": 210876
+      },
+      {
+        "tf_ppm": 400,
+        "K": 5,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8273,
+        "seed": 210877
+      },
+      {
+        "tf_ppm": 400,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8274,
+        "seed": 210878
+      },
+      {
+        "tf_ppm": 400,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8275,
+        "seed": 210879
+      },
+      {
+        "tf_ppm": 400,
+        "K": 32,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8276,
+        "seed": 210880
+      },
+      {
+        "tf_ppm": 400,
+        "K": 32,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8277,
+        "seed": 210881
+      },
+      {
+        "tf_ppm": 400,
+        "K": 64,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8278,
+        "seed": 210882
+      },
+      {
+        "tf_ppm": 400,
+        "K": 64,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8279,
+        "seed": 210883
+      },
+      {
+        "tf_ppm": 800,
+        "K": 1,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8280,
+        "seed": 210884
+      },
+      {
+        "tf_ppm": 800,
+        "K": 1,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8281,
+        "seed": 210885
+      },
+      {
+        "tf_ppm": 800,
+        "K": 5,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8282,
+        "seed": 210886
+      },
+      {
+        "tf_ppm": 800,
+        "K": 5,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8283,
+        "seed": 210887
+      },
+      {
+        "tf_ppm": 800,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8284,
+        "seed": 210888
+      },
+      {
+        "tf_ppm": 800,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8285,
+        "seed": 210889
+      },
+      {
+        "tf_ppm": 800,
+        "K": 32,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8286,
+        "seed": 210890
+      },
+      {
+        "tf_ppm": 800,
+        "K": 32,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8287,
+        "seed": 210891
+      },
+      {
+        "tf_ppm": 800,
+        "K": 64,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8288,
+        "seed": 210892
+      },
+      {
+        "tf_ppm": 800,
+        "K": 64,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8289,
+        "seed": 210893
+      }
+    ],
+    "positive_input_sensitivity": [
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 10.0,
+        "offset": 8300,
+        "seed": 210904
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 10.0,
+        "offset": 8301,
+        "seed": 210905
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 20.0,
+        "offset": 8302,
+        "seed": 210906
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 20.0,
+        "offset": 8303,
+        "seed": 210907
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8304,
+        "seed": 210908
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8305,
+        "seed": 210909
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 50.0,
+        "offset": 8306,
+        "seed": 210910
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 50.0,
+        "offset": 8307,
+        "seed": 210911
+      }
+    ],
+    "theory_validation": [
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "offset": 8400,
+        "seed": 211004
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "offset": 8401,
+        "seed": 211005
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "file": "exp3_fn_attribution.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_fn_attribution.csv",
+      "md5": "598e6238ab0f644f03c54e65ea056470",
+      "bytes": 72148,
+      "rows": 450
+    },
+    {
+      "file": "exp3_tf_star.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_tf_star.csv",
+      "md5": "0cd9b4f72d8c9e1d1a9be3768c5eae39",
+      "bytes": 4068,
+      "rows": 50
+    },
+    {
+      "file": "exp3_input_sensitivity.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_input_sensitivity.csv",
+      "md5": "9363e9a4c024155799551329c78aac13",
+      "bytes": 7126,
+      "rows": 40
+    },
+    {
+      "file": "exp3_theory_validation.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_theory_validation.csv",
+      "md5": "34f43e2df83640bfc5685a434a0aac91",
+      "bytes": 1844,
+      "rows": 10
+    },
+    {
+      "file": "exp3_calibration_fpr.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_calibration_fpr.csv",
+      "md5": "a178cfc3a412998909b626e70d1bbc6b",
+      "bytes": 17540,
+      "rows": 90
+    },
+    {
+      "file": "exp3_fn_phase.png",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_fn_phase.png",
+      "md5": "ce75fad15d74f26d69d3cabf035192b4",
+      "bytes": 326994,
+      "rows": null
+    },
+    {
+      "file": "exp3_fn_phase.pdf",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_fn_phase.pdf",
+      "md5": "4e3ccca5b3571afa3219084308011fc1",
+      "bytes": 34072,
+      "rows": null
+    },
+    {
+      "file": "exp3_tf_star.png",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_tf_star.png",
+      "md5": "cbc170041e9461f04e7a56e4f144206e",
+      "bytes": 286492,
+      "rows": null
+    },
+    {
+      "file": "exp3_tf_star.pdf",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_tf_star.pdf",
+      "md5": "ed745da110916990e0f4ad92dbb44f77",
+      "bytes": 27814,
+      "rows": null
+    }
+  ],
+  "runtime": {
+    "run_id": "20261217_192523-01.run_exp3",
+    "script": "01.run_exp3.py",
+    "host": "hku-sbms-spgpu",
+    "timings": {
+      "calibration_s": 272.4341827761382,
+      "main_positive_s": 474.8619266860187,
+      "input_sensitivity_s": 5.4410975612699986,
+      "tf_star_s": 0.007090970873832703,
+      "theory_validation_s": 5.860608162358403,
+      "compute_total_s": 758.7772609591484,
+      "context_load_s": 0.03761082701385021,
+      "io_and_figures_s": 4.336903687566519,
+      "total_s": 763.1536206826568
+    }
+  },
+  "main_table_summary": {
+    "n_rows": 450,
+    "n_share_undefined_rows": 46,
+    "n_theory_abs_diff_gt_tolerance_rows": 110,
+    "theory_tolerance": 0.008,
+    "max_abs_theory_minus_empirical": 0.022254315123490964,
+    "mean_abs_theory_minus_empirical": 0.004838455434469181,
+    "median_abs_theory_minus_empirical": 0.0024527295095668616,
+    "rows_theory_abs_diff_gt_tolerance": [
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.008355244303839604
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.008355244303839604
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.008355244303839604
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.008355244303839604
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.008355244303839604
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.01026962925417263
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.01026962925417263
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.01026962925417263
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.01026962925417263
+      },
+      {
+        "tf_ppm": 10,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.01026962925417263
+      },
+      {
+        "tf_ppm": 10,
+        "K": 64,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.008388118221816288
+      },
+      {
+        "tf_ppm": 10,
+        "K": 64,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.008388118221816288
+      },
+      {
+        "tf_ppm": 10,
+        "K": 64,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.008388118221816288
+      },
+      {
+        "tf_ppm": 10,
+        "K": 64,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.008388118221816288
+      },
+      {
+        "tf_ppm": 10,
+        "K": 64,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.008388118221816288
+      },
+      {
+        "tf_ppm": 20,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.01168896572088518
+      },
+      {
+        "tf_ppm": 20,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.01168896572088518
+      },
+      {
+        "tf_ppm": 20,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.01168896572088518
+      },
+      {
+        "tf_ppm": 20,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.01168896572088518
+      },
+      {
+        "tf_ppm": 20,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.01168896572088518
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.020537733741110897
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.020537733741110897
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.020537733741110897
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.020537733741110897
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.020537733741110897
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.013687322016906922
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.013687322016906922
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.013687322016906922
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.013687322016906922
+      },
+      {
+        "tf_ppm": 20,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.013687322016906922
+      },
+      {
+        "tf_ppm": 35,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.009371274117126904
+      },
+      {
+        "tf_ppm": 35,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.009371274117126904
+      },
+      {
+        "tf_ppm": 35,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.009371274117126904
+      },
+      {
+        "tf_ppm": 35,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.009371274117126904
+      },
+      {
+        "tf_ppm": 35,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.009371274117126904
+      },
+      {
+        "tf_ppm": 35,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.01843326521949548
+      },
+      {
+        "tf_ppm": 35,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.01843326521949548
+      },
+      {
+        "tf_ppm": 35,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.01843326521949548
+      },
+      {
+        "tf_ppm": 35,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.01843326521949548
+      },
+      {
+        "tf_ppm": 35,
+        "K": 32,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.01843326521949548
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.008928418038126495
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.008928418038126495
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.008928418038126495
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.008928418038126495
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.008928418038126495
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.016013076077544097
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.016013076077544097
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.016013076077544097
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.016013076077544097
+      },
+      {
+        "tf_ppm": 50,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.016013076077544097
+      },
+      {
+        "tf_ppm": 75,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.01774135613806982
+      },
+      {
+        "tf_ppm": 75,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.01774135613806982
+      },
+      {
+        "tf_ppm": 75,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.01774135613806982
+      },
+      {
+        "tf_ppm": 75,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.01774135613806982
+      },
+      {
+        "tf_ppm": 75,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.01774135613806982
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.022254315123490964
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.022254315123490964
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.022254315123490964
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.022254315123490964
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.022254315123490964
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.02028152542474526
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.02028152542474526
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.02028152542474526
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.02028152542474526
+      },
+      {
+        "tf_ppm": 75,
+        "K": 5,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.02028152542474526
+      },
+      {
+        "tf_ppm": 75,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.01528977605026871
+      },
+      {
+        "tf_ppm": 75,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.01528977605026871
+      },
+      {
+        "tf_ppm": 75,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.01528977605026871
+      },
+      {
+        "tf_ppm": 75,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.01528977605026871
+      },
+      {
+        "tf_ppm": 75,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.01528977605026871
+      },
+      {
+        "tf_ppm": 100,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.012548718147965765
+      },
+      {
+        "tf_ppm": 100,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.012548718147965765
+      },
+      {
+        "tf_ppm": 100,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.012548718147965765
+      },
+      {
+        "tf_ppm": 100,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.012548718147965765
+      },
+      {
+        "tf_ppm": 100,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.012548718147965765
+      },
+      {
+        "tf_ppm": 100,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.009360988635917639
+      },
+      {
+        "tf_ppm": 100,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.009360988635917639
+      },
+      {
+        "tf_ppm": 100,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.009360988635917639
+      },
+      {
+        "tf_ppm": 100,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.009360988635917639
+      },
+      {
+        "tf_ppm": 100,
+        "K": 16,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.009360988635917639
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.008300346394900737
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.008300346394900737
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.008300346394900737
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.008300346394900737
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.008300346394900737
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.01208421587797126
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.01208421587797126
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.01208421587797126
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.01208421587797126
+      },
+      {
+        "tf_ppm": 200,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.01208421587797126
+      },
+      {
+        "tf_ppm": 200,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.012303720588977413
+      },
+      {
+        "tf_ppm": 200,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.012303720588977413
+      },
+      {
+        "tf_ppm": 200,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.012303720588977413
+      },
+      {
+        "tf_ppm": 200,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.012303720588977413
+      },
+      {
+        "tf_ppm": 200,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.012303720588977413
+      },
+      {
+        "tf_ppm": 400,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.00825898749462628
+      },
+      {
+        "tf_ppm": 400,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.00825898749462628
+      },
+      {
+        "tf_ppm": 400,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.00825898749462628
+      },
+      {
+        "tf_ppm": 400,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.00825898749462628
+      },
+      {
+        "tf_ppm": 400,
+        "K": 1,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.00825898749462628
+      },
+      {
+        "tf_ppm": 400,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.009856341361637891
+      },
+      {
+        "tf_ppm": 400,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.009856341361637891
+      },
+      {
+        "tf_ppm": 400,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.009856341361637891
+      },
+      {
+        "tf_ppm": 400,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.009856341361637891
+      },
+      {
+        "tf_ppm": 400,
+        "K": 5,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.009856341361637891
+      },
+      {
+        "tf_ppm": 800,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "abs_theory_minus_empirical": 0.018478711877036813
+      },
+      {
+        "tf_ppm": 800,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "abs_theory_minus_empirical": 0.018478711877036813
+      },
+      {
+        "tf_ppm": 800,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "abs_theory_minus_empirical": 0.018478711877036813
+      },
+      {
+        "tf_ppm": 800,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "abs_theory_minus_empirical": 0.018478711877036813
+      },
+      {
+        "tf_ppm": 800,
+        "K": 1,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "abs_theory_minus_empirical": 0.018478711877036813
+      }
+    ],
+    "identities_ok_all_rows": true
+  },
+  "tf_star_summary": {
+    "n_groups": 50,
+    "status_counts": {
+      "ok": 38,
+      "crossing_out_of_range": 12,
+      "insufficient_points": 0
+    },
+    "status_counts_by_model": {
+      "M3a": {
+        "ok": 8,
+        "crossing_out_of_range": 2,
+        "insufficient_points": 0
+      },
+      "M1b": {
+        "ok": 8,
+        "crossing_out_of_range": 2,
+        "insufficient_points": 0
+      },
+      "M3b": {
+        "ok": 7,
+        "crossing_out_of_range": 3,
+        "insufficient_points": 0
+      },
+      "M3c": {
+        "ok": 8,
+        "crossing_out_of_range": 2,
+        "insufficient_points": 0
+      },
+      "M4b": {
+        "ok": 7,
+        "crossing_out_of_range": 3,
+        "insufficient_points": 0
+      }
+    },
+    "primary_model": "M3a",
+    "primary_model_results": [
+      {
+        "K": 1,
+        "umi_mode": "sscs",
+        "tf_star_ppm": 656.1235144291746,
+        "tf_star_status": "ok"
+      },
+      {
+        "K": 1,
+        "umi_mode": "duplex",
+        "tf_star_ppm": null,
+        "tf_star_status": "crossing_out_of_range"
+      },
+      {
+        "K": 5,
+        "umi_mode": "sscs",
+        "tf_star_ppm": 101.84955009409832,
+        "tf_star_status": "ok"
+      },
+      {
+        "K": 5,
+        "umi_mode": "duplex",
+        "tf_star_ppm": 311.810881005441,
+        "tf_star_status": "ok"
+      },
+      {
+        "K": 16,
+        "umi_mode": "sscs",
+        "tf_star_ppm": 27.54793389276146,
+        "tf_star_status": "ok"
+      },
+      {
+        "K": 16,
+        "umi_mode": "duplex",
+        "tf_star_ppm": 400.0,
+        "tf_star_status": "ok"
+      },
+      {
+        "K": 32,
+        "umi_mode": "sscs",
+        "tf_star_ppm": 13.731177042451776,
+        "tf_star_status": "ok"
+      },
+      {
+        "K": 32,
+        "umi_mode": "duplex",
+        "tf_star_ppm": 23.2056249648617,
+        "tf_star_status": "ok"
+      },
+      {
+        "K": 64,
+        "umi_mode": "sscs",
+        "tf_star_ppm": null,
+        "tf_star_status": "crossing_out_of_range"
+      },
+      {
+        "K": 64,
+        "umi_mode": "duplex",
+        "tf_star_ppm": 10.067098349958709,
+        "tf_star_status": "ok"
+      }
+    ]
+  },
+  "theory_validation": {
+    "n_rows": 10,
+    "n_theory_validation": 10000,
+    "tolerance": 0.008,
+    "all_rows_passed": true,
+    "m3a_both_umi_passed": true,
+    "max_abs_theory_minus_empirical": 0.003161500690565769,
+    "per_umi_primary": {
+      "sscs": {
+        "n_pos": 10000,
+        "n_physical_zero": 729,
+        "empirical_zero_prob": 0.0729,
+        "theoretical_zero_prob": 0.07606150069056578,
+        "theoretical_zero_prob_pre_filter": 0.07606150069056578,
+        "abs_theory_minus_empirical": 0.003161500690565769,
+        "passed": true,
+        "seed": 211004
+      },
+      "duplex": {
+        "n_pos": 10000,
+        "n_physical_zero": 1035,
+        "empirical_zero_prob": 0.1035,
+        "theoretical_zero_prob": 0.1049576448272067,
+        "theoretical_zero_prob_pre_filter": 0.1049576448272067,
+        "abs_theory_minus_empirical": 0.0014576448272067,
+        "passed": true,
+        "seed": 211005
+      }
+    },
+    "rows": [
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "model": "M3a",
+        "n_pos": 10000,
+        "n_physical_zero": 729,
+        "empirical_zero_prob": 0.0729,
+        "theoretical_zero_prob": 0.07606150069056578,
+        "theoretical_zero_prob_pre_filter": 0.07606150069056578,
+        "abs_theory_minus_empirical": 0.003161500690565769,
+        "passed": true,
+        "seed": 211004
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "model": "M1b",
+        "n_pos": 10000,
+        "n_physical_zero": 729,
+        "empirical_zero_prob": 0.0729,
+        "theoretical_zero_prob": 0.07606150069056578,
+        "theoretical_zero_prob_pre_filter": 0.07606150069056578,
+        "abs_theory_minus_empirical": 0.003161500690565769,
+        "passed": true,
+        "seed": 211004
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "model": "M3b",
+        "n_pos": 10000,
+        "n_physical_zero": 729,
+        "empirical_zero_prob": 0.0729,
+        "theoretical_zero_prob": 0.07606150069056578,
+        "theoretical_zero_prob_pre_filter": 0.07606150069056578,
+        "abs_theory_minus_empirical": 0.003161500690565769,
+        "passed": true,
+        "seed": 211004
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "model": "M3c",
+        "n_pos": 10000,
+        "n_physical_zero": 729,
+        "empirical_zero_prob": 0.0729,
+        "theoretical_zero_prob": 0.07606150069056578,
+        "theoretical_zero_prob_pre_filter": 0.07606150069056578,
+        "abs_theory_minus_empirical": 0.003161500690565769,
+        "passed": true,
+        "seed": 211004
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "sscs",
+        "input_ng": 30.0,
+        "model": "M4b",
+        "n_pos": 10000,
+        "n_physical_zero": 729,
+        "empirical_zero_prob": 0.0729,
+        "theoretical_zero_prob": 0.07606150069056578,
+        "theoretical_zero_prob_pre_filter": 0.07606150069056578,
+        "abs_theory_minus_empirical": 0.003161500690565769,
+        "passed": true,
+        "seed": 211004
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "model": "M3a",
+        "n_pos": 10000,
+        "n_physical_zero": 1035,
+        "empirical_zero_prob": 0.1035,
+        "theoretical_zero_prob": 0.1049576448272067,
+        "theoretical_zero_prob_pre_filter": 0.1049576448272067,
+        "abs_theory_minus_empirical": 0.0014576448272067,
+        "passed": true,
+        "seed": 211005
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "model": "M1b",
+        "n_pos": 10000,
+        "n_physical_zero": 1035,
+        "empirical_zero_prob": 0.1035,
+        "theoretical_zero_prob": 0.1049576448272067,
+        "theoretical_zero_prob_pre_filter": 0.1049576448272067,
+        "abs_theory_minus_empirical": 0.0014576448272067,
+        "passed": true,
+        "seed": 211005
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "model": "M3b",
+        "n_pos": 10000,
+        "n_physical_zero": 1035,
+        "empirical_zero_prob": 0.1035,
+        "theoretical_zero_prob": 0.1049576448272067,
+        "theoretical_zero_prob_pre_filter": 0.1049576448272067,
+        "abs_theory_minus_empirical": 0.0014576448272067,
+        "passed": true,
+        "seed": 211005
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "model": "M3c",
+        "n_pos": 10000,
+        "n_physical_zero": 1035,
+        "empirical_zero_prob": 0.1035,
+        "theoretical_zero_prob": 0.1049576448272067,
+        "theoretical_zero_prob_pre_filter": 0.1049576448272067,
+        "abs_theory_minus_empirical": 0.0014576448272067,
+        "passed": true,
+        "seed": 211005
+      },
+      {
+        "tf_ppm": 100.0,
+        "K": 16,
+        "umi_mode": "duplex",
+        "input_ng": 30.0,
+        "model": "M4b",
+        "n_pos": 10000,
+        "n_physical_zero": 1035,
+        "empirical_zero_prob": 0.1035,
+        "theoretical_zero_prob": 0.1049576448272067,
+        "theoretical_zero_prob_pre_filter": 0.1049576448272067,
+        "abs_theory_minus_empirical": 0.0014576448272067,
+        "passed": true,
+        "seed": 211005
+      }
+    ]
+  },
+  "input_sensitivity": {
+    "n_rows": 40,
+    "input_ng_grid": [
+      10.0,
+      20.0,
+      30.0,
+      50.0
+    ],
+    "umi_modes": [
+      "sscs",
+      "duplex"
+    ],
+    "models": [
+      "M3a",
+      "M1b",
+      "M3b",
+      "M3c",
+      "M4b"
+    ],
+    "tf_ppm": 100.0,
+    "K": 16,
+    "primary_model": "M3a",
+    "n_share_undefined_rows": 0,
+    "primary_model_summary": [
+      {
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "threshold": 4.8030700587529545,
+        "n_pos": 2000,
+        "n_physical_zero": 841,
+        "fn_phys": 830,
+        "fn_algo": 892,
+        "tp_true": 267,
+        "lucky_fp": 11,
+        "fnr_total": 0.861,
+        "fnr_phys": 0.415,
+        "fnr_algo": 0.446,
+        "sens_cond": 0.23037100949094047,
+        "theoretical_zero_prob": 0.42193106994565915,
+        "empirical_zero_prob": 0.4205,
+        "share_phys": 0.4819976771196283,
+        "share_algo": 0.5180023228803716
+      },
+      {
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "threshold": 4.548288873437848,
+        "n_pos": 2000,
+        "n_physical_zero": 912,
+        "fn_phys": 901,
+        "fn_algo": 324,
+        "tp_true": 764,
+        "lucky_fp": 11,
+        "fnr_total": 0.6125,
+        "fnr_phys": 0.4505,
+        "fnr_algo": 0.162,
+        "sens_cond": 0.7022058823529411,
+        "theoretical_zero_prob": 0.47074316167079305,
+        "empirical_zero_prob": 0.456,
+        "share_phys": 0.7355102040816326,
+        "share_algo": 0.26448979591836735
+      },
+      {
+        "input_ng": 20.0,
+        "umi_mode": "sscs",
+        "threshold": 4.9675947207145335,
+        "n_pos": 2000,
+        "n_physical_zero": 355,
+        "fn_phys": 350,
+        "fn_algo": 1261,
+        "tp_true": 384,
+        "lucky_fp": 5,
+        "fnr_total": 0.8055,
+        "fnr_phys": 0.175,
+        "fnr_algo": 0.6305,
+        "sens_cond": 0.23343465045592704,
+        "theoretical_zero_prob": 0.17886858723194712,
+        "empirical_zero_prob": 0.1775,
+        "share_phys": 0.21725636250775915,
+        "share_algo": 0.7827436374922407
+      },
+      {
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "threshold": 4.6936676825492185,
+        "n_pos": 2000,
+        "n_physical_zero": 457,
+        "fn_phys": 453,
+        "fn_algo": 408,
+        "tp_true": 1135,
+        "lucky_fp": 4,
+        "fnr_total": 0.4305,
+        "fnr_phys": 0.2265,
+        "fnr_algo": 0.204,
+        "sens_cond": 0.7355800388852884,
+        "theoretical_zero_prob": 0.22162404400422644,
+        "empirical_zero_prob": 0.2285,
+        "share_phys": 0.5261324041811847,
+        "share_algo": 0.4738675958188153
+      },
+      {
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "threshold": 5.0500619603292805,
+        "n_pos": 2000,
+        "n_physical_zero": 169,
+        "fn_phys": 168,
+        "fn_algo": 1274,
+        "tp_true": 557,
+        "lucky_fp": 1,
+        "fnr_total": 0.721,
+        "fnr_phys": 0.084,
+        "fnr_algo": 0.637,
+        "sens_cond": 0.304205352266521,
+        "theoretical_zero_prob": 0.07653233731254372,
+        "empirical_zero_prob": 0.0845,
+        "share_phys": 0.11650485436893206,
+        "share_algo": 0.883495145631068
+      },
+      {
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "threshold": 4.427182965138973,
+        "n_pos": 2000,
+        "n_physical_zero": 202,
+        "fn_phys": 199,
+        "fn_algo": 307,
+        "tp_true": 1491,
+        "lucky_fp": 3,
+        "fnr_total": 0.253,
+        "fnr_phys": 0.0995,
+        "fnr_algo": 0.1535,
+        "sens_cond": 0.8292547274749722,
+        "theoretical_zero_prob": 0.10554813664462193,
+        "empirical_zero_prob": 0.101,
+        "share_phys": 0.3932806324110672,
+        "share_algo": 0.6067193675889327
+      },
+      {
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "threshold": 4.679597497804572,
+        "n_pos": 2000,
+        "n_physical_zero": 30,
+        "fn_phys": 30,
+        "fn_algo": 1087,
+        "tp_true": 883,
+        "lucky_fp": 0,
+        "fnr_total": 0.5585,
+        "fnr_phys": 0.015,
+        "fnr_algo": 0.5435,
+        "sens_cond": 0.4482233502538071,
+        "theoretical_zero_prob": 0.013832559073408562,
+        "empirical_zero_prob": 0.015,
+        "share_phys": 0.02685765443151298,
+        "share_algo": 0.973142345568487
+      },
+      {
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "threshold": 4.933706406556336,
+        "n_pos": 2000,
+        "n_physical_zero": 55,
+        "fn_phys": 55,
+        "fn_algo": 165,
+        "tp_true": 1780,
+        "lucky_fp": 0,
+        "fnr_total": 0.11,
+        "fnr_phys": 0.0275,
+        "fnr_algo": 0.0825,
+        "sens_cond": 0.9151670951156813,
+        "theoretical_zero_prob": 0.023596493445964966,
+        "empirical_zero_prob": 0.0275,
+        "share_phys": 0.25,
+        "share_algo": 0.75
+      }
+    ]
+  },
+  "calibration_fpr_summary": {
+    "n_records": 90,
+    "n_main": 50,
+    "n_input_sensitivity": 40,
+    "n_test_in_band": 53,
+    "n_out_of_band": 37,
+    "all_test_fpr_in_band": false,
+    "protocol_checks": {
+      "calibration_leq_target_all": true,
+      "predict_equals_score_gt_threshold_all": true,
+      "threshold_recomputed_from_cal_scores_all": true,
+      "test_scores_used_for_threshold_none": true,
+      "threshold_source_calibration_null_only_all": true
+    },
+    "protocol_all_ok": true,
+    "violations": [
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210605,
+        "test_seed": 210705
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "test_fpr": 0.0074,
+        "test_fp": 37,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210606,
+        "test_seed": 210706
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3c",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210607,
+        "test_seed": 210707
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "test_fpr": 0.0036,
+        "test_fp": 18,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210608,
+        "test_seed": 210708
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "test_fpr": 0.0062,
+        "test_fp": 31,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210609,
+        "test_seed": 210709
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210610,
+        "test_seed": 210710
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "test_fpr": 0.004,
+        "test_fp": 20,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210611,
+        "test_seed": 210711
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210612,
+        "test_seed": 210712
+      },
+      {
+        "scope": "main",
+        "K": 1,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "test_fpr": 0.0062,
+        "test_fp": 31,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210613,
+        "test_seed": 210713
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "test_fpr": 0.0128,
+        "test_fp": 64,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210614,
+        "test_seed": 210714
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "test_fpr": 0.003,
+        "test_fp": 15,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210615,
+        "test_seed": 210715
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210620,
+        "test_seed": 210720
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "test_fpr": 0.0002,
+        "test_fp": 1,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210622,
+        "test_seed": 210722
+      },
+      {
+        "scope": "main",
+        "K": 5,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "test_fpr": 0.0054,
+        "test_fp": 27,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210623,
+        "test_seed": 210723
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "test_fpr": 0.0074,
+        "test_fp": 37,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210629,
+        "test_seed": 210729
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210630,
+        "test_seed": 210730
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "test_fpr": 0.0034,
+        "test_fp": 17,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210632,
+        "test_seed": 210732
+      },
+      {
+        "scope": "main",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "test_fpr": 0.0128,
+        "test_fp": 64,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210633,
+        "test_seed": 210733
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210640,
+        "test_seed": 210740
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3b",
+        "test_fpr": 0.0068,
+        "test_fp": 34,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210641,
+        "test_seed": 210741
+      },
+      {
+        "scope": "main",
+        "K": 32,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "test_fpr": 0.0054,
+        "test_fp": 27,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210643,
+        "test_seed": 210743
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "test_fpr": 0.0142,
+        "test_fp": 71,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210648,
+        "test_seed": 210748
+      },
+      {
+        "scope": "main",
+        "K": 64,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210650,
+        "test_seed": 210750
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "test_fpr": 0.0132,
+        "test_fp": 66,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210654,
+        "test_seed": 210754
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M1b",
+        "test_fpr": 0.0008,
+        "test_fp": 4,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210655,
+        "test_seed": 210755
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "sscs",
+        "model": "M3b",
+        "test_fpr": 0.007,
+        "test_fp": 35,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210656,
+        "test_seed": 210756
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210660,
+        "test_seed": 210760
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 10.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "test_fpr": 0.0002,
+        "test_fp": 1,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210662,
+        "test_seed": 210762
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210670,
+        "test_seed": 210770
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "test_fpr": 0.0026,
+        "test_fp": 13,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210672,
+        "test_seed": 210772
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 20.0,
+        "umi_mode": "duplex",
+        "model": "M4b",
+        "test_fpr": 0.013,
+        "test_fp": 65,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210673,
+        "test_seed": 210773
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "sscs",
+        "model": "M4b",
+        "test_fpr": 0.0068,
+        "test_fp": 34,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210678,
+        "test_seed": 210778
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210680,
+        "test_seed": 210780
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 30.0,
+        "umi_mode": "duplex",
+        "model": "M3c",
+        "test_fpr": 0.0036,
+        "test_fp": 18,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210682,
+        "test_seed": 210782
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "sscs",
+        "model": "M3a",
+        "test_fpr": 0.013,
+        "test_fp": 65,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210684,
+        "test_seed": 210784
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M3a",
+        "test_fpr": 0.0074,
+        "test_fp": 37,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210689,
+        "test_seed": 210789
+      },
+      {
+        "scope": "input_sensitivity",
+        "K": 16,
+        "input_ng": 50.0,
+        "umi_mode": "duplex",
+        "model": "M1b",
+        "test_fpr": 0.0,
+        "test_fp": 0,
+        "validation_band_low": 0.0075,
+        "validation_band_high": 0.0125,
+        "cal_seed": 210690,
+        "test_seed": 210790
+      }
+    ]
+  }
+}

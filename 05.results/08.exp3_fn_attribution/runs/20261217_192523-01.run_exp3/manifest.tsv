@@ -1,0 +1,11 @@
+artifact	path	md5	bytes	rows
+exp3_fn_attribution.csv	05.results/08.exp3_fn_attribution/exp3_fn_attribution.csv	598e6238ab0f644f03c54e65ea056470	72148	451
+exp3_tf_star.csv	05.results/08.exp3_fn_attribution/exp3_tf_star.csv	0cd9b4f72d8c9e1d1a9be3768c5eae39	4068	51
+exp3_input_sensitivity.csv	05.results/08.exp3_fn_attribution/exp3_input_sensitivity.csv	9363e9a4c024155799551329c78aac13	7126	41
+exp3_theory_validation.csv	05.results/08.exp3_fn_attribution/exp3_theory_validation.csv	34f43e2df83640bfc5685a434a0aac91	1844	11
+exp3_calibration_fpr.csv	05.results/08.exp3_fn_attribution/exp3_calibration_fpr.csv	a178cfc3a412998909b626e70d1bbc6b	17540	91
+exp3_fn_phase.png	05.results/08.exp3_fn_attribution/exp3_fn_phase.png	ce75fad15d74f26d69d3cabf035192b4	326994	
+exp3_fn_phase.pdf	05.results/08.exp3_fn_attribution/exp3_fn_phase.pdf	4e3ccca5b3571afa3219084308011fc1	34072	
+exp3_tf_star.png	05.results/08.exp3_fn_attribution/exp3_tf_star.png	cbc170041e9461f04e7a56e4f144206e	286492	
+exp3_tf_star.pdf	05.results/08.exp3_fn_attribution/exp3_tf_star.pdf	ed745da110916990e0f4ad92dbb44f77	27814	
+exp3_metadata.json	05.results/08.exp3_fn_attribution/exp3_metadata.json	aa391dacdc9c9c74ffa6e2cf2ad9f7c1	101880	

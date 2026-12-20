@@ -1,0 +1,14 @@
+[PASS] exp1a_schema_and_status_rules — exp1a schema/status rules: rows=16 errors=0
+[PASS] exp1b_schema_and_status_rules — exp1b schema/status rules: rows=320 expected=320 errors=0
+[PASS] calibration_csv_consistency — calibration csv: rows=336 exp1a=16 exp1b=320 errors=0
+[PASS] counts_and_probit_recompute — probit recompute rows=336 mismatches=0 elapsed_s=2.43
+[PASS] independent_simulation_scoring_and_cache_equivalence — spot simulation/cache: exp1a_clean + exp1b_cond0 + cache errors=0
+[PASS] metadata_artifacts_digests_and_hygiene — metadata/artifacts/hygiene errors=0 artifacts=9
+[PASS] fpr_band_reporting_and_seed_protocol — FPR reporting + seed protocol: violations=2 seed_errors=0
+FPR_BAND_VIOLATION regime=complex model=M1b empirical_fpr_test=0.001 test_fp=5 n_test=5000 band=[0.0075, 0.0125]
+FPR_BAND_VIOLATION regime=complex model=M3c empirical_fpr_test=0.0008 test_fp=4 n_test=5000 band=[0.0075, 0.0125]
+csv_digest: exp1_lod95.csv md5=5b38dade787b10b8d84af2fe4a584a62 bytes=9179 rows=16
+csv_digest: exp1b_sensitivity.csv md5=9ab0fbb2a8dfba6f3dc609c3088b3312 bytes=97732 rows=320
+metadata_md5=5e728fda61b4a789fa4bc4f397179854 metadata_bytes=70582 counts_md5=ce0c7300a88cb76f0fc9a9bc7ec62c43 counts_bytes=252400
+summary: n_checks=7 n_passed=7 n_failed=0 all_passed=True
+artifact: 05.results/06.exp1_benchmark/exp1_verification.json md5=c5b164bf4a68305c5c8af7bf5b0a9248 bytes=10226

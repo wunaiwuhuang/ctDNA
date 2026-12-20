@@ -1,0 +1,11 @@
+ERROR: evaluation verification failed checks: validation_metric_evidence_consistency
+[PASS] validation_schema_config_and_required_checks
+[FAIL] validation_metric_evidence_consistency
+[PASS] independent_probit_reference_and_boundaries
+[PASS] independent_fn_mock_and_identities
+[PASS] independent_tf_star
+[PASS] independent_calibration_helper
+[PASS] api_symbols_and_docstrings
+validation_md5=967da1b5fcc58a48908af70126c69a86 validation_bytes=58130 validation_generated_at=2026-12-17T10:40:04Z
+summary: n_checks=7 n_passed=6 n_failed=1 all_passed=False
+artifact: 05.results/05.evaluation/evaluation_verification.json md5=c073e3c9d94c9df76ab2acbef6744342 bytes=18663

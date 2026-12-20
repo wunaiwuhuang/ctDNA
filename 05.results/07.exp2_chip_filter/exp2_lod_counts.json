@@ -1,0 +1,2636 @@
+{
+  "schema_version": "1.0",
+  "model": "M3a",
+  "tf_grid_ppm": [
+    10.0,
+    20.0,
+    35.0,
+    50.0,
+    75.0,
+    100.0,
+    150.0,
+    200.0,
+    400.0,
+    800.0
+  ],
+  "n_eval_per_grid": 2000,
+  "bootstrap_iters": 500,
+  "target_response": 0.95,
+  "gene_group_order": [
+    "myeloid_chip",
+    "chip_driver_overlap",
+    "lung_specific",
+    "all"
+  ],
+  "gene_group_definition": "Positive TF grid samples are stratified by dominant tumor gene group (largest mean truth f_tumor across loci in group; ties by configured group order); probit_lod95 uses strategy-level recalibrated threshold and gene_group-specific counts/n.",
+  "strategies": {
+    "S0_none": {
+      "threshold_recalibrated": 2305.380761617043,
+      "seeds_used": [
+        {
+          "tf_ppm": 10.0,
+          "seed": 209614
+        },
+        {
+          "tf_ppm": 20.0,
+          "seed": 209615
+        },
+        {
+          "tf_ppm": 35.0,
+          "seed": 209616
+        },
+        {
+          "tf_ppm": 50.0,
+          "seed": 209617
+        },
+        {
+          "tf_ppm": 75.0,
+          "seed": 209618
+        },
+        {
+          "tf_ppm": 100.0,
+          "seed": 209619
+        },
+        {
+          "tf_ppm": 150.0,
+          "seed": 209620
+        },
+        {
+          "tf_ppm": 200.0,
+          "seed": 209621
+        },
+        {
+          "tf_ppm": 400.0,
+          "seed": 209622
+        },
+        {
+          "tf_ppm": 800.0,
+          "seed": 209623
+        }
+      ],
+      "probit_seeds": {
+        "myeloid_chip": 209634,
+        "chip_driver_overlap": 209635,
+        "lung_specific": 209636,
+        "all": 209637
+      },
+      "detected_counts": {
+        "myeloid_chip": [
+          5,
+          5,
+          5,
+          4,
+          7,
+          10,
+          9,
+          5,
+          7,
+          15
+        ],
+        "chip_driver_overlap": [
+          7,
+          5,
+          5,
+          4,
+          3,
+          12,
+          6,
+          9,
+          4,
+          17
+        ],
+        "lung_specific": [
+          5,
+          5,
+          7,
+          6,
+          6,
+          2,
+          3,
+          8,
+          3,
+          17
+        ],
+        "all": [
+          17,
+          15,
+          17,
+          14,
+          16,
+          24,
+          18,
+          22,
+          14,
+          49
+        ]
+      },
+      "n_per_grid": {
+        "myeloid_chip": [
+          692,
+          705,
+          677,
+          711,
+          711,
+          693,
+          695,
+          666,
+          703,
+          670
+        ],
+        "chip_driver_overlap": [
+          677,
+          674,
+          690,
+          672,
+          694,
+          689,
+          702,
+          722,
+          686,
+          709
+        ],
+        "lung_specific": [
+          631,
+          621,
+          633,
+          617,
+          595,
+          618,
+          603,
+          612,
+          611,
+          621
+        ],
+        "all": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "response_rates": {
+        "myeloid_chip": [
+          0.0072254335260115606,
+          0.0070921985815602835,
+          0.007385524372230428,
+          0.005625879043600563,
+          0.009845288326300985,
+          0.01443001443001443,
+          0.012949640287769784,
+          0.0075075075075075074,
+          0.00995732574679943,
+          0.022388059701492536
+        ],
+        "chip_driver_overlap": [
+          0.0103397341211226,
+          0.00741839762611276,
+          0.007246376811594203,
+          0.005952380952380952,
+          0.004322766570605188,
+          0.01741654571843251,
+          0.008547008547008548,
+          0.012465373961218837,
+          0.0058309037900874635,
+          0.023977433004231313
+        ],
+        "lung_specific": [
+          0.00792393026941363,
+          0.008051529790660225,
+          0.011058451816745656,
+          0.009724473257698542,
+          0.010084033613445379,
+          0.003236245954692557,
+          0.004975124378109453,
+          0.013071895424836602,
+          0.004909983633387889,
+          0.027375201288244767
+        ],
+        "all": [
+          0.0085,
+          0.0075,
+          0.0085,
+          0.007,
+          0.008,
+          0.012,
+          0.009,
+          0.011,
+          0.007,
+          0.0245
+        ]
+      },
+      "probit_results": {
+        "myeloid_chip": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            5,
+            5,
+            5,
+            4,
+            7,
+            10,
+            9,
+            5,
+            7,
+            15
+          ],
+          "n_per_grid": [
+            692,
+            705,
+            677,
+            711,
+            711,
+            693,
+            695,
+            666,
+            703,
+            670
+          ],
+          "response_rates": [
+            0.0072254335260115606,
+            0.0070921985815602835,
+            0.007385524372230428,
+            0.005625879043600563,
+            0.009845288326300985,
+            0.01443001443001443,
+            0.012949640287769784,
+            0.0075075075075075074,
+            0.00995732574679943,
+            0.022388059701492536
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 209634,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "chip_driver_overlap": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            7,
+            5,
+            5,
+            4,
+            3,
+            12,
+            6,
+            9,
+            4,
+            17
+          ],
+          "n_per_grid": [
+            677,
+            674,
+            690,
+            672,
+            694,
+            689,
+            702,
+            722,
+            686,
+            709
+          ],
+          "response_rates": [
+            0.0103397341211226,
+            0.00741839762611276,
+            0.007246376811594203,
+            0.005952380952380952,
+            0.004322766570605188,
+            0.01741654571843251,
+            0.008547008547008548,
+            0.012465373961218837,
+            0.0058309037900874635,
+            0.023977433004231313
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 209635,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "lung_specific": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            5,
+            5,
+            7,
+            6,
+            6,
+            2,
+            3,
+            8,
+            3,
+            17
+          ],
+          "n_per_grid": [
+            631,
+            621,
+            633,
+            617,
+            595,
+            618,
+            603,
+            612,
+            611,
+            621
+          ],
+          "response_rates": [
+            0.00792393026941363,
+            0.008051529790660225,
+            0.011058451816745656,
+            0.009724473257698542,
+            0.010084033613445379,
+            0.003236245954692557,
+            0.004975124378109453,
+            0.013071895424836602,
+            0.004909983633387889,
+            0.027375201288244767
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 209636,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "all": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            17,
+            15,
+            17,
+            14,
+            16,
+            24,
+            18,
+            22,
+            14,
+            49
+          ],
+          "n_per_grid": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "response_rates": [
+            0.0085,
+            0.0075,
+            0.0085,
+            0.007,
+            0.008,
+            0.012,
+            0.009,
+            0.011,
+            0.007,
+            0.0245
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 209637,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        }
+      }
+    },
+    "S1a_myeloid_blacklist": {
+      "threshold_recalibrated": 1632.6935121348506,
+      "seeds_used": [
+        {
+          "tf_ppm": 10.0,
+          "seed": 209814
+        },
+        {
+          "tf_ppm": 20.0,
+          "seed": 209815
+        },
+        {
+          "tf_ppm": 35.0,
+          "seed": 209816
+        },
+        {
+          "tf_ppm": 50.0,
+          "seed": 209817
+        },
+        {
+          "tf_ppm": 75.0,
+          "seed": 209818
+        },
+        {
+          "tf_ppm": 100.0,
+          "seed": 209819
+        },
+        {
+          "tf_ppm": 150.0,
+          "seed": 209820
+        },
+        {
+          "tf_ppm": 200.0,
+          "seed": 209821
+        },
+        {
+          "tf_ppm": 400.0,
+          "seed": 209822
+        },
+        {
+          "tf_ppm": 800.0,
+          "seed": 209823
+        }
+      ],
+      "probit_seeds": {
+        "myeloid_chip": 209834,
+        "chip_driver_overlap": 209835,
+        "lung_specific": 209836,
+        "all": 209837
+      },
+      "detected_counts": {
+        "myeloid_chip": [
+          10,
+          8,
+          8,
+          10,
+          8,
+          13,
+          6,
+          8,
+          12,
+          13
+        ],
+        "chip_driver_overlap": [
+          8,
+          13,
+          6,
+          14,
+          8,
+          7,
+          16,
+          14,
+          13,
+          13
+        ],
+        "lung_specific": [
+          7,
+          6,
+          4,
+          7,
+          9,
+          5,
+          8,
+          5,
+          11,
+          11
+        ],
+        "all": [
+          25,
+          27,
+          18,
+          31,
+          25,
+          25,
+          30,
+          27,
+          36,
+          37
+        ]
+      },
+      "n_per_grid": {
+        "myeloid_chip": [
+          682,
+          691,
+          681,
+          699,
+          687,
+          695,
+          725,
+          695,
+          672,
+          672
+        ],
+        "chip_driver_overlap": [
+          705,
+          676,
+          694,
+          667,
+          679,
+          675,
+          674,
+          690,
+          679,
+          675
+        ],
+        "lung_specific": [
+          613,
+          633,
+          625,
+          634,
+          634,
+          630,
+          601,
+          615,
+          649,
+          653
+        ],
+        "all": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "response_rates": {
+        "myeloid_chip": [
+          0.01466275659824047,
+          0.011577424023154847,
+          0.011747430249632892,
+          0.01430615164520744,
+          0.011644832605531296,
+          0.01870503597122302,
+          0.008275862068965517,
+          0.011510791366906475,
+          0.017857142857142856,
+          0.019345238095238096
+        ],
+        "chip_driver_overlap": [
+          0.011347517730496455,
+          0.019230769230769232,
+          0.008645533141210375,
+          0.020989505247376312,
+          0.011782032400589101,
+          0.01037037037037037,
+          0.02373887240356083,
+          0.020289855072463767,
+          0.01914580265095729,
+          0.01925925925925926
+        ],
+        "lung_specific": [
+          0.011419249592169658,
+          0.009478672985781991,
+          0.0064,
+          0.011041009463722398,
+          0.014195583596214511,
+          0.007936507936507936,
+          0.013311148086522463,
+          0.008130081300813009,
+          0.01694915254237288,
+          0.016845329249617153
+        ],
+        "all": [
+          0.0125,
+          0.0135,
+          0.009,
+          0.0155,
+          0.0125,
+          0.0125,
+          0.015,
+          0.0135,
+          0.018,
+          0.0185
+        ]
+      },
+      "probit_results": {
+        "myeloid_chip": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            10,
+            8,
+            8,
+            10,
+            8,
+            13,
+            6,
+            8,
+            12,
+            13
+          ],
+          "n_per_grid": [
+            682,
+            691,
+            681,
+            699,
+            687,
+            695,
+            725,
+            695,
+            672,
+            672
+          ],
+          "response_rates": [
+            0.01466275659824047,
+            0.011577424023154847,
+            0.011747430249632892,
+            0.01430615164520744,
+            0.011644832605531296,
+            0.01870503597122302,
+            0.008275862068965517,
+            0.011510791366906475,
+            0.017857142857142856,
+            0.019345238095238096
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 209834,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "chip_driver_overlap": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            8,
+            13,
+            6,
+            14,
+            8,
+            7,
+            16,
+            14,
+            13,
+            13
+          ],
+          "n_per_grid": [
+            705,
+            676,
+            694,
+            667,
+            679,
+            675,
+            674,
+            690,
+            679,
+            675
+          ],
+          "response_rates": [
+            0.011347517730496455,
+            0.019230769230769232,
+            0.008645533141210375,
+            0.020989505247376312,
+            0.011782032400589101,
+            0.01037037037037037,
+            0.02373887240356083,
+            0.020289855072463767,
+            0.01914580265095729,
+            0.01925925925925926
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 209835,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "lung_specific": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            7,
+            6,
+            4,
+            7,
+            9,
+            5,
+            8,
+            5,
+            11,
+            11
+          ],
+          "n_per_grid": [
+            613,
+            633,
+            625,
+            634,
+            634,
+            630,
+            601,
+            615,
+            649,
+            653
+          ],
+          "response_rates": [
+            0.011419249592169658,
+            0.009478672985781991,
+            0.0064,
+            0.011041009463722398,
+            0.014195583596214511,
+            0.007936507936507936,
+            0.013311148086522463,
+            0.008130081300813009,
+            0.01694915254237288,
+            0.016845329249617153
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 209836,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "all": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            25,
+            27,
+            18,
+            31,
+            25,
+            25,
+            30,
+            27,
+            36,
+            37
+          ],
+          "n_per_grid": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "response_rates": [
+            0.0125,
+            0.0135,
+            0.009,
+            0.0155,
+            0.0125,
+            0.0125,
+            0.015,
+            0.0135,
+            0.018,
+            0.0185
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 209837,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        }
+      }
+    },
+    "S1b_aggressive_blacklist": {
+      "threshold_recalibrated": 1449.4574169725329,
+      "seeds_used": [
+        {
+          "tf_ppm": 10.0,
+          "seed": 210014
+        },
+        {
+          "tf_ppm": 20.0,
+          "seed": 210015
+        },
+        {
+          "tf_ppm": 35.0,
+          "seed": 210016
+        },
+        {
+          "tf_ppm": 50.0,
+          "seed": 210017
+        },
+        {
+          "tf_ppm": 75.0,
+          "seed": 210018
+        },
+        {
+          "tf_ppm": 100.0,
+          "seed": 210019
+        },
+        {
+          "tf_ppm": 150.0,
+          "seed": 210020
+        },
+        {
+          "tf_ppm": 200.0,
+          "seed": 210021
+        },
+        {
+          "tf_ppm": 400.0,
+          "seed": 210022
+        },
+        {
+          "tf_ppm": 800.0,
+          "seed": 210023
+        }
+      ],
+      "probit_seeds": {
+        "myeloid_chip": 210034,
+        "chip_driver_overlap": 210035,
+        "lung_specific": 210036,
+        "all": 210037
+      },
+      "detected_counts": {
+        "myeloid_chip": [
+          4,
+          9,
+          7,
+          2,
+          11,
+          6,
+          4,
+          3,
+          10,
+          6
+        ],
+        "chip_driver_overlap": [
+          9,
+          3,
+          3,
+          4,
+          5,
+          4,
+          2,
+          8,
+          6,
+          3
+        ],
+        "lung_specific": [
+          4,
+          10,
+          5,
+          7,
+          5,
+          5,
+          2,
+          4,
+          4,
+          16
+        ],
+        "all": [
+          17,
+          22,
+          15,
+          13,
+          21,
+          15,
+          8,
+          15,
+          20,
+          25
+        ]
+      },
+      "n_per_grid": {
+        "myeloid_chip": [
+          700,
+          737,
+          700,
+          652,
+          706,
+          664,
+          702,
+          662,
+          681,
+          660
+        ],
+        "chip_driver_overlap": [
+          670,
+          651,
+          673,
+          703,
+          671,
+          685,
+          698,
+          713,
+          701,
+          712
+        ],
+        "lung_specific": [
+          630,
+          612,
+          627,
+          645,
+          623,
+          651,
+          600,
+          625,
+          618,
+          628
+        ],
+        "all": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "response_rates": {
+        "myeloid_chip": [
+          0.005714285714285714,
+          0.012211668928086838,
+          0.01,
+          0.003067484662576687,
+          0.015580736543909348,
+          0.009036144578313253,
+          0.005698005698005698,
+          0.004531722054380665,
+          0.014684287812041116,
+          0.00909090909090909
+        ],
+        "chip_driver_overlap": [
+          0.013432835820895522,
+          0.004608294930875576,
+          0.004457652303120356,
+          0.005689900426742532,
+          0.007451564828614009,
+          0.00583941605839416,
+          0.0028653295128939827,
+          0.011220196353436185,
+          0.008559201141226819,
+          0.004213483146067416
+        ],
+        "lung_specific": [
+          0.006349206349206349,
+          0.016339869281045753,
+          0.007974481658692184,
+          0.010852713178294573,
+          0.008025682182985553,
+          0.007680491551459293,
+          0.0033333333333333335,
+          0.0064,
+          0.006472491909385114,
+          0.025477707006369428
+        ],
+        "all": [
+          0.0085,
+          0.011,
+          0.0075,
+          0.0065,
+          0.0105,
+          0.0075,
+          0.004,
+          0.0075,
+          0.01,
+          0.0125
+        ]
+      },
+      "probit_results": {
+        "myeloid_chip": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            4,
+            9,
+            7,
+            2,
+            11,
+            6,
+            4,
+            3,
+            10,
+            6
+          ],
+          "n_per_grid": [
+            700,
+            737,
+            700,
+            652,
+            706,
+            664,
+            702,
+            662,
+            681,
+            660
+          ],
+          "response_rates": [
+            0.005714285714285714,
+            0.012211668928086838,
+            0.01,
+            0.003067484662576687,
+            0.015580736543909348,
+            0.009036144578313253,
+            0.005698005698005698,
+            0.004531722054380665,
+            0.014684287812041116,
+            0.00909090909090909
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210034,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "chip_driver_overlap": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            9,
+            3,
+            3,
+            4,
+            5,
+            4,
+            2,
+            8,
+            6,
+            3
+          ],
+          "n_per_grid": [
+            670,
+            651,
+            673,
+            703,
+            671,
+            685,
+            698,
+            713,
+            701,
+            712
+          ],
+          "response_rates": [
+            0.013432835820895522,
+            0.004608294930875576,
+            0.004457652303120356,
+            0.005689900426742532,
+            0.007451564828614009,
+            0.00583941605839416,
+            0.0028653295128939827,
+            0.011220196353436185,
+            0.008559201141226819,
+            0.004213483146067416
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210035,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "lung_specific": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            4,
+            10,
+            5,
+            7,
+            5,
+            5,
+            2,
+            4,
+            4,
+            16
+          ],
+          "n_per_grid": [
+            630,
+            612,
+            627,
+            645,
+            623,
+            651,
+            600,
+            625,
+            618,
+            628
+          ],
+          "response_rates": [
+            0.006349206349206349,
+            0.016339869281045753,
+            0.007974481658692184,
+            0.010852713178294573,
+            0.008025682182985553,
+            0.007680491551459293,
+            0.0033333333333333335,
+            0.0064,
+            0.006472491909385114,
+            0.025477707006369428
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210036,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "all": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            17,
+            22,
+            15,
+            13,
+            21,
+            15,
+            8,
+            15,
+            20,
+            25
+          ],
+          "n_per_grid": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "response_rates": [
+            0.0085,
+            0.011,
+            0.0075,
+            0.0065,
+            0.0105,
+            0.0075,
+            0.004,
+            0.0075,
+            0.01,
+            0.0125
+          ],
+          "core_indices": [],
+          "selected_indices": [],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "max_response_rate_below_target;lod95_set_to_max_tf",
+          "probit_beta0": null,
+          "probit_beta1": null,
+          "probit_converged": false,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210037,
+          "fit_method": "boundary_precheck_no_fit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        }
+      }
+    },
+    "S2_wbc_300x": {
+      "threshold_recalibrated": 136.95770887972668,
+      "seeds_used": [
+        {
+          "tf_ppm": 10.0,
+          "seed": 210214
+        },
+        {
+          "tf_ppm": 20.0,
+          "seed": 210215
+        },
+        {
+          "tf_ppm": 35.0,
+          "seed": 210216
+        },
+        {
+          "tf_ppm": 50.0,
+          "seed": 210217
+        },
+        {
+          "tf_ppm": 75.0,
+          "seed": 210218
+        },
+        {
+          "tf_ppm": 100.0,
+          "seed": 210219
+        },
+        {
+          "tf_ppm": 150.0,
+          "seed": 210220
+        },
+        {
+          "tf_ppm": 200.0,
+          "seed": 210221
+        },
+        {
+          "tf_ppm": 400.0,
+          "seed": 210222
+        },
+        {
+          "tf_ppm": 800.0,
+          "seed": 210223
+        }
+      ],
+      "probit_seeds": {
+        "myeloid_chip": 210234,
+        "chip_driver_overlap": 210235,
+        "lung_specific": 210236,
+        "all": 210237
+      },
+      "detected_counts": {
+        "myeloid_chip": [
+          5,
+          1,
+          7,
+          7,
+          6,
+          8,
+          7,
+          13,
+          61,
+          685
+        ],
+        "chip_driver_overlap": [
+          4,
+          5,
+          7,
+          4,
+          15,
+          6,
+          13,
+          19,
+          55,
+          671
+        ],
+        "lung_specific": [
+          10,
+          2,
+          9,
+          3,
+          8,
+          3,
+          11,
+          12,
+          51,
+          626
+        ],
+        "all": [
+          19,
+          8,
+          23,
+          14,
+          29,
+          17,
+          31,
+          44,
+          167,
+          1982
+        ]
+      },
+      "n_per_grid": {
+        "myeloid_chip": [
+          647,
+          653,
+          708,
+          695,
+          699,
+          710,
+          688,
+          677,
+          686,
+          693
+        ],
+        "chip_driver_overlap": [
+          723,
+          699,
+          670,
+          712,
+          674,
+          703,
+          681,
+          689,
+          670,
+          677
+        ],
+        "lung_specific": [
+          630,
+          648,
+          622,
+          593,
+          627,
+          587,
+          631,
+          634,
+          644,
+          630
+        ],
+        "all": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "response_rates": {
+        "myeloid_chip": [
+          0.0077279752704791345,
+          0.0015313935681470138,
+          0.009887005649717515,
+          0.010071942446043165,
+          0.008583690987124463,
+          0.011267605633802818,
+          0.010174418604651164,
+          0.019202363367799114,
+          0.08892128279883382,
+          0.9884559884559885
+        ],
+        "chip_driver_overlap": [
+          0.005532503457814661,
+          0.00715307582260372,
+          0.010447761194029851,
+          0.0056179775280898875,
+          0.02225519287833828,
+          0.008534850640113799,
+          0.01908957415565345,
+          0.027576197387518143,
+          0.08208955223880597,
+          0.9911373707533235
+        ],
+        "lung_specific": [
+          0.015873015873015872,
+          0.0030864197530864196,
+          0.014469453376205787,
+          0.00505902192242833,
+          0.012759170653907496,
+          0.005110732538330494,
+          0.017432646592709985,
+          0.01892744479495268,
+          0.07919254658385093,
+          0.9936507936507937
+        ],
+        "all": [
+          0.0095,
+          0.004,
+          0.0115,
+          0.007,
+          0.0145,
+          0.0085,
+          0.0155,
+          0.022,
+          0.0835,
+          0.991
+        ]
+      },
+      "probit_results": {
+        "myeloid_chip": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            5,
+            1,
+            7,
+            7,
+            6,
+            8,
+            7,
+            13,
+            61,
+            685
+          ],
+          "n_per_grid": [
+            647,
+            653,
+            708,
+            695,
+            699,
+            710,
+            688,
+            677,
+            686,
+            693
+          ],
+          "response_rates": [
+            0.0077279752704791345,
+            0.0015313935681470138,
+            0.009887005649717515,
+            0.010071942446043165,
+            0.008583690987124463,
+            0.011267605633802818,
+            0.010174418604651164,
+            0.019202363367799114,
+            0.08892128279883382,
+            0.9884559884559885
+          ],
+          "core_indices": [
+            3,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "selected_indices": [
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "extrapolated_lod95_above_tf_max_clipped",
+          "probit_beta0": -11.525221426773586,
+          "probit_beta1": 4.264346889949293,
+          "probit_converged": true,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210234,
+          "fit_method": "fisher_scoring_probit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "chip_driver_overlap": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            4,
+            5,
+            7,
+            4,
+            15,
+            6,
+            13,
+            19,
+            55,
+            671
+          ],
+          "n_per_grid": [
+            723,
+            699,
+            670,
+            712,
+            674,
+            703,
+            681,
+            689,
+            670,
+            677
+          ],
+          "response_rates": [
+            0.005532503457814661,
+            0.00715307582260372,
+            0.010447761194029851,
+            0.0056179775280898875,
+            0.02225519287833828,
+            0.008534850640113799,
+            0.01908957415565345,
+            0.027576197387518143,
+            0.08208955223880597,
+            0.9911373707533235
+          ],
+          "core_indices": [
+            2,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "selected_indices": [
+            1,
+            2,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "extrapolated_lod95_above_tf_max_clipped",
+          "probit_beta0": -9.891879467515095,
+          "probit_beta1": 3.6562143421179067,
+          "probit_converged": true,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210235,
+          "fit_method": "fisher_scoring_probit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "lung_specific": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            10,
+            2,
+            9,
+            3,
+            8,
+            3,
+            11,
+            12,
+            51,
+            626
+          ],
+          "n_per_grid": [
+            630,
+            648,
+            622,
+            593,
+            627,
+            587,
+            631,
+            634,
+            644,
+            630
+          ],
+          "response_rates": [
+            0.015873015873015872,
+            0.0030864197530864196,
+            0.014469453376205787,
+            0.00505902192242833,
+            0.012759170653907496,
+            0.005110732538330494,
+            0.017432646592709985,
+            0.01892744479495268,
+            0.07919254658385093,
+            0.9936507936507937
+          ],
+          "core_indices": [
+            0,
+            2,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "selected_indices": [
+            0,
+            2,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "extrapolated_lod95_above_tf_max_clipped",
+          "probit_beta0": -8.378503239601113,
+          "probit_beta1": 3.0676343292922676,
+          "probit_converged": true,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210236,
+          "fit_method": "fisher_scoring_probit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "all": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            19,
+            8,
+            23,
+            14,
+            29,
+            17,
+            31,
+            44,
+            167,
+            1982
+          ],
+          "n_per_grid": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "response_rates": [
+            0.0095,
+            0.004,
+            0.0115,
+            0.007,
+            0.0145,
+            0.0085,
+            0.0155,
+            0.022,
+            0.0835,
+            0.991
+          ],
+          "core_indices": [
+            2,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "selected_indices": [
+            1,
+            2,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "lod95_ppm": 800.0,
+          "lod95_ci_low_ppm": null,
+          "lod95_ci_high_ppm": null,
+          "equivalent_vaf_pct": 0.039999999999999994,
+          "lod95_status": "boundary_gt_max",
+          "lod95_status_note": "extrapolated_lod95_above_tf_max_clipped",
+          "probit_beta0": -10.903327255219553,
+          "probit_beta1": 4.030396427481932,
+          "probit_converged": true,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 0,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210237,
+          "fit_method": "fisher_scoring_probit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        }
+      }
+    },
+    "S3_wbc_3000x": {
+      "threshold_recalibrated": 7.872143248362079,
+      "seeds_used": [
+        {
+          "tf_ppm": 10.0,
+          "seed": 210414
+        },
+        {
+          "tf_ppm": 20.0,
+          "seed": 210415
+        },
+        {
+          "tf_ppm": 35.0,
+          "seed": 210416
+        },
+        {
+          "tf_ppm": 50.0,
+          "seed": 210417
+        },
+        {
+          "tf_ppm": 75.0,
+          "seed": 210418
+        },
+        {
+          "tf_ppm": 100.0,
+          "seed": 210419
+        },
+        {
+          "tf_ppm": 150.0,
+          "seed": 210420
+        },
+        {
+          "tf_ppm": 200.0,
+          "seed": 210421
+        },
+        {
+          "tf_ppm": 400.0,
+          "seed": 210422
+        },
+        {
+          "tf_ppm": 800.0,
+          "seed": 210423
+        }
+      ],
+      "probit_seeds": {
+        "myeloid_chip": 210434,
+        "chip_driver_overlap": 210435,
+        "lung_specific": 210436,
+        "all": 210437
+      },
+      "detected_counts": {
+        "myeloid_chip": [
+          6,
+          16,
+          61,
+          89,
+          227,
+          385,
+          595,
+          603,
+          681,
+          651
+        ],
+        "chip_driver_overlap": [
+          6,
+          18,
+          59,
+          115,
+          233,
+          380,
+          578,
+          629,
+          681,
+          712
+        ],
+        "lung_specific": [
+          5,
+          19,
+          41,
+          102,
+          211,
+          319,
+          501,
+          661,
+          638,
+          637
+        ],
+        "all": [
+          17,
+          53,
+          161,
+          306,
+          671,
+          1084,
+          1674,
+          1893,
+          2000,
+          2000
+        ]
+      },
+      "n_per_grid": {
+        "myeloid_chip": [
+          685,
+          679,
+          722,
+          685,
+          677,
+          718,
+          703,
+          633,
+          681,
+          651
+        ],
+        "chip_driver_overlap": [
+          668,
+          700,
+          674,
+          700,
+          711,
+          698,
+          700,
+          669,
+          681,
+          712
+        ],
+        "lung_specific": [
+          647,
+          621,
+          604,
+          615,
+          612,
+          584,
+          597,
+          698,
+          638,
+          637
+        ],
+        "all": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "response_rates": {
+        "myeloid_chip": [
+          0.008759124087591242,
+          0.023564064801178203,
+          0.08448753462603878,
+          0.12992700729927006,
+          0.3353028064992615,
+          0.5362116991643454,
+          0.8463726884779517,
+          0.95260663507109,
+          1.0,
+          1.0
+        ],
+        "chip_driver_overlap": [
+          0.008982035928143712,
+          0.025714285714285714,
+          0.08753709198813056,
+          0.16428571428571428,
+          0.32770745428973275,
+          0.5444126074498568,
+          0.8257142857142857,
+          0.9402092675635276,
+          1.0,
+          1.0
+        ],
+        "lung_specific": [
+          0.0077279752704791345,
+          0.030595813204508857,
+          0.06788079470198675,
+          0.16585365853658537,
+          0.34477124183006536,
+          0.5462328767123288,
+          0.8391959798994975,
+          0.9469914040114613,
+          1.0,
+          1.0
+        ],
+        "all": [
+          0.0085,
+          0.0265,
+          0.0805,
+          0.153,
+          0.3355,
+          0.542,
+          0.837,
+          0.9465,
+          1.0,
+          1.0
+        ]
+      },
+      "probit_results": {
+        "myeloid_chip": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            6,
+            16,
+            61,
+            89,
+            227,
+            385,
+            595,
+            603,
+            681,
+            651
+          ],
+          "n_per_grid": [
+            685,
+            679,
+            722,
+            685,
+            677,
+            718,
+            703,
+            633,
+            681,
+            651
+          ],
+          "response_rates": [
+            0.008759124087591242,
+            0.023564064801178203,
+            0.08448753462603878,
+            0.12992700729927006,
+            0.3353028064992615,
+            0.5362116991643454,
+            0.8463726884779517,
+            0.95260663507109,
+            1.0,
+            1.0
+          ],
+          "core_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "selected_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "lod95_ppm": 238.16685995356684,
+          "lod95_ci_low_ppm": 224.056813442852,
+          "lod95_ci_high_ppm": 252.98849150807868,
+          "equivalent_vaf_pct": 0.011908342997678342,
+          "lod95_status": "ok",
+          "lod95_status_note": "fit_ok;bootstrap_ok",
+          "probit_beta0": -7.355505346373181,
+          "probit_beta1": 3.786625296120064,
+          "probit_converged": true,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 500,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210434,
+          "fit_method": "fisher_scoring_probit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "chip_driver_overlap": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            6,
+            18,
+            59,
+            115,
+            233,
+            380,
+            578,
+            629,
+            681,
+            712
+          ],
+          "n_per_grid": [
+            668,
+            700,
+            674,
+            700,
+            711,
+            698,
+            700,
+            669,
+            681,
+            712
+          ],
+          "response_rates": [
+            0.008982035928143712,
+            0.025714285714285714,
+            0.08753709198813056,
+            0.16428571428571428,
+            0.32770745428973275,
+            0.5444126074498568,
+            0.8257142857142857,
+            0.9402092675635276,
+            1.0,
+            1.0
+          ],
+          "core_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "selected_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "lod95_ppm": 249.11841143536768,
+          "lod95_ci_low_ppm": 236.0302382586304,
+          "lod95_ci_high_ppm": 264.42994043665607,
+          "equivalent_vaf_pct": 0.012455920571768383,
+          "lod95_status": "ok",
+          "lod95_status_note": "fit_ok;bootstrap_ok",
+          "probit_beta0": -7.030314425706748,
+          "probit_beta1": 3.620074679792498,
+          "probit_converged": true,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 500,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210435,
+          "fit_method": "fisher_scoring_probit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "lung_specific": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            5,
+            19,
+            41,
+            102,
+            211,
+            319,
+            501,
+            661,
+            638,
+            637
+          ],
+          "n_per_grid": [
+            647,
+            621,
+            604,
+            615,
+            612,
+            584,
+            597,
+            698,
+            638,
+            637
+          ],
+          "response_rates": [
+            0.0077279752704791345,
+            0.030595813204508857,
+            0.06788079470198675,
+            0.16585365853658537,
+            0.34477124183006536,
+            0.5462328767123288,
+            0.8391959798994975,
+            0.9469914040114613,
+            1.0,
+            1.0
+          ],
+          "core_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "selected_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "lod95_ppm": 238.39999537810107,
+          "lod95_ci_low_ppm": 224.4692366927943,
+          "lod95_ci_high_ppm": 252.31755994674276,
+          "equivalent_vaf_pct": 0.011919999768905053,
+          "lod95_status": "ok",
+          "lod95_status_note": "fit_ok;bootstrap_ok",
+          "probit_beta0": -7.214692948328921,
+          "probit_beta1": 3.726716573717623,
+          "probit_converged": true,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 500,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210436,
+          "fit_method": "fisher_scoring_probit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        },
+        "all": {
+          "tf_grid_positive": [
+            10.0,
+            20.0,
+            35.0,
+            50.0,
+            75.0,
+            100.0,
+            150.0,
+            200.0,
+            400.0,
+            800.0
+          ],
+          "detected_counts": [
+            17,
+            53,
+            161,
+            306,
+            671,
+            1084,
+            1674,
+            1893,
+            2000,
+            2000
+          ],
+          "n_per_grid": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "response_rates": [
+            0.0085,
+            0.0265,
+            0.0805,
+            0.153,
+            0.3355,
+            0.542,
+            0.837,
+            0.9465,
+            1.0,
+            1.0
+          ],
+          "core_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "selected_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "lod95_ppm": 241.97337749879156,
+          "lod95_ci_low_ppm": 234.54341394965257,
+          "lod95_ci_high_ppm": 250.30361516169887,
+          "equivalent_vaf_pct": 0.012098668874939577,
+          "lod95_status": "ok",
+          "lod95_status_note": "fit_ok;bootstrap_ok",
+          "probit_beta0": -7.197305677242297,
+          "probit_beta1": 3.7093210572955027,
+          "probit_converged": true,
+          "bootstrap_iters": 500,
+          "bootstrap_success": 500,
+          "bootstrap_failed": 0,
+          "bootstrap_percentiles": [
+            2.5,
+            97.5
+          ],
+          "target_response": 0.95,
+          "target_z": 1.6448536269514722,
+          "seed": 210437,
+          "fit_method": "fisher_scoring_probit",
+          "equivalent_vaf_conversion": "lod95_ppm * 1e-6 * 0.5 * 100"
+        }
+      }
+    }
+  }
+}

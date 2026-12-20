@@ -1,0 +1,20 @@
+[PASS] observation_layer_and_seeds
+[PASS] six_models_calibration_and_fpr_band
+[PASS] threshold_calibration_protocol
+[PASS] threshold_rule_contract
+[PASS] interface_and_predict_consistency
+[PASS] m3b_kappa_and_binomial_mode
+[PASS] m3c_single_locus_chip_outlier
+[PASS] m1a_m1b_behavior
+[PASS] zero_and_boundary_cases
+[PASS] keep_mask_and_isolation
+[PASS] invalid_input_errors
+[PASS] ml_caller_adapter
+M1a: threshold=1.58525 fpr_cal=0.010000 fpr_test=0.010600 in_band=True elapsed_s=0.017566
+M1b: threshold=0.527102 fpr_cal=0.009800 fpr_test=0.009800 in_band=True elapsed_s=0.017126
+M2: threshold=4.42526 fpr_cal=0.010000 fpr_test=0.012200 in_band=True elapsed_s=0.018787
+M3a: threshold=4.81288 fpr_cal=0.010000 fpr_test=0.011000 in_band=True elapsed_s=1.161263
+M3b: threshold=4.81291 fpr_cal=0.010000 fpr_test=0.011000 in_band=True elapsed_s=1.933459
+M3c: threshold=3.05482 fpr_cal=0.010000 fpr_test=0.010200 in_band=True elapsed_s=1.493931
+summary: n_checks=12 n_passed=12 n_failed=0 all_passed=True
+artifact: 05.results/03.callers/callers_validation.json md5=2ef8ba823862c58c4396bd1824f88bfc bytes=19749

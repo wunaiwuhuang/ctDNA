@@ -1,0 +1,1564 @@
+{
+  "stage": "00.rawdata",
+  "schema_version": 1,
+  "validation_date": "2026-12-17",
+  "studies": [
+    {
+      "order": 1,
+      "study_id": "nsclc_tracerx_2017",
+      "local_dir": "04.RAWDATA/01.nsclc_tracerx_2017",
+      "url": "https://datahub.assets.cbioportal.org/nsclc_tracerx_2017.tar.gz",
+      "download_date": "2026-12-17",
+      "archive": {
+        "basename": "nsclc_tracerx_2017.tar.gz",
+        "path": "04.RAWDATA/01.nsclc_tracerx_2017/nsclc_tracerx_2017.tar.gz",
+        "kind": "archive",
+        "md5": "c4006c662ece2e125b2f05babcac8345",
+        "bytes": 21700758,
+        "rows": null,
+        "method": "curl -fL --retry 3 --connect-timeout 30",
+        "status": "validated; archive retained",
+        "tar_readable": true,
+        "members_total": 14
+      },
+      "files": [
+        {
+          "basename": "data_clinical_patient.txt",
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/data_clinical_patient.txt",
+          "kind": "clinical",
+          "md5": "00cfa5fab1e334975b5a52db5b29fc54",
+          "bytes": 16295,
+          "rows": 105,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 20,
+            "columns_preview": [
+              "PATIENT_ID",
+              "AGE",
+              "SEX",
+              "ETHNICITY",
+              "HISTOLOGY",
+              "ADJUVANT_TX",
+              "ECOG_SCORE",
+              "SMOKING_HISTORY",
+              "SMOKING_PACK_YEARS",
+              "RFS_STATUS",
+              "RFS_MONTHS",
+              "UBIQUITOUS_ASSAY_PANEL"
+            ],
+            "key_columns": [
+              "PATIENT_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_clinical_sample.txt",
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/data_clinical_sample.txt",
+          "kind": "clinical",
+          "md5": "30cf2be696b7b80cb71fb64681502c3a",
+          "bytes": 62615,
+          "rows": 451,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 15,
+            "columns_preview": [
+              "SAMPLE_ID",
+              "PATIENT_ID",
+              "SAMPLE_CLASS",
+              "SAMPLE_TYPE",
+              "SAMPLE_COLLECTION_TIMEPOINT",
+              "TUMOR_SIZE",
+              "MARGIN_STATUS",
+              "VASCULAR_INVASION",
+              "PLEURAL_INVASION",
+              "GENOME_DOUBLED",
+              "ONCOTREE_CODE",
+              "CANCER_TYPE"
+            ],
+            "key_columns": [
+              "PATIENT_ID",
+              "SAMPLE_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_mutations.txt",
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/data_mutations.txt",
+          "kind": "mutations",
+          "md5": "22d97f88c88277237ca332fae3867882",
+          "bytes": 82085574,
+          "rows": 209018,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 1,
+            "column_count": 74,
+            "columns_preview": [
+              "Hugo_Symbol",
+              "Entrez_Gene_Id",
+              "Center",
+              "NCBI_Build",
+              "Chromosome",
+              "Start_Position",
+              "End_Position",
+              "Strand",
+              "Consequence",
+              "Variant_Classification",
+              "Variant_Type",
+              "Reference_Allele"
+            ],
+            "key_columns": [
+              "CHROMOSOME",
+              "HUGO_SYMBOL",
+              "REFERENCE_ALLELE",
+              "START_POSITION",
+              "TUMOR_SAMPLE_BARCODE",
+              "TUMOR_SEQ_ALLELE2",
+              "T_ALT_COUNT",
+              "T_REF_COUNT",
+              "VARIANT_TYPE"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "meta_clinical_patient.txt",
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/meta_clinical_patient.txt",
+          "kind": "meta",
+          "md5": "648082f5e42fa6e38b21c546a7a6ed9c",
+          "bytes": 147,
+          "rows": 3,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_clinical_sample.txt",
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/meta_clinical_sample.txt",
+          "kind": "meta",
+          "md5": "57e74ca3c313d298aef21d62ff28ac53",
+          "bytes": 145,
+          "rows": 3,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_gene_panel_matrix.txt",
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/meta_gene_panel_matrix.txt",
+          "kind": "meta",
+          "md5": "7d0633a8eba265e1934adc6be363c4e8",
+          "bytes": 157,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mutations.txt",
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/meta_mutations.txt",
+          "kind": "meta",
+          "md5": "cc1df77bcfcb03ba53f7cd8603c29985",
+          "bytes": 418,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_study.txt",
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/meta_study.txt",
+          "kind": "meta",
+          "md5": "92fcda0b2bc4c12858d16c331bb44130",
+          "bytes": 458,
+          "rows": 7,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        }
+      ],
+      "file_counts": {
+        "mutations": 1,
+        "clinical": 2,
+        "meta": 5
+      }
+    },
+    {
+      "order": 2,
+      "study_id": "luad_tcga_pan_can_atlas_2018",
+      "local_dir": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018",
+      "url": "https://datahub.assets.cbioportal.org/luad_tcga_pan_can_atlas_2018.tar.gz",
+      "download_date": "2026-12-17",
+      "archive": {
+        "basename": "luad_tcga_pan_can_atlas_2018.tar.gz",
+        "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/luad_tcga_pan_can_atlas_2018.tar.gz",
+        "kind": "archive",
+        "md5": "b2f4812aa1c4d686eb9fe091b1b53fe6",
+        "bytes": 934197404,
+        "rows": null,
+        "method": "curl -fL --retry 3 --connect-timeout 30",
+        "status": "validated; archive retained",
+        "tar_readable": true,
+        "members_total": 70
+      },
+      "files": [
+        {
+          "basename": "data_clinical_patient.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/data_clinical_patient.txt",
+          "kind": "clinical",
+          "md5": "8ccc20832e71767081bc074a9895bd25",
+          "bytes": 158342,
+          "rows": 570,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 38,
+            "columns_preview": [
+              "PATIENT_ID",
+              "SUBTYPE",
+              "CANCER_TYPE_ACRONYM",
+              "OTHER_PATIENT_ID",
+              "AGE",
+              "SEX",
+              "AJCC_PATHOLOGIC_TUMOR_STAGE",
+              "AJCC_STAGING_EDITION",
+              "DAYS_LAST_FOLLOWUP",
+              "DAYS_TO_BIRTH",
+              "DAYS_TO_INITIAL_PATHOLOGIC_DIAGNOSIS",
+              "ETHNICITY"
+            ],
+            "key_columns": [
+              "PATIENT_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_clinical_sample.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/data_clinical_sample.txt",
+          "kind": "clinical",
+          "md5": "3c5827eed9fa006a360c92cc081a2e5d",
+          "bytes": 111469,
+          "rows": 571,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 19,
+            "columns_preview": [
+              "PATIENT_ID",
+              "SAMPLE_ID",
+              "ONCOTREE_CODE",
+              "CANCER_TYPE",
+              "CANCER_TYPE_DETAILED",
+              "TUMOR_TYPE",
+              "GRADE",
+              "TISSUE_PROSPECTIVE_COLLECTION_INDICATOR",
+              "TISSUE_RETROSPECTIVE_COLLECTION_INDICATOR",
+              "TISSUE_SOURCE_SITE_CODE",
+              "TUMOR_TISSUE_SITE",
+              "ANEUPLOIDY_SCORE"
+            ],
+            "key_columns": [
+              "PATIENT_ID",
+              "SAMPLE_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_clinical_supp_hypoxia.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/data_clinical_supp_hypoxia.txt",
+          "kind": "clinical",
+          "md5": "8672a0de82be8bf3be33c7db8c61b71a",
+          "bytes": 11846,
+          "rows": 515,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 6,
+            "column_count": 4,
+            "columns_preview": [
+              "PATIENT_ID",
+              "BUFFA_HYPOXIA_SCORE",
+              "WINTER_HYPOXIA_SCORE",
+              "RAGNUM_HYPOXIA_SCORE"
+            ],
+            "key_columns": [
+              "PATIENT_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_mutations.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/data_mutations.txt",
+          "kind": "mutations",
+          "md5": "88011f0ba76dbf07f05cc8f2bdf538cb",
+          "bytes": 232136490,
+          "rows": 225654,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 1,
+            "column_count": 114,
+            "columns_preview": [
+              "Hugo_Symbol",
+              "Entrez_Gene_Id",
+              "Center",
+              "NCBI_Build",
+              "Chromosome",
+              "Start_Position",
+              "End_Position",
+              "Strand",
+              "Consequence",
+              "Variant_Classification",
+              "Variant_Type",
+              "Reference_Allele"
+            ],
+            "key_columns": [
+              "CHROMOSOME",
+              "HUGO_SYMBOL",
+              "REFERENCE_ALLELE",
+              "START_POSITION",
+              "TUMOR_SAMPLE_BARCODE",
+              "TUMOR_SEQ_ALLELE2",
+              "T_ALT_COUNT",
+              "T_REF_COUNT",
+              "VARIANT_TYPE"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "meta_armlevel_cna.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_armlevel_cna.txt",
+          "kind": "meta",
+          "md5": "1ee4f44d8694428ddbfb49c839d85df9",
+          "bytes": 418,
+          "rows": 9,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_clinical_patient.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_clinical_patient.txt",
+          "kind": "meta",
+          "md5": "eb497664deb4c5af09f72259ee1b8f09",
+          "bytes": 158,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_clinical_sample.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_clinical_sample.txt",
+          "kind": "meta",
+          "md5": "6922870dd7074b83ef2dd94af67e8f64",
+          "bytes": 156,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_cna.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_cna.txt",
+          "kind": "meta",
+          "md5": "9d70ca2416ea6e49c96bbc225829ed08",
+          "bytes": 445,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_cna_hg19_seg.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_cna_hg19_seg.txt",
+          "kind": "meta",
+          "md5": "b98ef1ea68424b02a5c81ed583ec9c37",
+          "bytes": 351,
+          "rows": 9,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_gene_panel_matrix.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_gene_panel_matrix.txt",
+          "kind": "meta",
+          "md5": "dd89fc418fa0a69c42c833664dc3fcb0",
+          "bytes": 167,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_genetic_ancestry.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_genetic_ancestry.txt",
+          "kind": "meta",
+          "md5": "523817d50cc30157bd583871821914ea",
+          "bytes": 704,
+          "rows": 11,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_log2_cna.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_log2_cna.txt",
+          "kind": "meta",
+          "md5": "893f18d7336f5c384dc2fb3e6b9fb0ac",
+          "bytes": 332,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_methylation_hm27_hm450_merged.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_methylation_hm27_hm450_merged.txt",
+          "kind": "meta",
+          "md5": "12e5eb45fc5b223eb4742d496c922f88",
+          "bytes": 499,
+          "rows": 10,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_methylation_hm450.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_methylation_hm450.txt",
+          "kind": "meta",
+          "md5": "b535b9435ff5da829120c2dca9fb1d93",
+          "bytes": 535,
+          "rows": 10,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem.txt",
+          "kind": "meta",
+          "md5": "3dfeab666894067832a8d13fdd185f0e",
+          "bytes": 394,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_normal_samples.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_normal_samples.txt",
+          "kind": "meta",
+          "md5": "c2bc129919c7ca0b80fd128bb05a9530",
+          "bytes": 478,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_normal_samples_zscores_ref_normal_samples.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_normal_samples_zscores_ref_normal_samples.txt",
+          "kind": "meta",
+          "md5": "91762d2f96d300f5f8e87037fb35f521",
+          "bytes": 590,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_zscores_ref_all_samples.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_zscores_ref_all_samples.txt",
+          "kind": "meta",
+          "md5": "b8caab004b63f509ef534232da54e78b",
+          "bytes": 487,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_zscores_ref_diploid_samples.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_zscores_ref_diploid_samples.txt",
+          "kind": "meta",
+          "md5": "cae32090f8de4dc77d4729de600395e1",
+          "bytes": 500,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_zscores_ref_normal_samples.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_zscores_ref_normal_samples.txt",
+          "kind": "meta",
+          "md5": "d57c9912177c58d5561e814c0aef9cd0",
+          "bytes": 547,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mutations.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_mutations.txt",
+          "kind": "meta",
+          "md5": "5e6c7a4aef462a1795590b553705592d",
+          "bytes": 324,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_resource_definition.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_resource_definition.txt",
+          "kind": "meta",
+          "md5": "ce9d8a25884b17d512688ca81cb684c1",
+          "bytes": 124,
+          "rows": 3,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_resource_patient.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_resource_patient.txt",
+          "kind": "meta",
+          "md5": "94c509562ad961f06dd4f503622d1821",
+          "bytes": 118,
+          "rows": 3,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_rppa.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_rppa.txt",
+          "kind": "meta",
+          "md5": "54ced00c62257898c50a57c0889f4a7c",
+          "bytes": 315,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_rppa_zscores.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_rppa_zscores.txt",
+          "kind": "meta",
+          "md5": "725a3f6537cacfa98636244a0bfd5caf",
+          "bytes": 347,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_study.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_study.txt",
+          "kind": "meta",
+          "md5": "35f2844dbea74f7422d1c9021992613b",
+          "bytes": 595,
+          "rows": 7,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_sv.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_sv.txt",
+          "kind": "meta",
+          "md5": "80b16d0cae7b54501f30f71947c59482",
+          "bytes": 271,
+          "rows": 7,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_timeline_sample_acquisition.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_timeline_sample_acquisition.txt",
+          "kind": "meta",
+          "md5": "23739752a49829ae8e4b4160c3c8de00",
+          "bytes": 159,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_timeline_status.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_timeline_status.txt",
+          "kind": "meta",
+          "md5": "de29ade46b61646a2ed49b935acfb1e1",
+          "bytes": 147,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_timeline_treatment.txt",
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/meta_timeline_treatment.txt",
+          "kind": "meta",
+          "md5": "f5570feb8a77d3622667d182bb913aa9",
+          "bytes": 150,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        }
+      ],
+      "file_counts": {
+        "mutations": 1,
+        "clinical": 3,
+        "meta": 26
+      }
+    },
+    {
+      "order": 3,
+      "study_id": "lusc_tcga_pan_can_atlas_2018",
+      "local_dir": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018",
+      "url": "https://datahub.assets.cbioportal.org/lusc_tcga_pan_can_atlas_2018.tar.gz",
+      "download_date": "2026-12-17",
+      "archive": {
+        "basename": "lusc_tcga_pan_can_atlas_2018.tar.gz",
+        "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/lusc_tcga_pan_can_atlas_2018.tar.gz",
+        "kind": "archive",
+        "md5": "d132c813db1f68310e762406849c06f7",
+        "bytes": 775666042,
+        "rows": null,
+        "method": "curl -fL --retry 3 --connect-timeout 30",
+        "status": "validated; archive retained",
+        "tar_readable": true,
+        "members_total": 70
+      },
+      "files": [
+        {
+          "basename": "data_clinical_patient.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/data_clinical_patient.txt",
+          "kind": "clinical",
+          "md5": "e2b2f0afcea4b10047ad20dc3f10ed89",
+          "bytes": 144363,
+          "rows": 491,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 38,
+            "columns_preview": [
+              "PATIENT_ID",
+              "SUBTYPE",
+              "CANCER_TYPE_ACRONYM",
+              "OTHER_PATIENT_ID",
+              "AGE",
+              "SEX",
+              "AJCC_PATHOLOGIC_TUMOR_STAGE",
+              "AJCC_STAGING_EDITION",
+              "DAYS_LAST_FOLLOWUP",
+              "DAYS_TO_BIRTH",
+              "DAYS_TO_INITIAL_PATHOLOGIC_DIAGNOSIS",
+              "ETHNICITY"
+            ],
+            "key_columns": [
+              "PATIENT_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_clinical_sample.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/data_clinical_sample.txt",
+          "kind": "clinical",
+          "md5": "90777179f97044e843de42f312f578c8",
+          "bytes": 103338,
+          "rows": 492,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 19,
+            "columns_preview": [
+              "PATIENT_ID",
+              "SAMPLE_ID",
+              "ONCOTREE_CODE",
+              "CANCER_TYPE",
+              "CANCER_TYPE_DETAILED",
+              "TUMOR_TYPE",
+              "GRADE",
+              "TISSUE_PROSPECTIVE_COLLECTION_INDICATOR",
+              "TISSUE_RETROSPECTIVE_COLLECTION_INDICATOR",
+              "TISSUE_SOURCE_SITE_CODE",
+              "TUMOR_TISSUE_SITE",
+              "ANEUPLOIDY_SCORE"
+            ],
+            "key_columns": [
+              "PATIENT_ID",
+              "SAMPLE_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_clinical_supp_hypoxia.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/data_clinical_supp_hypoxia.txt",
+          "kind": "clinical",
+          "md5": "aa93f8b03e89103bf48e5d086e2a00d6",
+          "bytes": 10957,
+          "rows": 489,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 6,
+            "column_count": 4,
+            "columns_preview": [
+              "PATIENT_ID",
+              "BUFFA_HYPOXIA_SCORE",
+              "WINTER_HYPOXIA_SCORE",
+              "RAGNUM_HYPOXIA_SCORE"
+            ],
+            "key_columns": [
+              "PATIENT_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_mutations.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/data_mutations.txt",
+          "kind": "mutations",
+          "md5": "696330665d7807f64847a259cf12b133",
+          "bytes": 192505531,
+          "rows": 185068,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 1,
+            "column_count": 114,
+            "columns_preview": [
+              "Hugo_Symbol",
+              "Entrez_Gene_Id",
+              "Center",
+              "NCBI_Build",
+              "Chromosome",
+              "Start_Position",
+              "End_Position",
+              "Strand",
+              "Consequence",
+              "Variant_Classification",
+              "Variant_Type",
+              "Reference_Allele"
+            ],
+            "key_columns": [
+              "CHROMOSOME",
+              "HUGO_SYMBOL",
+              "REFERENCE_ALLELE",
+              "START_POSITION",
+              "TUMOR_SAMPLE_BARCODE",
+              "TUMOR_SEQ_ALLELE2",
+              "T_ALT_COUNT",
+              "T_REF_COUNT",
+              "VARIANT_TYPE"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "meta_armlevel_cna.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_armlevel_cna.txt",
+          "kind": "meta",
+          "md5": "407d16fe1c4fc708917ff4813c14979a",
+          "bytes": 418,
+          "rows": 9,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_clinical_patient.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_clinical_patient.txt",
+          "kind": "meta",
+          "md5": "68bc5861fef439fc033409174b4c378e",
+          "bytes": 158,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_clinical_sample.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_clinical_sample.txt",
+          "kind": "meta",
+          "md5": "5948b48a94b56bd0723f7413acc62a96",
+          "bytes": 156,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_cna.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_cna.txt",
+          "kind": "meta",
+          "md5": "c34fd9d7b9597bd9f12a9f02a5d89979",
+          "bytes": 445,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_cna_hg19_seg.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_cna_hg19_seg.txt",
+          "kind": "meta",
+          "md5": "d7ccc0ab02b96cddabd23dc2356cffd3",
+          "bytes": 351,
+          "rows": 9,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_gene_panel_matrix.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_gene_panel_matrix.txt",
+          "kind": "meta",
+          "md5": "aa2b26cfc179f46e3500caad23e87ce1",
+          "bytes": 167,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_genetic_ancestry.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_genetic_ancestry.txt",
+          "kind": "meta",
+          "md5": "76533bf74385025454f92083d4bda355",
+          "bytes": 703,
+          "rows": 10,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_log2_cna.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_log2_cna.txt",
+          "kind": "meta",
+          "md5": "81ee2d6844d2304da584a23f31f60947",
+          "bytes": 332,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_methylation_hm27_hm450_merged.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_methylation_hm27_hm450_merged.txt",
+          "kind": "meta",
+          "md5": "459d47ae5c362c7fe67b716833a393c3",
+          "bytes": 499,
+          "rows": 10,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_methylation_hm450.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_methylation_hm450.txt",
+          "kind": "meta",
+          "md5": "746bf4b2f3dd641de4875c5094ee63a6",
+          "bytes": 535,
+          "rows": 10,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem.txt",
+          "kind": "meta",
+          "md5": "2725731349681ef126351d613d1c543e",
+          "bytes": 394,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_normal_samples.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_normal_samples.txt",
+          "kind": "meta",
+          "md5": "57f3c55975bbafbc129f1efd63f55105",
+          "bytes": 478,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_normal_samples_zscores_ref_normal_samples.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_normal_samples_zscores_ref_normal_samples.txt",
+          "kind": "meta",
+          "md5": "f96e87af8992ec760bee648ba7612f74",
+          "bytes": 590,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_zscores_ref_all_samples.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_zscores_ref_all_samples.txt",
+          "kind": "meta",
+          "md5": "f6fa39831d17a8b1d3459e268e86da68",
+          "bytes": 487,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_zscores_ref_diploid_samples.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_zscores_ref_diploid_samples.txt",
+          "kind": "meta",
+          "md5": "3e646f5715497e27a4094ee67b4205ab",
+          "bytes": 500,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mrna_seq_v2_rsem_zscores_ref_normal_samples.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_mrna_seq_v2_rsem_zscores_ref_normal_samples.txt",
+          "kind": "meta",
+          "md5": "35e0f8e674c48f2482def3dfe2518c7c",
+          "bytes": 547,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mutations.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_mutations.txt",
+          "kind": "meta",
+          "md5": "49403aad5635ad36aca93054defc8506",
+          "bytes": 333,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_resource_definition.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_resource_definition.txt",
+          "kind": "meta",
+          "md5": "b2a6d15e501c83f819500d226aa1020c",
+          "bytes": 124,
+          "rows": 3,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_resource_patient.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_resource_patient.txt",
+          "kind": "meta",
+          "md5": "60786f2ac0134c6634b10874916ce8d8",
+          "bytes": 118,
+          "rows": 3,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_rppa.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_rppa.txt",
+          "kind": "meta",
+          "md5": "9656588cf2bbf2e683c310520895910d",
+          "bytes": 315,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_rppa_zscores.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_rppa_zscores.txt",
+          "kind": "meta",
+          "md5": "9415734049ee5c13436250ea46ee0f89",
+          "bytes": 347,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_study.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_study.txt",
+          "kind": "meta",
+          "md5": "19ebcf7f86b83258ae8e417c92bb2721",
+          "bytes": 611,
+          "rows": 7,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_sv.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_sv.txt",
+          "kind": "meta",
+          "md5": "d29b5e9ced20ba5090cbbd3acf0fa7f7",
+          "bytes": 283,
+          "rows": 7,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_timeline_sample_acquisition.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_timeline_sample_acquisition.txt",
+          "kind": "meta",
+          "md5": "d57f8378e42ad1fa967fe456d7ed7f50",
+          "bytes": 159,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_timeline_status.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_timeline_status.txt",
+          "kind": "meta",
+          "md5": "07353bb86ab94d67069bd930857d2876",
+          "bytes": 147,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_timeline_treatment.txt",
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/meta_timeline_treatment.txt",
+          "kind": "meta",
+          "md5": "87bf27368c56307eb5cfceb9925342ca",
+          "bytes": 150,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        }
+      ],
+      "file_counts": {
+        "mutations": 1,
+        "clinical": 3,
+        "meta": 26
+      }
+    },
+    {
+      "order": 4,
+      "study_id": "cfdna_msk_2019",
+      "local_dir": "04.RAWDATA/04.cfdna_msk_2019",
+      "url": "https://datahub.assets.cbioportal.org/cfdna_msk_2019.tar.gz",
+      "download_date": "2026-12-17",
+      "archive": {
+        "basename": "cfdna_msk_2019.tar.gz",
+        "path": "04.RAWDATA/04.cfdna_msk_2019/cfdna_msk_2019.tar.gz",
+        "kind": "archive",
+        "md5": "2a43277d242f2bd49029328d1dc755c6",
+        "bytes": 224550,
+        "rows": null,
+        "method": "curl -fL --retry 3 --connect-timeout 30",
+        "status": "validated; archive retained",
+        "tar_readable": true,
+        "members_total": 15
+      },
+      "files": [
+        {
+          "basename": "data_clinical_patient.txt",
+          "path": "04.RAWDATA/04.cfdna_msk_2019/data_clinical_patient.txt",
+          "kind": "clinical",
+          "md5": "0fe76f300b908c939e93044092967ab8",
+          "bytes": 5727,
+          "rows": 128,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 5,
+            "columns_preview": [
+              "PATIENT_ID",
+              "SITE_OF_TUMOR_TISSUE",
+              "TUMOR_TMB",
+              "CFDNA_TMB",
+              "AGE"
+            ],
+            "key_columns": [
+              "PATIENT_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_clinical_sample.txt",
+          "path": "04.RAWDATA/04.cfdna_msk_2019/data_clinical_sample.txt",
+          "kind": "clinical",
+          "md5": "e260baa769c6579f2d2d48a2989850c3",
+          "bytes": 44696,
+          "rows": 253,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 15,
+            "columns_preview": [
+              "PATIENT_ID",
+              "SAMPLE_ID",
+              "MSI_SCORE",
+              "SAMPLE_CLASS",
+              "SOMATIC_STATUS",
+              "SAMPLE_TYPE",
+              "CTDNA_FRACTION",
+              "ONCOTREE_CODE",
+              "CANCER_TYPE",
+              "CANCER_TYPE_DETAILED",
+              "TUMOR_TYPE",
+              "UNCOLLAPSED_MEAN_COVERAGE"
+            ],
+            "key_columns": [
+              "PATIENT_ID",
+              "SAMPLE_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_mutations.txt",
+          "path": "04.RAWDATA/04.cfdna_msk_2019/data_mutations.txt",
+          "kind": "mutations",
+          "md5": "df698f8303645728459eb06f48655a93",
+          "bytes": 1032379,
+          "rows": 3890,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 1,
+            "column_count": 48,
+            "columns_preview": [
+              "Hugo_Symbol",
+              "Entrez_Gene_Id",
+              "Center",
+              "NCBI_Build",
+              "Chromosome",
+              "Start_Position",
+              "End_Position",
+              "Strand",
+              "Consequence",
+              "Variant_Classification",
+              "Variant_Type",
+              "Reference_Allele"
+            ],
+            "key_columns": [
+              "CHROMOSOME",
+              "HUGO_SYMBOL",
+              "REFERENCE_ALLELE",
+              "START_POSITION",
+              "TUMOR_SAMPLE_BARCODE",
+              "TUMOR_SEQ_ALLELE2",
+              "T_ALT_COUNT",
+              "T_REF_COUNT",
+              "VARIANT_TYPE"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "meta_clinical_patient.txt",
+          "path": "04.RAWDATA/04.cfdna_msk_2019/meta_clinical_patient.txt",
+          "kind": "meta",
+          "md5": "967d599156a3a3e1f738d2f6fa758713",
+          "bytes": 143,
+          "rows": 3,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_clinical_sample.txt",
+          "path": "04.RAWDATA/04.cfdna_msk_2019/meta_clinical_sample.txt",
+          "kind": "meta",
+          "md5": "97e1b6a8cc7145e6db2cde57c1f8b74f",
+          "bytes": 141,
+          "rows": 3,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_gene_panel_matrix.txt",
+          "path": "04.RAWDATA/04.cfdna_msk_2019/meta_gene_panel_matrix.txt",
+          "kind": "meta",
+          "md5": "e9cdf0ee5ec923fcdb6173679872ed43",
+          "bytes": 153,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mutations.txt",
+          "path": "04.RAWDATA/04.cfdna_msk_2019/meta_mutations.txt",
+          "kind": "meta",
+          "md5": "2cb5f743b1b0314277926c1ceba5d4dc",
+          "bytes": 353,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_study.txt",
+          "path": "04.RAWDATA/04.cfdna_msk_2019/meta_study.txt",
+          "kind": "meta",
+          "md5": "8f756e8b2d91440ba1a1bdde620a9de8",
+          "bytes": 304,
+          "rows": 6,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        }
+      ],
+      "file_counts": {
+        "mutations": 1,
+        "clinical": 2,
+        "meta": 5
+      }
+    },
+    {
+      "order": 5,
+      "study_id": "msk_ch_2020",
+      "local_dir": "04.RAWDATA/05.msk_ch_2020",
+      "url": "https://datahub.assets.cbioportal.org/msk_ch_2020.tar.gz",
+      "download_date": "2026-12-17",
+      "archive": {
+        "basename": "msk_ch_2020.tar.gz",
+        "path": "04.RAWDATA/05.msk_ch_2020/msk_ch_2020.tar.gz",
+        "kind": "archive",
+        "md5": "f8d8779b2bb21b02db92c4f70b6ce004",
+        "bytes": 1125467,
+        "rows": null,
+        "method": "curl -fL --retry 3 --connect-timeout 30",
+        "status": "validated; archive retained",
+        "tar_readable": true,
+        "members_total": 12
+      },
+      "files": [
+        {
+          "basename": "data_clinical_patient.txt",
+          "path": "04.RAWDATA/05.msk_ch_2020/data_clinical_patient.txt",
+          "kind": "clinical",
+          "md5": "a7ee1915af11e896b3292fc792af46af",
+          "bytes": 5990443,
+          "rows": 24150,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 45,
+            "columns_preview": [
+              "PATIENT_ID",
+              "SEX",
+              "RACE",
+              "AGE",
+              "SMOKING_STATUS",
+              "TIME_FROM_DX_TO_SEQ",
+              "TREATMENT_STATUS",
+              "CHEMO_TX",
+              "XRT_TX",
+              "CYTOTOXIC_TX",
+              "TERT_CYTOTOXIC_TX",
+              "RADIOTHERAPY_TX"
+            ],
+            "key_columns": [
+              "PATIENT_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_clinical_sample.txt",
+          "path": "04.RAWDATA/05.msk_ch_2020/data_clinical_sample.txt",
+          "kind": "clinical",
+          "md5": "4995c7ac540af39661471db54b8e2191",
+          "bytes": 1912240,
+          "rows": 24150,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 5,
+            "column_count": 6,
+            "columns_preview": [
+              "PATIENT_ID",
+              "SAMPLE_ID",
+              "ONCOTREE_CODE",
+              "CANCER_TYPE",
+              "CANCER_TYPE_DETAILED",
+              "TMB_NONSYNONYMOUS"
+            ],
+            "key_columns": [
+              "PATIENT_ID",
+              "SAMPLE_ID"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "data_mutations.txt",
+          "path": "04.RAWDATA/05.msk_ch_2020/data_mutations.txt",
+          "kind": "mutations",
+          "md5": "88d9ed45811b80eb95de6b9a93db477e",
+          "bytes": 2778436,
+          "rows": 11079,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "header_line": 3,
+            "column_count": 47,
+            "columns_preview": [
+              "Hugo_Symbol",
+              "Entrez_Gene_Id",
+              "Center",
+              "NCBI_Build",
+              "Chromosome",
+              "Start_Position",
+              "End_Position",
+              "Strand",
+              "Consequence",
+              "Variant_Classification",
+              "Variant_Type",
+              "Reference_Allele"
+            ],
+            "key_columns": [
+              "CHROMOSOME",
+              "HUGO_SYMBOL",
+              "REFERENCE_ALLELE",
+              "START_POSITION",
+              "TUMOR_SAMPLE_BARCODE",
+              "TUMOR_SEQ_ALLELE2",
+              "T_ALT_COUNT",
+              "T_REF_COUNT",
+              "VARIANT_TYPE"
+            ],
+            "tab_delimited": true
+          }
+        },
+        {
+          "basename": "meta_clinical_patient.txt",
+          "path": "04.RAWDATA/05.msk_ch_2020/meta_clinical_patient.txt",
+          "kind": "meta",
+          "md5": "55314d84e17118a2cf1580c54fb58817",
+          "bytes": 141,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_clinical_sample.txt",
+          "path": "04.RAWDATA/05.msk_ch_2020/meta_clinical_sample.txt",
+          "kind": "meta",
+          "md5": "a1f87c259226b5386396761da7c8ba85",
+          "bytes": 139,
+          "rows": 4,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_mutations.txt",
+          "path": "04.RAWDATA/05.msk_ch_2020/meta_mutations.txt",
+          "kind": "meta",
+          "md5": "2bec09281fa7daf91b547b321c2073a9",
+          "bytes": 363,
+          "rows": 8,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        },
+        {
+          "basename": "meta_study.txt",
+          "path": "04.RAWDATA/05.msk_ch_2020/meta_study.txt",
+          "kind": "meta",
+          "md5": "2d1a3d16b50e342158d71c94b9c6b68e",
+          "bytes": 370,
+          "rows": 7,
+          "method": "tarfile selective extraction (MAF/clinical/meta *.txt)",
+          "status": "validated",
+          "format": {
+            "key_value": true
+          }
+        }
+      ],
+      "file_counts": {
+        "mutations": 1,
+        "clinical": 2,
+        "meta": 4
+      }
+    }
+  ],
+  "totals": {
+    "studies": 5,
+    "archives": 5,
+    "extracted_files": 83,
+    "archive_bytes": 1732914221,
+    "extracted_bytes": 519132831,
+    "total_bytes": 2252047052,
+    "total_rows": 687507
+  }
+}

@@ -1,0 +1,7 @@
+priors.json extraction summary
+spectrum6_total=480565 C>A=0.370610 sum6=1.000000000000000
+k_avail n=1153 median=245.00 iqr=281.00
+clonal pairs=64696 pooled=0.5524 top16_pooled=0.7531 top16_median=0.8125
+chip_vaf main n=368 low_vaf_share=0.858696 median=0.0024880461
+chip_gene_weights n_snp=9240 top5=[DNMT3A=2330, TET2=495, PPM1D=348, TP53=256, CHEK2=201] tp53=256/237
+cfdna_input n=96/100 missing=4 median=32.75

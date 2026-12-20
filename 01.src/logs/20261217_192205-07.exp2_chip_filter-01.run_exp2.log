@@ -1,0 +1,37 @@
+[exp2] config paths_md5=4594b9f9b03b00a017d561d5a97e8623 pipeline_md5=972b5590a4537c1166b98d1e0caacfca workflow_md5=44e5e1930de3419668e700f597146728 model=M3a K=50 strategies=['S0_none', 'S1a_myeloid_blacklist', 'S1b_aggressive_blacklist', 'S2_wbc_300x', 'S3_wbc_3000x']
+[exp2] begin S0_none blacklist=[] wbc_depth=0
+[exp2] S0_none threshold_recal=2305.380762 cal_fpr=0.01000 test_fpr=0.00500 in_band=False uncal_fpr=0.38980 dtau_nochip=-2300.21
+[exp2]   lod95[myeloid_chip]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[chip_driver_overlap]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[lung_specific]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[all]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2] begin S1a_myeloid_blacklist blacklist=['myeloid_chip'] wbc_depth=0
+[exp2] S1a_myeloid_blacklist threshold_recal=1632.693512 cal_fpr=0.01000 test_fpr=0.01240 in_band=True uncal_fpr=0.22320 dtau_nochip=-1627.75
+[exp2]   lod95[myeloid_chip]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[chip_driver_overlap]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[lung_specific]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[all]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2] begin S1b_aggressive_blacklist blacklist=['myeloid_chip', 'chip_driver_overlap'] wbc_depth=0
+[exp2] S1b_aggressive_blacklist threshold_recal=1449.457417 cal_fpr=0.01000 test_fpr=0.00780 in_band=True uncal_fpr=0.10740 dtau_nochip=-1444.39
+[exp2]   lod95[myeloid_chip]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[chip_driver_overlap]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[lung_specific]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[all]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2] begin S2_wbc_300x blacklist=[] wbc_depth=300
+[exp2] S2_wbc_300x threshold_recal=136.9577089 cal_fpr=0.01000 test_fpr=0.00880 in_band=True uncal_fpr=0.15440 dtau_nochip=-131.824
+[exp2]   lod95[myeloid_chip]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[chip_driver_overlap]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[lung_specific]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2]   lod95[all]=800.0 status=boundary_gt_max ci=[None,None] boot=0/500
+[exp2] begin S3_wbc_3000x blacklist=[] wbc_depth=3000
+[exp2] S3_wbc_3000x threshold_recal=7.872143248 cal_fpr=0.01000 test_fpr=0.00940 in_band=True uncal_fpr=0.02000 dtau_nochip=-2.78388
+[exp2]   lod95[myeloid_chip]=238.16685995356684 status=ok ci=[224.056813442852,252.98849150807868] boot=500/500
+[exp2]   lod95[chip_driver_overlap]=249.11841143536768 status=ok ci=[236.0302382586304,264.42994043665607] boot=500/500
+[exp2]   lod95[lung_specific]=238.39999537810107 status=ok ci=[224.4692366927943,252.31755994674276] boot=500/500
+[exp2]   lod95[all]=241.97337749879156 status=ok ci=[234.54341394965257,250.30361516169887] boot=500/500
+[exp2] artifact exp2_chip_benefit_csv 05.results/07.exp2_chip_filter/exp2_chip_benefit.csv md5=643b006119a852f278a3c7d472637800 bytes=35364
+[exp2] artifact exp2_calibration_fpr_csv 05.results/07.exp2_chip_filter/exp2_calibration_fpr.csv md5=3bcbeedd3d258755b07d2e6ba921d988 bytes=4382
+[exp2] artifact exp2_lod_counts_json 05.results/07.exp2_chip_filter/exp2_lod_counts.json md5=2a48e4912431d7ebee2f9d0e05f48343 bytes=59271
+[exp2] artifact exp2_chip_benefit_png 05.results/07.exp2_chip_filter/exp2_chip_benefit.png md5=9060b8dd865acf641ffba66956293a01 bytes=290791
+[exp2] artifact exp2_chip_benefit_pdf 05.results/07.exp2_chip_filter/exp2_chip_benefit.pdf md5=092e9936abb9486392d538d641c7175c bytes=33680
+[exp2] wrote 40 main rows, 5 calibration rows, elapsed=72.26s

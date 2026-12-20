@@ -1,0 +1,72 @@
+exp1b condition 1/40 K=1 input_ng=10.0 umi=sscs elapsed_s=2.00
+exp1b condition 2/40 K=1 input_ng=10.0 umi=duplex elapsed_s=1.95
+exp1b condition 3/40 K=1 input_ng=20.0 umi=sscs elapsed_s=2.15
+exp1b condition 4/40 K=1 input_ng=20.0 umi=duplex elapsed_s=1.93
+exp1b condition 5/40 K=1 input_ng=30.0 umi=sscs elapsed_s=2.10
+exp1b condition 6/40 K=1 input_ng=30.0 umi=duplex elapsed_s=1.98
+exp1b condition 7/40 K=1 input_ng=50.0 umi=sscs elapsed_s=2.17
+exp1b condition 8/40 K=1 input_ng=50.0 umi=duplex elapsed_s=2.05
+exp1b condition 9/40 K=5 input_ng=10.0 umi=sscs elapsed_s=5.01
+exp1b condition 10/40 K=5 input_ng=10.0 umi=duplex elapsed_s=4.83
+exp1b condition 11/40 K=5 input_ng=20.0 umi=sscs elapsed_s=5.09
+exp1b condition 12/40 K=5 input_ng=20.0 umi=duplex elapsed_s=4.81
+exp1b condition 13/40 K=5 input_ng=30.0 umi=sscs elapsed_s=5.30
+exp1b condition 14/40 K=5 input_ng=30.0 umi=duplex elapsed_s=4.94
+exp1b condition 15/40 K=5 input_ng=50.0 umi=sscs elapsed_s=5.59
+exp1b condition 16/40 K=5 input_ng=50.0 umi=duplex elapsed_s=5.24
+exp1b condition 17/40 K=16 input_ng=10.0 umi=sscs elapsed_s=8.98
+exp1b condition 18/40 K=16 input_ng=10.0 umi=duplex elapsed_s=8.56
+exp1b condition 19/40 K=16 input_ng=20.0 umi=sscs elapsed_s=9.68
+exp1b condition 20/40 K=16 input_ng=20.0 umi=duplex elapsed_s=9.07
+exp1b condition 21/40 K=16 input_ng=30.0 umi=sscs elapsed_s=10.44
+exp1b condition 22/40 K=16 input_ng=30.0 umi=duplex elapsed_s=9.58
+exp1b condition 23/40 K=16 input_ng=50.0 umi=sscs elapsed_s=11.46
+exp1b condition 24/40 K=16 input_ng=50.0 umi=duplex elapsed_s=9.90
+exp1b condition 25/40 K=32 input_ng=10.0 umi=sscs elapsed_s=16.03
+exp1b condition 26/40 K=32 input_ng=10.0 umi=duplex elapsed_s=14.85
+exp1b condition 27/40 K=32 input_ng=20.0 umi=sscs elapsed_s=17.23
+exp1b condition 28/40 K=32 input_ng=20.0 umi=duplex elapsed_s=15.60
+exp1b condition 29/40 K=32 input_ng=30.0 umi=sscs elapsed_s=17.92
+exp1b condition 30/40 K=32 input_ng=30.0 umi=duplex elapsed_s=15.92
+exp1b condition 31/40 K=32 input_ng=50.0 umi=sscs elapsed_s=19.78
+exp1b condition 32/40 K=32 input_ng=50.0 umi=duplex elapsed_s=16.74
+exp1b condition 33/40 K=64 input_ng=10.0 umi=sscs elapsed_s=29.42
+exp1b condition 34/40 K=64 input_ng=10.0 umi=duplex elapsed_s=25.77
+exp1b condition 35/40 K=64 input_ng=20.0 umi=sscs elapsed_s=31.02
+exp1b condition 36/40 K=64 input_ng=20.0 umi=duplex elapsed_s=26.75
+exp1b condition 37/40 K=64 input_ng=30.0 umi=sscs elapsed_s=32.76
+exp1b condition 38/40 K=64 input_ng=30.0 umi=duplex elapsed_s=27.90
+exp1b condition 39/40 K=64 input_ng=50.0 umi=sscs elapsed_s=37.35
+exp1b condition 40/40 K=64 input_ng=50.0 umi=duplex elapsed_s=29.26
+exp1a clean M1a: lod95=800.0 status=boundary_gt_max ci=[None,None] cal_fpr=0.0100 test_fpr=0.0094 fpr_band=in_band converged=True
+exp1a clean M1b: lod95=800.0 status=boundary_gt_max ci=[None,None] cal_fpr=0.0100 test_fpr=0.0114 fpr_band=in_band converged=True
+exp1a clean M2: lod95=612.0847118625059 status=ok ci=[582.9253789115843,638.7399633405445] cal_fpr=0.0100 test_fpr=0.0116 fpr_band=in_band converged=True
+exp1a clean M3a: lod95=534.4600135318957 status=ok ci=[510.6733707610814,555.9979186159246] cal_fpr=0.0100 test_fpr=0.0112 fpr_band=in_band converged=True
+exp1a clean M3b: lod95=534.4600135318957 status=ok ci=[511.9178975501116,558.0710281806262] cal_fpr=0.0100 test_fpr=0.0112 fpr_band=in_band converged=True
+exp1a clean M3c: lod95=607.3293254232439 status=ok ci=[580.4088232193799,637.5596370396677] cal_fpr=0.0100 test_fpr=0.0110 fpr_band=in_band converged=True
+exp1a clean M4a: lod95=547.2354043493945 status=ok ci=[524.3301328569394,573.4945560158544] cal_fpr=0.0100 test_fpr=0.0120 fpr_band=in_band converged=True
+exp1a clean M4b: lod95=586.0062756570917 status=ok ci=[558.5002381432018,611.5499612682186] cal_fpr=0.0098 test_fpr=0.0112 fpr_band=in_band converged=True
+exp1a complex M1a: lod95=800.0 status=boundary_gt_max ci=[None,None] cal_fpr=0.0100 test_fpr=0.0096 fpr_band=in_band converged=False
+exp1a complex M1b: lod95=700.2052510225105 status=ok ci=[679.5035176817186,721.8812429529976] cal_fpr=0.0006 test_fpr=0.0010 fpr_band=out_of_band converged=True
+exp1a complex M2: lod95=800.0 status=boundary_gt_max ci=[None,None] cal_fpr=0.0100 test_fpr=0.0100 fpr_band=in_band converged=False
+exp1a complex M3a: lod95=800.0 status=boundary_gt_max ci=[None,None] cal_fpr=0.0100 test_fpr=0.0098 fpr_band=in_band converged=False
+exp1a complex M3b: lod95=220.07634414155584 status=ok ci=[211.92398950258857,228.23461743471688] cal_fpr=0.0100 test_fpr=0.0086 fpr_band=in_band converged=True
+exp1a complex M3c: lod95=441.02321722083866 status=ok ci=[425.49849526854854,458.41539211903256] cal_fpr=0.0005 test_fpr=0.0008 fpr_band=out_of_band converged=True
+exp1a complex M4a: lod95=148.95817715093838 status=ok ci=[143.46437407317376,155.0884174031258] cal_fpr=0.0100 test_fpr=0.0084 fpr_band=in_band converged=True
+exp1a complex M4b: lod95=134.5781305185243 status=ok ci=[129.9956582273977,140.4991141518868] cal_fpr=0.0100 test_fpr=0.0094 fpr_band=in_band converged=True
+FPR_BAND_VIOLATION regime=complex model=M1b test_fpr=0.001 band=[0.0075, 0.0125]
+FPR_BAND_VIOLATION regime=complex model=M3c test_fpr=0.0008 band=[0.0075, 0.0125]
+exp1b: conditions=40 models=8 rows=320 reduction_applied=False
+timings_seconds: exp1a=42.41 exp1b=509.23 total_production=556.17
+probit_status_counts: exp1a={'boundary_gt_max': 5, 'ok': 11} exp1b={'boundary_gt_max': 162, 'ok': 158}
+feature_cache: exp1a={'clean': {'calls': 26, 'hits': 14, 'misses': 12, 'max_entries': 4, 'entries': 4}, 'complex': {'calls': 26, 'hits': 14, 'misses': 12, 'max_entries': 4, 'entries': 4}} exp1b={'calls': 880, 'hits': 440, 'misses': 440, 'max_entries': 4, 'entries': 4}
+artifact: 05.results/06.exp1_benchmark/exp1_lod95.csv md5=5b38dade787b10b8d84af2fe4a584a62 bytes=9179
+artifact: 05.results/06.exp1_benchmark/exp1b_sensitivity.csv md5=9ab0fbb2a8dfba6f3dc609c3088b3312 bytes=97732
+artifact: 05.results/06.exp1_benchmark/exp1_calibration_fpr.csv md5=468a0d9443ba7995ad181d3395e36afa bytes=112908
+artifact: 05.results/06.exp1_benchmark/exp1_counts.json md5=ce0c7300a88cb76f0fc9a9bc7ec62c43 bytes=252400
+artifact: 05.results/06.exp1_benchmark/exp1_lod95.png md5=f3a9bc34dde2d8c34e70295bc675580e bytes=45976
+artifact: 05.results/06.exp1_benchmark/exp1_lod95.pdf md5=a2e39560110840ec7d5156d1b002ca75 bytes=25152
+artifact: 05.results/06.exp1_benchmark/exp1b_sensitivity.png md5=bbf25493e45b49bb03c8e10c119dd49c bytes=169443
+artifact: 05.results/06.exp1_benchmark/exp1b_sensitivity.pdf md5=e658ceff9b6f5eb40a0e8570bbe9978e bytes=40303
+artifact: 05.results/06.exp1_benchmark/exp1_metadata.json md5=5e728fda61b4a789fa4bc4f397179854 bytes=70582
+row_counts: {'exp1a': 16, 'exp1b': 320, 'exp1_calibration_fpr': 336, 'exp1_counts_exp1a': 16, 'exp1_counts_exp1b': 320}

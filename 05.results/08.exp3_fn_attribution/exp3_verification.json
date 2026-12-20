@@ -1,0 +1,808 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T11:38:33Z",
+  "run_date": "2026-12-17",
+  "stage": "08.exp3_fn_attribution",
+  "verifier": "02.verify_exp3.py",
+  "task_id": "T-EXP3-001",
+  "environment": {
+    "python": "3.11.18",
+    "host": "hku-sbms-spgpu"
+  },
+  "config": {
+    "paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+    "pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+    "priors_md5": "e3f7bd694df2d0b14adb172853525410",
+    "workflow_md5": "44e5e1930de3419668e700f597146728"
+  },
+  "metadata": {
+    "rel_path": "05.results/08.exp3_fn_attribution/exp3_metadata.json",
+    "md5": "aa391dacdc9c9c74ffa6e2cf2ad9f7c1",
+    "bytes": 101880
+  },
+  "metadata_md5": "aa391dacdc9c9c74ffa6e2cf2ad9f7c1",
+  "metadata_bytes": 101880,
+  "md5": "aa391dacdc9c9c74ffa6e2cf2ad9f7c1",
+  "bytes": 101880,
+  "main_table_rows": 450,
+  "verified_artifacts": [
+    {
+      "file": "exp3_metadata.json",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_metadata.json",
+      "md5": "aa391dacdc9c9c74ffa6e2cf2ad9f7c1",
+      "bytes": 101880,
+      "rows": null
+    },
+    {
+      "file": "exp3_fn_attribution.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_fn_attribution.csv",
+      "md5": "598e6238ab0f644f03c54e65ea056470",
+      "bytes": 72148,
+      "rows": 450
+    },
+    {
+      "file": "exp3_tf_star.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_tf_star.csv",
+      "md5": "0cd9b4f72d8c9e1d1a9be3768c5eae39",
+      "bytes": 4068,
+      "rows": 50
+    },
+    {
+      "file": "exp3_input_sensitivity.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_input_sensitivity.csv",
+      "md5": "9363e9a4c024155799551329c78aac13",
+      "bytes": 7126,
+      "rows": 40
+    },
+    {
+      "file": "exp3_theory_validation.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_theory_validation.csv",
+      "md5": "34f43e2df83640bfc5685a434a0aac91",
+      "bytes": 1844,
+      "rows": 10
+    },
+    {
+      "file": "exp3_calibration_fpr.csv",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_calibration_fpr.csv",
+      "md5": "a178cfc3a412998909b626e70d1bbc6b",
+      "bytes": 17540,
+      "rows": 90
+    },
+    {
+      "file": "exp3_fn_phase.png",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_fn_phase.png",
+      "md5": "ce75fad15d74f26d69d3cabf035192b4",
+      "bytes": 326994,
+      "rows": null
+    },
+    {
+      "file": "exp3_fn_phase.pdf",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_fn_phase.pdf",
+      "md5": "4e3ccca5b3571afa3219084308011fc1",
+      "bytes": 34072,
+      "rows": null
+    },
+    {
+      "file": "exp3_tf_star.png",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_tf_star.png",
+      "md5": "cbc170041e9461f04e7a56e4f144206e",
+      "bytes": 286492,
+      "rows": null
+    },
+    {
+      "file": "exp3_tf_star.pdf",
+      "rel_path": "05.results/08.exp3_fn_attribution/exp3_tf_star.pdf",
+      "md5": "ed745da110916990e0f4ad92dbb44f77",
+      "bytes": 27814,
+      "rows": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "metadata_and_config",
+      "passed": true,
+      "metrics": {
+        "n_errors": 0,
+        "errors": [],
+        "config_md5_matches": {
+          "paths_md5": true,
+          "pipeline_md5": true,
+          "priors_md5": true,
+          "workflow_md5": true
+        },
+        "spec_mismatches": [],
+        "seed_counts": {
+          "calibration": 90,
+          "test": 90,
+          "positive_main": 90,
+          "positive_input_sensitivity": 8,
+          "theory_validation": 2,
+          "n_total": 280
+        },
+        "seed_errors_count": 0,
+        "artifact_errors_count": 0,
+        "upstream_errors_count": 0,
+        "missing_top_keys": []
+      }
+    },
+    {
+      "name": "main_table_schema_and_identities",
+      "passed": true,
+      "metrics": {
+        "n_rows": 450,
+        "expected_rows": 450,
+        "max_identity_error": 2.220446049250313e-16,
+        "n_share_undefined_rows": 46,
+        "n_theory_abs_diff_gt_tolerance_rows": 110,
+        "max_abs_theory_minus_empirical": 0.022254315123490964,
+        "summary_ok": true,
+        "n_errors": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "tf_star_table_and_flags",
+      "passed": true,
+      "metrics": {
+        "n_rows": 50,
+        "expected_rows": 50,
+        "n_groups_recomputed": 50,
+        "status_counts": {
+          "ok": 38,
+          "crossing_out_of_range": 12,
+          "insufficient_points": 0
+        },
+        "main_flags_checked": 450,
+        "summary_ok": true,
+        "n_errors": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "input_sensitivity_coverage",
+      "passed": true,
+      "metrics": {
+        "n_rows": 40,
+        "expected_rows": 40,
+        "coverage_ok": true,
+        "max_identity_error": 2.220446049250313e-16,
+        "summary_ok": true,
+        "n_errors": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "theory_validation_10k",
+      "passed": true,
+      "metrics": {
+        "n_rows": 10,
+        "expected_rows": 10,
+        "n_failed_rows": 0,
+        "failed_rows": [],
+        "primary_metrics": {
+          "sscs": {
+            "n_pos": 10000,
+            "n_physical_zero": 729,
+            "empirical_zero_prob": 0.0729,
+            "theoretical_zero_prob": 0.07606150069056578,
+            "theoretical_zero_prob_pre_filter": 0.07606150069056578,
+            "abs_theory_minus_empirical": 0.003161500690565769,
+            "passed": true,
+            "seed": 211004
+          },
+          "duplex": {
+            "n_pos": 10000,
+            "n_physical_zero": 1035,
+            "empirical_zero_prob": 0.1035,
+            "theoretical_zero_prob": 0.1049576448272067,
+            "theoretical_zero_prob_pre_filter": 0.1049576448272067,
+            "abs_theory_minus_empirical": 0.0014576448272067,
+            "passed": true,
+            "seed": 211005
+          }
+        },
+        "summary_ok": true,
+        "n_errors": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "calibration_fpr_protocol_and_audit",
+      "passed": true,
+      "metrics": {
+        "n_rows": 90,
+        "expected_rows": 90,
+        "coverage_ok": true,
+        "n_test_in_band": 53,
+        "n_out_of_band": 37,
+        "all_test_fpr_in_band": false,
+        "protocol_checks": {
+          "calibration_leq_target_all": true,
+          "predict_equals_score_gt_threshold_all": true,
+          "threshold_recomputed_from_cal_scores_all": true,
+          "test_scores_used_for_threshold_none": true,
+          "threshold_source_calibration_null_only_all": true
+        },
+        "violations": [
+          {
+            "scope": "main",
+            "K": 1,
+            "input_ng": 30.0,
+            "umi_mode": "sscs",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210605,
+            "test_seed": 210705
+          },
+          {
+            "scope": "main",
+            "K": 1,
+            "input_ng": 30.0,
+            "umi_mode": "sscs",
+            "model": "M3b",
+            "test_fpr": 0.0074,
+            "test_fp": 37,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210606,
+            "test_seed": 210706
+          },
+          {
+            "scope": "main",
+            "K": 1,
+            "input_ng": 30.0,
+            "umi_mode": "sscs",
+            "model": "M3c",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210607,
+            "test_seed": 210707
+          },
+          {
+            "scope": "main",
+            "K": 1,
+            "input_ng": 30.0,
+            "umi_mode": "sscs",
+            "model": "M4b",
+            "test_fpr": 0.0036,
+            "test_fp": 18,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210608,
+            "test_seed": 210708
+          },
+          {
+            "scope": "main",
+            "K": 1,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M3a",
+            "test_fpr": 0.0062,
+            "test_fp": 31,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210609,
+            "test_seed": 210709
+          },
+          {
+            "scope": "main",
+            "K": 1,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210610,
+            "test_seed": 210710
+          },
+          {
+            "scope": "main",
+            "K": 1,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M3b",
+            "test_fpr": 0.004,
+            "test_fp": 20,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210611,
+            "test_seed": 210711
+          },
+          {
+            "scope": "main",
+            "K": 1,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M3c",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210612,
+            "test_seed": 210712
+          },
+          {
+            "scope": "main",
+            "K": 1,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M4b",
+            "test_fpr": 0.0062,
+            "test_fp": 31,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210613,
+            "test_seed": 210713
+          },
+          {
+            "scope": "main",
+            "K": 5,
+            "input_ng": 30.0,
+            "umi_mode": "sscs",
+            "model": "M3a",
+            "test_fpr": 0.0128,
+            "test_fp": 64,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210614,
+            "test_seed": 210714
+          },
+          {
+            "scope": "main",
+            "K": 5,
+            "input_ng": 30.0,
+            "umi_mode": "sscs",
+            "model": "M1b",
+            "test_fpr": 0.003,
+            "test_fp": 15,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210615,
+            "test_seed": 210715
+          },
+          {
+            "scope": "main",
+            "K": 5,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210620,
+            "test_seed": 210720
+          },
+          {
+            "scope": "main",
+            "K": 5,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M3c",
+            "test_fpr": 0.0002,
+            "test_fp": 1,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210622,
+            "test_seed": 210722
+          },
+          {
+            "scope": "main",
+            "K": 5,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M4b",
+            "test_fpr": 0.0054,
+            "test_fp": 27,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210623,
+            "test_seed": 210723
+          },
+          {
+            "scope": "main",
+            "K": 16,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M3a",
+            "test_fpr": 0.0074,
+            "test_fp": 37,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210629,
+            "test_seed": 210729
+          },
+          {
+            "scope": "main",
+            "K": 16,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210630,
+            "test_seed": 210730
+          },
+          {
+            "scope": "main",
+            "K": 16,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M3c",
+            "test_fpr": 0.0034,
+            "test_fp": 17,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210632,
+            "test_seed": 210732
+          },
+          {
+            "scope": "main",
+            "K": 16,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M4b",
+            "test_fpr": 0.0128,
+            "test_fp": 64,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210633,
+            "test_seed": 210733
+          },
+          {
+            "scope": "main",
+            "K": 32,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210640,
+            "test_seed": 210740
+          },
+          {
+            "scope": "main",
+            "K": 32,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M3b",
+            "test_fpr": 0.0068,
+            "test_fp": 34,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210641,
+            "test_seed": 210741
+          },
+          {
+            "scope": "main",
+            "K": 32,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M4b",
+            "test_fpr": 0.0054,
+            "test_fp": 27,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210643,
+            "test_seed": 210743
+          },
+          {
+            "scope": "main",
+            "K": 64,
+            "input_ng": 30.0,
+            "umi_mode": "sscs",
+            "model": "M4b",
+            "test_fpr": 0.0142,
+            "test_fp": 71,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210648,
+            "test_seed": 210748
+          },
+          {
+            "scope": "main",
+            "K": 64,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210650,
+            "test_seed": 210750
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 10.0,
+            "umi_mode": "sscs",
+            "model": "M3a",
+            "test_fpr": 0.0132,
+            "test_fp": 66,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210654,
+            "test_seed": 210754
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 10.0,
+            "umi_mode": "sscs",
+            "model": "M1b",
+            "test_fpr": 0.0008,
+            "test_fp": 4,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210655,
+            "test_seed": 210755
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 10.0,
+            "umi_mode": "sscs",
+            "model": "M3b",
+            "test_fpr": 0.007,
+            "test_fp": 35,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210656,
+            "test_seed": 210756
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 10.0,
+            "umi_mode": "duplex",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210660,
+            "test_seed": 210760
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 10.0,
+            "umi_mode": "duplex",
+            "model": "M3c",
+            "test_fpr": 0.0002,
+            "test_fp": 1,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210662,
+            "test_seed": 210762
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 20.0,
+            "umi_mode": "duplex",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210670,
+            "test_seed": 210770
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 20.0,
+            "umi_mode": "duplex",
+            "model": "M3c",
+            "test_fpr": 0.0026,
+            "test_fp": 13,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210672,
+            "test_seed": 210772
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 20.0,
+            "umi_mode": "duplex",
+            "model": "M4b",
+            "test_fpr": 0.013,
+            "test_fp": 65,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210673,
+            "test_seed": 210773
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 30.0,
+            "umi_mode": "sscs",
+            "model": "M4b",
+            "test_fpr": 0.0068,
+            "test_fp": 34,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210678,
+            "test_seed": 210778
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210680,
+            "test_seed": 210780
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 30.0,
+            "umi_mode": "duplex",
+            "model": "M3c",
+            "test_fpr": 0.0036,
+            "test_fp": 18,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210682,
+            "test_seed": 210782
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 50.0,
+            "umi_mode": "sscs",
+            "model": "M3a",
+            "test_fpr": 0.013,
+            "test_fp": 65,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210684,
+            "test_seed": 210784
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 50.0,
+            "umi_mode": "duplex",
+            "model": "M3a",
+            "test_fpr": 0.0074,
+            "test_fp": 37,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210689,
+            "test_seed": 210789
+          },
+          {
+            "scope": "input_sensitivity",
+            "K": 16,
+            "input_ng": 50.0,
+            "umi_mode": "duplex",
+            "model": "M1b",
+            "test_fpr": 0.0,
+            "test_fp": 0,
+            "validation_band_low": 0.0075,
+            "validation_band_high": 0.0125,
+            "cal_seed": 210690,
+            "test_seed": 210790
+          }
+        ],
+        "n_errors": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "plots_and_artifacts",
+      "passed": true,
+      "metrics": {
+        "plots_checked": [
+          "exp3_fn_phase.png",
+          "exp3_fn_phase.pdf",
+          "exp3_tf_star.png",
+          "exp3_tf_star.pdf"
+        ],
+        "csv_files_checked": [
+          "exp3_fn_attribution.csv",
+          "exp3_tf_star.csv",
+          "exp3_input_sensitivity.csv",
+          "exp3_theory_validation.csv",
+          "exp3_calibration_fpr.csv"
+        ],
+        "n_errors": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "independent_resimulation_and_codes",
+      "passed": true,
+      "metrics": {
+        "exact_main": {
+          "tf_ppm": 100.0,
+          "K": 16,
+          "umi_mode": "sscs",
+          "seed": 210858,
+          "n_models_compared": 5,
+          "max_abs_float_diff": 0.0,
+          "strict_rule_m3a_equal": true,
+          "errors": []
+        },
+        "fresh_smoke": {
+          "seeds": {
+            "calibration": 212605,
+            "test": 212606,
+            "positive": 212607
+          },
+          "threshold": 5.3488778186907915,
+          "threshold_from_scores_diff": 0.0,
+          "cal_fp": 5,
+          "cal_fpr": 0.01,
+          "predict_equals_score_gt_threshold": true,
+          "identities_ok": true,
+          "truth_vs_recomputed_max_abs_diff": 0.0,
+          "theory_empirical": 0.25,
+          "theory_expected": 0.2765955164232356,
+          "errors": []
+        },
+        "theory_resimulation": {
+          "umi_mode": "sscs",
+          "seed": 211004,
+          "check_empirical": 0.0729,
+          "check_theoretical": 0.07606150069056578,
+          "check_pre": 0.07606150069056578,
+          "check_abs_diff": 0.003161500690565769,
+          "checks": {
+            "empirical_equal": true,
+            "theoretical_equal": true,
+            "pre_equal": true,
+            "check_passed_equal": true,
+            "passed_equal": true,
+            "n_pos_equal": true,
+            "abs_diff": 0.003161500690565769
+          },
+          "errors": []
+        },
+        "n_errors": 0,
+        "errors": []
+      }
+    }
+  ],
+  "summary": {
+    "n_checks": 8,
+    "n_passed": 8,
+    "n_failed": 0,
+    "check_names": [
+      "metadata_and_config",
+      "main_table_schema_and_identities",
+      "tf_star_table_and_flags",
+      "input_sensitivity_coverage",
+      "theory_validation_10k",
+      "calibration_fpr_protocol_and_audit",
+      "plots_and_artifacts",
+      "independent_resimulation_and_codes"
+    ]
+  },
+  "all_passed": true,
+  "notes": [
+    "Verification logic is independent of production generation helpers.",
+    "Test FPR sampling out-of-band records are listed verbatim; thresholds are calibration-only."
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0",
+  "validated_at": "2026-12-17T09:05:21Z",
+  "validation_file": "05.results/02.simulator/simulator_validation.json",
+  "validation_md5": "f118e7da98deeff22cceef25b7d8427d",
+  "validation_bytes": 39427,
+  "validation_generated_at": "2026-12-17T09:05:11Z",
+  "validation_seed": 202604,
+  "validator_environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6"
+  },
+  "checks": [
+    {
+      "name": "schema_and_config",
+      "passed": true,
+      "metrics": {
+        "missing_top_keys": [],
+        "checks_structure_ok": true,
+        "environment": {
+          "python": "3.11.18",
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "yaml": "6.0.5"
+        },
+        "environment_ok": true,
+        "config_md5_matches": {
+          "paths_md5": true,
+          "pipeline_md5": true,
+          "priors_md5": true
+        },
+        "seed_ok": true,
+        "dates_ok": true,
+        "summary_ok": true,
+        "all_passed_consistent": true,
+        "validation_spec_ok": true,
+        "n_checks": 13,
+        "passed": true
+      }
+    },
+    {
+      "name": "required_checks_passed",
+      "passed": true,
+      "metrics": {
+        "required_check_names": [
+          "clean_physical_zero_analytical",
+          "complex_wbc_physical_zero_analytical",
+          "identity_clean_k16",
+          "integrity_clean_k16",
+          "identity_complex_k16",
+          "integrity_complex_k16",
+          "identity_fixed_panel_k50",
+          "integrity_fixed_panel_k50",
+          "seed_reproducibility",
+          "wbc_mechanistic_behavior",
+          "tracking_modes_and_scenarios",
+          "input_and_parameter_validation",
+          "performance_benchmark"
+        ],
+        "missing_checks": [],
+        "failed_checks": [],
+        "extra_failed_checks": [],
+        "n_checks_present": 13,
+        "all_passed": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "physical_zero_analytical",
+      "passed": true,
+      "metrics": {
+        "clean": {
+          "empirical": 0.0804,
+          "theoretical_mean": 0.07626924402529255,
+          "abs_diff_reported": 0.0041307559747074535,
+          "abs_diff_recomputed": 0.0041307559747074535,
+          "threshold": 0.008,
+          "n": 10000,
+          "seed": 202604,
+          "ok": true
+        },
+        "complex": {
+          "empirical_kept": 0.081,
+          "theoretical_kept_mean": 0.0767977263587234,
+          "abs_diff_kept_reported": 0.004202273641276608,
+          "abs_diff_kept_recomputed": 0.004202273641276608,
+          "abs_diff_pre_reported": 0.004158523759152655,
+          "abs_diff_pre_recomputed": 0.004158523759152655,
+          "wbc_depth": 300,
+          "wbc_min_support": 2,
+          "n_wbc_filtered_loci": 418,
+          "chip_sample_prevalence_empirical": 0.0847,
+          "f_chip_min_observed": 0.000500611024442295,
+          "f_chip_max_observed": 0.04977825008788554,
+          "n": 10000,
+          "seed": 202605,
+          "ok": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "identity_and_integrity",
+      "passed": true,
+      "metrics": {
+        "labels": {
+          "clean_k16": {
+            "identity_passed": true,
+            "missing_identity_items": [],
+            "bad_identity_items": [],
+            "identity_item_count": 11,
+            "identity_all_max_abs_err_zero": true,
+            "integrity_passed": true,
+            "integrity_checks_ok": true,
+            "obs_keys": [
+              "D",
+              "c",
+              "e_hat",
+              "keep",
+              "n"
+            ],
+            "numeric_elements_checked": 2780000,
+            "arrays_checked": 28,
+            "passed": true
+          },
+          "complex_k16": {
+            "identity_passed": true,
+            "missing_identity_items": [],
+            "bad_identity_items": [],
+            "identity_item_count": 11,
+            "identity_all_max_abs_err_zero": true,
+            "integrity_passed": true,
+            "integrity_checks_ok": true,
+            "obs_keys": [
+              "D",
+              "c",
+              "e_hat",
+              "keep",
+              "n"
+            ],
+            "numeric_elements_checked": 2780000,
+            "arrays_checked": 28,
+            "passed": true
+          },
+          "fixed_panel_k50": {
+            "identity_passed": true,
+            "missing_identity_items": [],
+            "bad_identity_items": [],
+            "identity_item_count": 11,
+            "identity_all_max_abs_err_zero": true,
+            "integrity_passed": true,
+            "integrity_checks_ok": true,
+            "obs_keys": [
+              "D",
+              "c",
+              "e_hat",
+              "keep",
+              "n"
+            ],
+            "numeric_elements_checked": 8560000,
+            "arrays_checked": 28,
+            "passed": true
+          }
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "seed_reproducibility",
+      "passed": true,
+      "metrics": {
+        "n_arrays_compared": 28,
+        "all_arrays_byte_equal": true,
+        "hashes_match": true,
+        "different_seed_differs_obs_D": true,
+        "different_seed_differs_truth_M_tumor": true,
+        "seed": 202614,
+        "alternate_seed": 202615,
+        "n_samples": 2000,
+        "K": 16,
+        "passed": true
+      }
+    },
+    {
+      "name": "wbc_filter_config_and_behavior",
+      "passed": true,
+      "metrics": {
+        "config_min_support_by_depth": {
+          "300": 2,
+          "3000": 3
+        },
+        "config_mechanistic_depths": [
+          0,
+          300,
+          3000
+        ],
+        "config_behavior_ok": true,
+        "depth300_high_vaf_filtered_fraction": 1.0,
+        "depth300_low_vaf_kept_fraction": 1.0,
+        "depth0_keep_all_true": true,
+        "threshold3_vs_2_ok": true,
+        "depth3000_eq2_kept": 278,
+        "depth3000_eq2_total": 278,
+        "depth3000_ge3_filtered": 342,
+        "depth300_eq2_filtered": 17,
+        "parametric_escape_fraction": 0.288,
+        "parametric_beta_escape": 0.3,
+        "parametric_ok": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "tracking_modes_and_fixed_panel",
+      "passed": true,
+      "metrics": {
+        "fixed_panel_group_sizes": {
+          "myeloid_chip": 15,
+          "chip_driver_overlap": 15,
+          "lung_specific": 20
+        },
+        "fixed_panel_K": 50,
+        "panel_metadata_ok": true,
+        "fixed_panel_ok": true,
+        "fixed_panel_empirical_prevalence": 0.4486,
+        "fixed_panel_max_clones_observed": 2,
+        "fixed_panel_wbc_filtered_loci": 3991,
+        "clean_ok": true,
+        "complex_ok": true,
+        "complex_empirical_prevalence": 0.0847,
+        "residual_ok": true,
+        "residual_empirical_prevalence": 0.0032,
+        "passed": true
+      }
+    },
+    {
+      "name": "input_parameter_validation",
+      "passed": true,
+      "metrics": {
+        "n_invalid_cases": 28,
+        "all_invalid_raised": true,
+        "feature_cases": {
+          "wbc_override_accepted": true,
+          "explicit_channel_indices_applied": true,
+          "c_override_applied": true,
+          "depth_gamma_shape_applied": true,
+          "tf_and_input_ng_vectors": true,
+          "duplex_and_mild_kappa": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "performance_benchmark",
+      "passed": true,
+      "metrics": {
+        "clean_10k_k16_elapsed_s": 0.11329898051917553,
+        "budget_s": 600.0,
+        "total_result_bytes": 22590000,
+        "peak_rss_kb": 162588,
+        "shapes_ok": true,
+        "bytes_ok": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "independent_smoke",
+      "passed": true,
+      "metrics": {
+        "core_smoke": {
+          "n_samples": 200,
+          "K": 8,
+          "seed": 211605,
+          "tf": 0.0001,
+          "umi_mode": "sscs",
+          "tracking_mode": "tumor_informed",
+          "regime": "clean",
+          "contract": {
+            "obs_keys": [
+              "D",
+              "c",
+              "e_hat",
+              "keep",
+              "n"
+            ],
+            "truth_keys_count": 23,
+            "missing_truth_fields": [],
+            "obs_truth_overlap": [],
+            "conditions": {
+              "obs_keys_exact": true,
+              "truth_required_fields_present": true,
+              "obs_truth_separation": true,
+              "shapes_ok": true,
+              "dtypes_ok": true,
+              "no_nonfinite": true,
+              "no_negative": true
+            },
+            "nonfinite_count": 0,
+            "negative_count": 0,
+            "identities": {
+              "n_max_abs_err": 0,
+              "D_max_abs_err": 0,
+              "N_pool_max_abs_err": 0,
+              "physical_zero_definition_ok": true,
+              "chip_present_definition_ok": true,
+              "theoretical_zero_prob_max_abs_err": 0.0,
+              "passed": true
+            },
+            "passed": true
+          },
+          "n_arrays_compared": 28,
+          "same_seed_all_arrays_equal": true,
+          "same_seed_n_hash_equal": 28,
+          "obs_D_sha256_run1": "43f9f137508de7a4c6bdb2d704deebaee64a94bfc0ac5ec0f3c9c997c0b22cec",
+          "obs_D_sha256_run2": "43f9f137508de7a4c6bdb2d704deebaee64a94bfc0ac5ec0f3c9c997c0b22cec",
+          "truth_M_tumor_sha256_run1": "0732fd5acf9bf79b7e594a4df2685b8ce0c2f10d1564898bdaf2a1a119fa3b3e",
+          "different_seed_differs": true,
+          "passed": true
+        },
+        "weighted_fixed_panel_smoke": {
+          "n_samples": 200,
+          "K": 8,
+          "seed": 211606,
+          "chip_locus_forced_index0": true,
+          "locus_weights_meta_ok": true,
+          "wbc_keep_rule_holds": true,
+          "e_hat_constant_rows": true,
+          "contract": {
+            "obs_keys": [
+              "D",
+              "c",
+              "e_hat",
+              "keep",
+              "n"
+            ],
+            "truth_keys_count": 23,
+            "missing_truth_fields": [],
+            "obs_truth_overlap": [],
+            "conditions": {
+              "obs_keys_exact": true,
+              "truth_required_fields_present": true,
+              "obs_truth_separation": true,
+              "shapes_ok": true,
+              "dtypes_ok": true,
+              "no_nonfinite": true,
+              "no_negative": true
+            },
+            "nonfinite_count": 0,
+            "negative_count": 0,
+            "identities": {
+              "n_max_abs_err": 0,
+              "D_max_abs_err": 0,
+              "N_pool_max_abs_err": 0,
+              "physical_zero_definition_ok": true,
+              "chip_present_definition_ok": true,
+              "theoretical_zero_prob_max_abs_err": 0.0,
+              "passed": true
+            },
+            "passed": true
+          },
+          "passed": true
+        },
+        "invalid_input_smoke": {
+          "cases": {
+            "n_samples_zero": true,
+            "unsupported_wbc_depth": true,
+            "tf_ge_one": true
+          },
+          "seed": 211607,
+          "passed": true
+        },
+        "passed": true
+      }
+    }
+  ],
+  "summary": {
+    "n_checks": 10,
+    "n_passed": 10,
+    "n_failed": 0,
+    "check_names": [
+      "schema_and_config",
+      "required_checks_passed",
+      "physical_zero_analytical",
+      "identity_and_integrity",
+      "seed_reproducibility",
+      "wbc_filter_config_and_behavior",
+      "tracking_modes_and_fixed_panel",
+      "input_parameter_validation",
+      "performance_benchmark",
+      "independent_smoke"
+    ]
+  },
+  "all_passed": true
+}

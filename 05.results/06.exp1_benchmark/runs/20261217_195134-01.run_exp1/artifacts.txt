@@ -1,0 +1,9 @@
+05.results/06.exp1_benchmark/exp1_lod95.csv
+05.results/06.exp1_benchmark/exp1b_sensitivity.csv
+05.results/06.exp1_benchmark/exp1_calibration_fpr.csv
+05.results/06.exp1_benchmark/exp1_counts.json
+05.results/06.exp1_benchmark/exp1_lod95.png
+05.results/06.exp1_benchmark/exp1_lod95.pdf
+05.results/06.exp1_benchmark/exp1b_sensitivity.png
+05.results/06.exp1_benchmark/exp1b_sensitivity.pdf
+05.results/06.exp1_benchmark/exp1_metadata.json

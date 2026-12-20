@@ -1,0 +1,31 @@
+ERROR: evaluation validation failed checks: environment_config_and_seed_protocol, fn_attribution_mock_and_identities
+M1a: threshold=1.58524636268 cal_fpr=0.010000 (100/10000) test_fpr=0.010600 (53/5000) in_band=True elapsed_s=0.0212
+M1b: threshold=0.527101727465 cal_fpr=0.009800 (98/10000) test_fpr=0.009800 (49/5000) in_band=True elapsed_s=0.0162
+M2: threshold=4.42526345636 cal_fpr=0.010000 (100/10000) test_fpr=0.012200 (61/5000) in_band=True elapsed_s=0.0169
+M3a: threshold=4.81287795691 cal_fpr=0.010000 (100/10000) test_fpr=0.011000 (55/5000) in_band=True elapsed_s=1.0922
+M3b: threshold=4.81291300669 cal_fpr=0.010000 (100/10000) test_fpr=0.011000 (55/5000) in_band=True elapsed_s=1.7985
+M3c: threshold=3.05481678743 cal_fpr=0.010000 (100/10000) test_fpr=0.010200 (51/5000) in_band=True elapsed_s=1.3697
+M4a: threshold=0.856646230383 cal_fpr=0.010000 (100/10000) test_fpr=0.012200 (61/5000) in_band=True elapsed_s=3.1291
+M4b: threshold=0.875570297241 cal_fpr=0.009300 (93/10000) test_fpr=0.011000 (55/5000) in_band=True elapsed_s=3.3698
+[FAIL] environment_config_and_seed_protocol
+[PASS] probit_numeric_reference_and_bootstrap
+[PASS] probit_boundaries_and_invalid_inputs
+[PASS] eight_models_calibration_and_test_fpr
+[FAIL] fn_attribution_mock_and_identities
+[PASS] fn_attribution_simulated_and_theoretical_zero
+[PASS] tf_star_scenarios
+[PASS] interface_isolation_invalid_inputs_and_performance
+[PASS] api_exports_finite_outputs_and_no_large_matrices
+M1a: threshold=1.58524636268 cal_fpr=0.010000 test_fpr=0.010600 in_band=True elapsed_s=0.0212
+M1b: threshold=0.527101727465 cal_fpr=0.009800 test_fpr=0.009800 in_band=True elapsed_s=0.0162
+M2: threshold=4.42526345636 cal_fpr=0.010000 test_fpr=0.012200 in_band=True elapsed_s=0.0169
+M3a: threshold=4.81287795691 cal_fpr=0.010000 test_fpr=0.011000 in_band=True elapsed_s=1.0922
+M3b: threshold=4.81291300669 cal_fpr=0.010000 test_fpr=0.011000 in_band=True elapsed_s=1.7985
+M3c: threshold=3.05481678743 cal_fpr=0.010000 test_fpr=0.010200 in_band=True elapsed_s=1.3697
+M4a: threshold=0.856646230383 cal_fpr=0.010000 test_fpr=0.012200 in_band=True elapsed_s=3.1291
+M4b: threshold=0.875570297241 cal_fpr=0.009300 test_fpr=0.011000 in_band=True elapsed_s=3.3698
+probit: lod95_ppm=98.99554707675131 ci=[92.88447902152218,106.20585125567273] beta0_diff=3.47e-11 beta1_diff=2.89e-11 theory_rel_err=0.01 bootstrap=500/500 elapsed_s=0.0107
+fn_clean: n_pos=2000 fn_phys=158 fn_algo=1230 fnr_total=0.694 theory=0.07663959970757439 empirical=0.079
+fn_complex: n_pos=2000 fn_phys=155 fn_algo=314 kept_removed=88 pre_theory=0.07662014031294831 kept_theory=0.077228298138367 empirical=0.0775
+summary: n_checks=9 n_passed=7 n_failed=2 all_passed=False
+artifact: 05.results/05.evaluation/evaluation_validation.json md5=fb83ca3c0f6fb12d3099e2785f7c4927 bytes=54778

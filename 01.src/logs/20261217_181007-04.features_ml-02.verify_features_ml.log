@@ -1,0 +1,9 @@
+[PASS] validation_schema_and_config
+[PASS] seed_and_training_record_consistency
+[PASS] model_loading_and_reload_consistency
+[PASS] independent_features_permutation_and_isolation
+[PASS] independent_threshold_rule_and_small_recalibration
+smoke_permutation_max_abs_diff={'b8': 0.0, 'a12': 0.0, 'M4a': 0.0, 'M4b': 0.0} smoke_isolation=0.0
+reload_models={'M4a': {'reload_diff': 0.0, 'manual_diff': 0.0}, 'M4b': {'reload_diff': 0.0, 'manual_diff': 0.0}} validation_md5=3e24d129f63733c16b1477dc4a11dac6 validation_bytes=42960
+summary: n_checks=5 n_passed=5 n_failed=0 all_passed=True
+artifact: 05.results/04.features_ml/features_ml_verification.json md5=907362bc9ee5b29951091771342c89a8 bytes=12809

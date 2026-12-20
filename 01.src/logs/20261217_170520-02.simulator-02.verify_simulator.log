@@ -1,0 +1,15 @@
+[PASS] schema_and_config
+[PASS] required_checks_passed
+[PASS] physical_zero_analytical
+[PASS] identity_and_integrity
+[PASS] seed_reproducibility
+[PASS] wbc_filter_config_and_behavior
+[PASS] tracking_modes_and_fixed_panel
+[PASS] input_parameter_validation
+[PASS] performance_benchmark
+[PASS] independent_smoke
+verification: n_checks=10 n_passed=10 n_failed=0 all_passed=True
+validation_md5=f118e7da98deeff22cceef25b7d8427d validation_bytes=39427
+smoke core: same_seed_equal=True different_seed_differs=True identity_n_err=0 identity_D_err=0 isolation=True
+smoke fixed weighted locus0 forced=True keep_rule=True passed=True
+artifact: 05.results/02.simulator/simulator_verification.json md5=f2e5189d988fb9324dfdd5214bcd20df bytes=11603

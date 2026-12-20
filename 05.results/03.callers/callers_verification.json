@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.0",
+  "validated_at": "2026-12-17T09:35:22Z",
+  "validation_file": "05.results/03.callers/callers_validation.json",
+  "validation_md5": "2ef8ba823862c58c4396bd1824f88bfc",
+  "validation_bytes": 19749,
+  "validation_generated_at": "2026-12-17T09:35:16Z",
+  "validation_seed": 202604,
+  "validator_environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "checks": [
+    {
+      "name": "validation_schema_and_config",
+      "passed": true,
+      "metrics": {
+        "schema_version": "1.0",
+        "missing_top_keys": [],
+        "recorded_paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+        "current_paths_md5": "4594b9f9b03b00a017d561d5a97e8623",
+        "recorded_pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+        "current_pipeline_md5": "972b5590a4537c1166b98d1e0caacfca",
+        "recorded_priors_md5": "e3f7bd694df2d0b14adb172853525410",
+        "current_priors_md5": "e3f7bd694df2d0b14adb172853525410",
+        "config_md5_match": true,
+        "validation_spec_matches_config": true,
+        "summary_matches_checks": true,
+        "nonfinite_count": 0,
+        "n_checks": 12,
+        "n_passed": 12,
+        "all_passed_flag": true
+      }
+    },
+    {
+      "name": "validation_required_checks_passed",
+      "passed": true,
+      "metrics": {
+        "required_check_count": 12,
+        "all_present": true,
+        "all_passed": true,
+        "checks": {
+          "observation_layer_and_seeds": {
+            "present": true,
+            "passed": true
+          },
+          "six_models_calibration_and_fpr_band": {
+            "present": true,
+            "passed": true
+          },
+          "threshold_calibration_protocol": {
+            "present": true,
+            "passed": true
+          },
+          "threshold_rule_contract": {
+            "present": true,
+            "passed": true
+          },
+          "interface_and_predict_consistency": {
+            "present": true,
+            "passed": true
+          },
+          "m3b_kappa_and_binomial_mode": {
+            "present": true,
+            "passed": true
+          },
+          "m3c_single_locus_chip_outlier": {
+            "present": true,
+            "passed": true
+          },
+          "m1a_m1b_behavior": {
+            "present": true,
+            "passed": true
+          },
+          "zero_and_boundary_cases": {
+            "present": true,
+            "passed": true
+          },
+          "keep_mask_and_isolation": {
+            "present": true,
+            "passed": true
+          },
+          "invalid_input_errors": {
+            "present": true,
+            "passed": true
+          },
+          "ml_caller_adapter": {
+            "present": true,
+            "passed": true
+          }
+        },
+        "extra_check_names": []
+      }
+    },
+    {
+      "name": "validation_model_fpr_and_metrics",
+      "passed": true,
+      "metrics": {
+        "models_in_band": 6,
+        "model_count": 6,
+        "fpr_validation_band": [
+          0.0075,
+          0.0125
+        ],
+        "target_fpr": 0.01,
+        "models": {
+          "M1a": {
+            "threshold": 1.5852463626758884,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.0106,
+            "test_exceed_count": 53,
+            "threshold_rule_k": 100,
+            "in_band": true
+          },
+          "M1b": {
+            "threshold": 0.5271017274651509,
+            "calibration_fpr": 0.0098,
+            "test_fpr": 0.0098,
+            "test_exceed_count": 49,
+            "threshold_rule_k": 100,
+            "in_band": true
+          },
+          "M2": {
+            "threshold": 4.425263456356968,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.0122,
+            "test_exceed_count": 61,
+            "threshold_rule_k": 100,
+            "in_band": true
+          },
+          "M3a": {
+            "threshold": 4.812877956905922,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.011,
+            "test_exceed_count": 55,
+            "threshold_rule_k": 100,
+            "in_band": true
+          },
+          "M3b": {
+            "threshold": 4.8129130066940995,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.011,
+            "test_exceed_count": 55,
+            "threshold_rule_k": 100,
+            "in_band": true
+          },
+          "M3c": {
+            "threshold": 3.054816787430177,
+            "calibration_fpr": 0.01,
+            "test_fpr": 0.0102,
+            "test_exceed_count": 51,
+            "threshold_rule_k": 100,
+            "in_band": true
+          }
+        }
+      }
+    },
+    {
+      "name": "validation_edge_case_evidence",
+      "passed": true,
+      "metrics": {
+        "flags": {
+          "protocol_seeds_distinct": true,
+          "protocol_no_test_scores_for_threshold": true,
+          "m3c_m3a_positive": true,
+          "m3c_score_zero": true,
+          "m3c_trimmed_outlier_7": true,
+          "m3c_tie_break_index_0": true,
+          "m3b_clean_binomial": true,
+          "m3b_complex_kappa_matches": true,
+          "m3b_complex_finite": true,
+          "mask_scores_invariant": true,
+          "isolation_scores_invariant": true,
+          "invalid_obs_all_rejected": true,
+          "invalid_constructor_all_rejected": true,
+          "invalid_threshold_all_rejected": true,
+          "invalid_target_all_rejected": true,
+          "ml_callable_finite": true,
+          "ml_sklearn_proba": true,
+          "ml_decision_function": true,
+          "ml_invalid_all_rejected": true,
+          "ml_isolation": true
+        },
+        "evidence": {
+          "m3c": {
+            "m3a_score": 257.14021121960536,
+            "m3c_score": 0.0,
+            "m3c_trimmed_indices": [
+              [
+                7
+              ]
+            ],
+            "tie_break_trimmed_indices": [
+              [
+                0
+              ]
+            ]
+          },
+          "m3b": {
+            "clean_kappa_effective": "binomial",
+            "complex_kappa_effective": 4.0,
+            "complex_smoke_n": 500
+          },
+          "ml_predictor_sources": {
+            "callable": "predict_fn",
+            "sklearn": "predict_proba",
+            "decision": "decision_function"
+          }
+        }
+      }
+    },
+    {
+      "name": "independent_smoke",
+      "passed": true,
+      "metrics": {
+        "passed": true,
+        "smoke_settings": {
+          "n": 200,
+          "K": 8,
+          "seeds": {
+            "calibration": 205614,
+            "test": 205615
+          },
+          "input_ng": 30.0,
+          "umi_mode": "sscs",
+          "tracking_mode": "tumor_informed",
+          "regime": "clean",
+          "wbc_depth": 0
+        },
+        "models": {
+          "M1a": {
+            "threshold": 1.8306675484765502,
+            "threshold_is_float": true,
+            "threshold_finite": true,
+            "threshold_api_equals_from_scores": true,
+            "threshold_equals_independent_rule": true,
+            "calibration_fpr": 0.01,
+            "calibration_fpr_le_target": true,
+            "score_shapes": [
+              [
+                200
+              ],
+              [
+                200
+              ]
+            ],
+            "scores_finite": true,
+            "predict_shape": [
+              200
+            ],
+            "predict_matches_score_gt": true,
+            "predict_values_01": true
+          },
+          "M1b": {
+            "threshold": 0.8041194464531921,
+            "threshold_is_float": true,
+            "threshold_finite": true,
+            "threshold_api_equals_from_scores": true,
+            "threshold_equals_independent_rule": true,
+            "calibration_fpr": 0.01,
+            "calibration_fpr_le_target": true,
+            "score_shapes": [
+              [
+                200
+              ],
+              [
+                200
+              ]
+            ],
+            "scores_finite": true,
+            "predict_shape": [
+              200
+            ],
+            "predict_matches_score_gt": true,
+            "predict_values_01": true
+          },
+          "M2": {
+            "threshold": 4.966949608383369,
+            "threshold_is_float": true,
+            "threshold_finite": true,
+            "threshold_api_equals_from_scores": true,
+            "threshold_equals_independent_rule": true,
+            "calibration_fpr": 0.01,
+            "calibration_fpr_le_target": true,
+            "score_shapes": [
+              [
+                200
+              ],
+              [
+                200
+              ]
+            ],
+            "scores_finite": true,
+            "predict_shape": [
+              200
+            ],
+            "predict_matches_score_gt": true,
+            "predict_values_01": true
+          },
+          "M3a": {
+            "threshold": 4.391381105389922,
+            "threshold_is_float": true,
+            "threshold_finite": true,
+            "threshold_api_equals_from_scores": true,
+            "threshold_equals_independent_rule": true,
+            "calibration_fpr": 0.01,
+            "calibration_fpr_le_target": true,
+            "score_shapes": [
+              [
+                200
+              ],
+              [
+                200
+              ]
+            ],
+            "scores_finite": true,
+            "predict_shape": [
+              200
+            ],
+            "predict_matches_score_gt": true,
+            "predict_values_01": true
+          },
+          "M3b": {
+            "threshold": 4.391997560034788,
+            "threshold_is_float": true,
+            "threshold_finite": true,
+            "threshold_api_equals_from_scores": true,
+            "threshold_equals_independent_rule": true,
+            "calibration_fpr": 0.01,
+            "calibration_fpr_le_target": true,
+            "score_shapes": [
+              [
+                200
+              ],
+              [
+                200
+              ]
+            ],
+            "scores_finite": true,
+            "predict_shape": [
+              200
+            ],
+            "predict_matches_score_gt": true,
+            "predict_values_01": true
+          },
+          "M3c": {
+            "threshold": 1.7513746260268928,
+            "threshold_is_float": true,
+            "threshold_finite": true,
+            "threshold_api_equals_from_scores": true,
+            "threshold_equals_independent_rule": true,
+            "calibration_fpr": 0.01,
+            "calibration_fpr_le_target": true,
+            "score_shapes": [
+              [
+                200
+              ],
+              [
+                200
+              ]
+            ],
+            "scores_finite": true,
+            "predict_shape": [
+              200
+            ],
+            "predict_matches_score_gt": true,
+            "predict_values_01": true
+          }
+        },
+        "invalid_inputs": {
+          "checks": {
+            "missing_keep": true,
+            "negative_D": true,
+            "e_hat_nan": true,
+            "invalid_target_fpr_zero": true,
+            "invalid_threshold_nan": true,
+            "invalid_kappa_zero": true,
+            "invalid_trim_top_n": true
+          },
+          "all_rejected": true
+        },
+        "isolation": {
+          "obs_keys": [
+            "D",
+            "c",
+            "e_hat",
+            "keep",
+            "n"
+          ],
+          "obs_keys_exact_five": true,
+          "truth_overlap": [],
+          "truth_overlap_empty": true,
+          "extra_key_max_abs_diff": {
+            "M1a": 0.0,
+            "M1b": 0.0,
+            "M2": 0.0,
+            "M3a": 0.0,
+            "M3b": 0.0,
+            "M3c": 0.0
+          },
+          "extra_key_scores_identical": true
+        },
+        "threshold_rule_checks": {
+          "cut_case": true,
+          "k_zero_case": true,
+          "tie_case": true,
+          "all_equal_case": true
+        },
+        "obs_valid": true
+      }
+    }
+  ],
+  "summary": {
+    "n_checks": 5,
+    "n_passed": 5,
+    "n_failed": 0,
+    "check_names": [
+      "validation_schema_and_config",
+      "validation_required_checks_passed",
+      "validation_model_fpr_and_metrics",
+      "validation_edge_case_evidence",
+      "independent_smoke"
+    ]
+  },
+  "all_passed": true
+}

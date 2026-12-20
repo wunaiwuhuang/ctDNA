@@ -1,0 +1,837 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T06:02:49Z",
+  "sources": [
+    {
+      "study_id": "nsclc_tracerx_2017",
+      "url": "https://datahub.assets.cbioportal.org/nsclc_tracerx_2017.tar.gz",
+      "local_dir": "04.RAWDATA/01.nsclc_tracerx_2017",
+      "retained": true,
+      "files": [
+        {
+          "name": "data_mutations.txt",
+          "md5": "22d97f88c88277237ca332fae3867882",
+          "rows": 209018,
+          "bytes": 82085574,
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/data_mutations.txt"
+        },
+        {
+          "name": "data_clinical_sample.txt",
+          "md5": "30cf2be696b7b80cb71fb64681502c3a",
+          "rows": 451,
+          "bytes": 62615,
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/data_clinical_sample.txt"
+        },
+        {
+          "name": "data_clinical_patient.txt",
+          "md5": "00cfa5fab1e334975b5a52db5b29fc54",
+          "rows": 105,
+          "bytes": 16295,
+          "path": "04.RAWDATA/01.nsclc_tracerx_2017/data_clinical_patient.txt"
+        }
+      ]
+    },
+    {
+      "study_id": "luad_tcga_pan_can_atlas_2018",
+      "url": "https://datahub.assets.cbioportal.org/luad_tcga_pan_can_atlas_2018.tar.gz",
+      "local_dir": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018",
+      "retained": true,
+      "files": [
+        {
+          "name": "data_mutations.txt",
+          "md5": "88011f0ba76dbf07f05cc8f2bdf538cb",
+          "rows": 225654,
+          "bytes": 232136490,
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/data_mutations.txt"
+        },
+        {
+          "name": "data_clinical_sample.txt",
+          "md5": "3c5827eed9fa006a360c92cc081a2e5d",
+          "rows": 571,
+          "bytes": 111469,
+          "path": "04.RAWDATA/02.luad_tcga_pan_can_atlas_2018/data_clinical_sample.txt"
+        }
+      ]
+    },
+    {
+      "study_id": "lusc_tcga_pan_can_atlas_2018",
+      "url": "https://datahub.assets.cbioportal.org/lusc_tcga_pan_can_atlas_2018.tar.gz",
+      "local_dir": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018",
+      "retained": true,
+      "files": [
+        {
+          "name": "data_mutations.txt",
+          "md5": "696330665d7807f64847a259cf12b133",
+          "rows": 185068,
+          "bytes": 192505531,
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/data_mutations.txt"
+        },
+        {
+          "name": "data_clinical_sample.txt",
+          "md5": "90777179f97044e843de42f312f578c8",
+          "rows": 492,
+          "bytes": 103338,
+          "path": "04.RAWDATA/03.lusc_tcga_pan_can_atlas_2018/data_clinical_sample.txt"
+        }
+      ]
+    },
+    {
+      "study_id": "cfdna_msk_2019",
+      "url": "https://datahub.assets.cbioportal.org/cfdna_msk_2019.tar.gz",
+      "local_dir": "04.RAWDATA/04.cfdna_msk_2019",
+      "retained": true,
+      "files": [
+        {
+          "name": "data_mutations.txt",
+          "md5": "df698f8303645728459eb06f48655a93",
+          "rows": 3890,
+          "bytes": 1032379,
+          "path": "04.RAWDATA/04.cfdna_msk_2019/data_mutations.txt"
+        },
+        {
+          "name": "data_clinical_sample.txt",
+          "md5": "e260baa769c6579f2d2d48a2989850c3",
+          "rows": 253,
+          "bytes": 44696,
+          "path": "04.RAWDATA/04.cfdna_msk_2019/data_clinical_sample.txt"
+        }
+      ]
+    },
+    {
+      "study_id": "msk_ch_2020",
+      "url": "https://datahub.assets.cbioportal.org/msk_ch_2020.tar.gz",
+      "local_dir": "04.RAWDATA/05.msk_ch_2020",
+      "retained": true,
+      "files": [
+        {
+          "name": "data_mutations.txt",
+          "md5": "88d9ed45811b80eb95de6b9a93db477e",
+          "rows": 11079,
+          "bytes": 2778436,
+          "path": "04.RAWDATA/05.msk_ch_2020/data_mutations.txt"
+        },
+        {
+          "name": "data_clinical_sample.txt",
+          "md5": "4995c7ac540af39661471db54b8e2191",
+          "rows": 24150,
+          "bytes": 1912240,
+          "path": "04.RAWDATA/05.msk_ch_2020/data_clinical_sample.txt"
+        }
+      ]
+    }
+  ],
+  "mutation_spectrum_6": {
+    "C>A": 0.3706180783012939,
+    "C>T": 0.2748702539152728,
+    "T>C": 0.09103867619455878,
+    "T>G": 0.028238241696042485,
+    "C>G": 0.1444978087790342,
+    "T>A": 0.09073694111379782
+  },
+  "mutation_spectrum_6_counts": {
+    "C>A": 178102,
+    "C>T": 132090,
+    "T>C": 43749,
+    "T>G": 13570,
+    "C>G": 69439,
+    "T>A": 43604
+  },
+  "mutation_spectrum_12": {
+    "proportions": {
+      "A>C": 0.0143792372969531,
+      "A>G": 0.04451112674121951,
+      "A>T": 0.044548583509865694,
+      "C>A": 0.18724430553069998,
+      "C>G": 0.07235815329806848,
+      "C>T": 0.13814264369873105,
+      "G>A": 0.13672761021654173,
+      "G>C": 0.07213965548096572,
+      "G>T": 0.18337377277059394,
+      "T>A": 0.046188357603932126,
+      "T>C": 0.04652754945333927,
+      "T>G": 0.013859004399089384
+    },
+    "counts": {
+      "A>C": 6910,
+      "A>G": 21390,
+      "A>T": 21408,
+      "C>A": 89981,
+      "C>G": 34772,
+      "C>T": 66385,
+      "G>A": 65705,
+      "G>C": 34667,
+      "G>T": 88121,
+      "T>A": 22196,
+      "T>C": 22359,
+      "T>G": 6660
+    },
+    "mapping_to_6": {
+      "A>C": "T>G",
+      "A>G": "T>C",
+      "A>T": "T>A",
+      "C>A": "C>A",
+      "C>G": "C>G",
+      "C>T": "C>T",
+      "G>A": "C>T",
+      "G>C": "C>G",
+      "G>T": "C>A",
+      "T>A": "T>A",
+      "T>C": "T>C",
+      "T>G": "T>G"
+    },
+    "normalization": "Pyrimidine-standard 6-channel projection: purine-reference (A/G) variants are reverse-complemented to the pyrimidine strand and the 12 directed ref>alt classes are summed into the 6 channels; both mutation_spectrum_12 proportions and mutation_spectrum_6 sum to 1."
+  },
+  "mutation_spectrum_by_study": {
+    "nsclc_tracerx_2017": {
+      "n_kept": 156142,
+      "counts": {
+        "C>A": 54410,
+        "C>T": 43831,
+        "T>C": 14933,
+        "T>G": 4607,
+        "C>G": 24090,
+        "T>A": 14271
+      },
+      "spectrum_6": {
+        "C>A": 0.3484648589104789,
+        "C>T": 0.2807124284305312,
+        "T>C": 0.09563730450487377,
+        "T>G": 0.029505193990085946,
+        "C>G": 0.1542826401608792,
+        "T>A": 0.09139757400315097
+      },
+      "definition": "Filtered single-base SNPs from all non-ctDNA TRACERx tissue samples (primary multi-region -R plus lymph node -LN); ctDNA rows excluded."
+    },
+    "luad_tcga_pan_can_atlas_2018": {
+      "n_kept": 177738,
+      "counts": {
+        "C>A": 76175,
+        "C>T": 43917,
+        "T>C": 13596,
+        "T>G": 4670,
+        "C>G": 22802,
+        "T>A": 16578
+      },
+      "spectrum_6": {
+        "C>A": 0.42858026983537567,
+        "C>T": 0.2470884110319684,
+        "T>C": 0.07649461567025621,
+        "T>G": 0.026274628948227165,
+        "C>G": 0.12828995487740383,
+        "T>A": 0.09327211963676872
+      },
+      "definition": "Filtered single-base SNPs from primary luad_tcga_pan_can_atlas_2018 tissue samples; patient universe from data_clinical_sample.txt."
+    },
+    "lusc_tcga_pan_can_atlas_2018": {
+      "n_kept": 146674,
+      "counts": {
+        "C>A": 47517,
+        "C>T": 44342,
+        "T>C": 15220,
+        "T>G": 4293,
+        "C>G": 22547,
+        "T>A": 12755
+      },
+      "spectrum_6": {
+        "C>A": 0.32396334728718107,
+        "C>T": 0.3023167023467008,
+        "T>C": 0.10376753889578248,
+        "T>G": 0.02926899109589975,
+        "C>G": 0.15372185936157737,
+        "T>A": 0.08696156101285844
+      },
+      "definition": "Filtered single-base SNPs from primary lusc_tcga_pan_can_atlas_2018 tissue samples; patient universe from data_clinical_sample.txt."
+    }
+  },
+  "k_avail": {
+    "n": 1153,
+    "median": 245.0,
+    "iqr": 281.0,
+    "histogram": {
+      "0": 25,
+      "1-50": 89,
+      "51-100": 101,
+      "101-250": 378,
+      "251-500": 353,
+      "501-1000": 147,
+      ">1000": 60
+    },
+    "q25": 130.0,
+    "q75": 411.0,
+    "min": 0,
+    "max": 3143,
+    "mean": 337.4709453599306,
+    "histogram_bins": {
+      "0": "count == 0",
+      "1-50": "1 <= count <= 50",
+      "51-100": "51 <= count <= 100",
+      "101-250": "101 <= count <= 250",
+      "251-500": "251 <= count <= 500",
+      "501-1000": "501 <= count <= 1000",
+      ">1000": "count > 1000"
+    },
+    "quantile_method": "linear interpolation at p*(n-1) on sorted values (equivalent to numpy default / Hyndman-Fan type 7)",
+    "by_study": {
+      "nsclc_tracerx_2017": {
+        "n": 100,
+        "median": 481.5,
+        "iqr": 706.25,
+        "histogram": {
+          "0": 0,
+          "1-50": 0,
+          "51-100": 9,
+          "101-250": 20,
+          "251-500": 24,
+          "501-1000": 24,
+          ">1000": 23
+        },
+        "q25": 235.0,
+        "q75": 941.25,
+        "min": 59,
+        "max": 3143,
+        "mean": 646.92,
+        "histogram_bins": {
+          "0": "count == 0",
+          "1-50": "1 <= count <= 50",
+          "51-100": "51 <= count <= 100",
+          "101-250": "101 <= count <= 250",
+          "251-500": "251 <= count <= 500",
+          "501-1000": "501 <= count <= 1000",
+          ">1000": "count > 1000"
+        },
+        "quantile_method": "linear interpolation at p*(n-1) on sorted values (equivalent to numpy default / Hyndman-Fan type 7)"
+      },
+      "luad_tcga_pan_can_atlas_2018": {
+        "n": 566,
+        "median": 219.0,
+        "iqr": 343.5,
+        "histogram": {
+          "0": 6,
+          "1-50": 78,
+          "51-100": 75,
+          "101-250": 164,
+          "251-500": 131,
+          "501-1000": 85,
+          ">1000": 27
+        },
+        "q25": 84.0,
+        "q75": 427.5,
+        "min": 0,
+        "max": 2633,
+        "mean": 314.0247349823322,
+        "histogram_bins": {
+          "0": "count == 0",
+          "1-50": "1 <= count <= 50",
+          "51-100": "51 <= count <= 100",
+          "101-250": "101 <= count <= 250",
+          "251-500": "251 <= count <= 500",
+          "501-1000": "501 <= count <= 1000",
+          ">1000": "count > 1000"
+        },
+        "quantile_method": "linear interpolation at p*(n-1) on sorted values (equivalent to numpy default / Hyndman-Fan type 7)"
+      },
+      "lusc_tcga_pan_can_atlas_2018": {
+        "n": 487,
+        "median": 252.0,
+        "iqr": 190.0,
+        "histogram": {
+          "0": 19,
+          "1-50": 11,
+          "51-100": 17,
+          "101-250": 194,
+          "251-500": 198,
+          "501-1000": 38,
+          ">1000": 10
+        },
+        "q25": 179.0,
+        "q75": 369.0,
+        "min": 0,
+        "max": 2377,
+        "mean": 301.17864476386035,
+        "histogram_bins": {
+          "0": "count == 0",
+          "1-50": "1 <= count <= 50",
+          "51-100": "51 <= count <= 100",
+          "101-250": "101 <= count <= 250",
+          "251-500": "251 <= count <= 500",
+          "501-1000": "501 <= count <= 1000",
+          ">1000": "count > 1000"
+        },
+        "quantile_method": "linear interpolation at p*(n-1) on sorted values (equivalent to numpy default / Hyndman-Fan type 7)"
+      }
+    },
+    "definition": "Per-patient count of unique QC-passed single-base SNP keys (Chromosome, Start_Position, Reference_Allele, Tumor_Seq_Allele2); TRACERx uses primary multi-region -R samples only; TCGA uses SAMPLE_ID->PATIENT_ID from data_clinical_sample.txt; patient universe includes zero-count patients (nsclc_tracerx_2017=100, luad_tcga_pan_can_atlas_2018=566, lusc_tcga_pan_can_atlas_2018=487; total n=1153)."
+  },
+  "clonal_fraction": {
+    "clonal_prob": 0.8,
+    "clonal_c": 0.5,
+    "subclonal_range": [
+      0.1,
+      0.35
+    ],
+    "source": "pipeline_default_checked_against_TRACERx_multi_region_sharing_with_literature_fallback",
+    "pipeline_default": {
+      "clonal_fraction": 0.5,
+      "clonal_prob": 0.8,
+      "subclonal_range": [
+        0.1,
+        0.35
+      ],
+      "source": "tracerx_empirical_with_literature_fallback"
+    },
+    "empirical_checks": {
+      "n_patients": 100,
+      "n_patients_with_mutations": 100,
+      "n_regions_total": 323,
+      "n_mutation_patient_pairs": 64692,
+      "n_clonal_pairs": 35741,
+      "n_subclonal_pairs": 28951,
+      "pooled_clonal_share": 0.5524794410437148,
+      "per_patient_mean": 0.5773732309291217,
+      "per_patient_median": 0.6145833333333334,
+      "source_study": "nsclc_tracerx_2017",
+      "definition": "TRACERx primary multi-region samples matching -R\\d+$ only; per patient and variant key (Chromosome, Start_Position, Reference_Allele, Tumor_Seq_Allele2) record the set of R regions carrying the filtered SNP; clonal if observed in all R regions of that patient (region count from clinical sample table), otherwise subclonal; pooled share = clonal mutation-patient pairs / all mutation-patient pairs; per-patient fractions use the same R-region denominator; top-K ranks variant-patient pairs by mean observed VAF across regions carrying the variant (descending, deterministic key tie-break) and takes the first K per patient.",
+      "top_k_by_mean_vaf": {
+        "top_16": {
+          "k": 16,
+          "n_pairs_selected": 1600,
+          "n_clonal_selected": 1209,
+          "pooled_clonal_share": 0.755625,
+          "per_patient_mean": 0.755625,
+          "per_patient_median": 0.8125
+        },
+        "top_32": {
+          "k": 32,
+          "n_pairs_selected": 3200,
+          "n_clonal_selected": 2406,
+          "pooled_clonal_share": 0.751875,
+          "per_patient_mean": 0.751875,
+          "per_patient_median": 0.84375
+        },
+        "top_50": {
+          "k": 50,
+          "n_pairs_selected": 5000,
+          "n_clonal_selected": 3801,
+          "pooled_clonal_share": 0.7602,
+          "per_patient_mean": 0.7601999999999995,
+          "per_patient_median": 0.85
+        }
+      },
+      "comparison_note": "All filtered TRACERx primary-region variants: pooled clonal share = 0.5525 (clonal 35741/64692, subclonal 28951), per-patient mean = 0.5774, median = 0.6146; this pooled share is below the pipeline default clonal_prob = 0.80. Top-16 high-mean-VAF variants: pooled clonal share = 0.7556, per-patient median = 0.8125, approximately compatible with a customized 0.80 panel selection. Pipeline defaults are kept unchanged pending human review (D007)."
+    }
+  },
+  "chip_vaf": {
+    "distribution": "log_uniform",
+    "params": {
+      "log_uniform_min": 0.0004583791712504584,
+      "log_uniform_max": 0.1362957430918596,
+      "log10_vaf_mean": -2.5147692859505186,
+      "log10_vaf_sd": 0.46524612212857913
+    },
+    "bounds": [
+      0.0004583791712504584,
+      0.1362957430918596
+    ],
+    "n_obs": 368,
+    "low_vaf_share": 0.8586956521739131,
+    "low_vaf_threshold": 0.01,
+    "subset": "cfdna_msk_2019_cfdna_nsclc_not_in_tumor (NSCLC cfDNA variants not detected in paired tumor; CHIP-enrichment proxy)",
+    "main_subset_key": "cfdna_msk_2019_cfdna_nsclc_not_in_tumor",
+    "by_subset": {
+      "cfdna_msk_2019_cfdna_nsclc_not_in_tumor": {
+        "n": 368,
+        "min": 0.0004583791712504584,
+        "p25": 0.001493731563421829,
+        "median": 0.0024880461389720854,
+        "p75": 0.0051315777694508355,
+        "max": 0.1362957430918596,
+        "mean": 0.006755848804796112,
+        "low_vaf_share": 0.8586956521739131,
+        "log10_vaf_mean": -2.5147692859505186,
+        "log10_vaf_sd": 0.46524612212857913
+      },
+      "cfdna_msk_2019_cfdna_nsclc_all": {
+        "n": 594,
+        "min": 0.0004583791712504584,
+        "p25": 0.001774071788590911,
+        "median": 0.004379322897706589,
+        "p75": 0.022332633187033615,
+        "max": 0.4992836676217765,
+        "mean": 0.02825461496849185,
+        "low_vaf_share": 0.6515151515151515,
+        "log10_vaf_mean": -2.166573255637258,
+        "log10_vaf_sd": 0.7108560990048719
+      },
+      "cfdna_msk_2019_cfdna_all_cancers_not_in_tumor": {
+        "n": 1898,
+        "min": 0.00040067313085984454,
+        "p25": 0.0014746753020788163,
+        "median": 0.002639186265734809,
+        "p75": 0.006013547021181228,
+        "max": 0.2161598609904431,
+        "mean": 0.007865351073648516,
+        "low_vaf_share": 0.8377239199157007,
+        "log10_vaf_mean": -2.478273789247486,
+        "log10_vaf_sd": 0.4856011550467325
+      },
+      "cfdna_msk_2019_cfdna_all_cancers_all": {
+        "n": 2427,
+        "min": 0.00040067313085984454,
+        "p25": 0.0016542600017137804,
+        "median": 0.0034471952366029457,
+        "p75": 0.012050822046315742,
+        "max": 0.9242654508611955,
+        "mean": 0.02573771723173432,
+        "low_vaf_share": 0.7210548001648125,
+        "log10_vaf_mean": -2.2676535141141785,
+        "log10_vaf_sd": 0.681223895316554
+      }
+    },
+    "source_study": "cfdna_msk_2019",
+    "proxy_definition": "not_in_tumor marks a cfDNA single-base SNP key (Chromosome, Start_Position, Reference_Allele, Tumor_Seq_Allele2) absent from the same patient's paired tumor sample filtered variant key set (same single-base SNP, t_alt_count >= 5 and t_alt_count+t_ref_count >= 30 rules, without the tissue VAF >= 0.05 threshold). cfdna_msk_2019 MAF has no WBC variant labels; Matched_Norm_Sample_Barcode points to _wbc only, so not_in_tumor is a CHIP-enrichment proxy rather than a WBC gold standard.",
+    "fit_note": "Pipeline default chip.vaf_distribution is 'log_uniform'; log-uniform bounds are set to the observed main-subset VAF minimum/maximum [0.00045837917, 0.13629574]. Log-normal moment estimates on log10(VAF) are log10_vaf_mean = -2.514769 and log10_vaf_sd = 0.465246 (sample sd, n-1; equal to the sample sd of log10 VAF) for sensitivity comparison. Fitting uses the cfdna_msk_2019 main subset only because the msk_ch_2020 extract has no count/VAF columns."
+  },
+  "chip_gene_weights": {
+    "source_study": "msk_ch_2020",
+    "denominator": "n_snp_mutations=9240 single-base SNPs retained from 11076 input rows (Variant_Type == SNP, ref/alt single A/C/G/T, ref != alt; no VAF filter because count/VAF columns are empty). weights = gene_count / n_snp_mutations; sum(top_15 weights) = top_15_share = 0.496429; the non-top-15 genes account for 1 - top_15_share = 0.503571.",
+    "n_snp_mutations": 9240,
+    "n_input_rows": 11076,
+    "n_carriers_snp": 6409,
+    "n_carriers_any_variant": 7216,
+    "n_patients_total": 24146,
+    "carrier_prevalence_snp": 0.26542698583616336,
+    "carrier_prevalence_any_variant": 0.29884867058726083,
+    "mutations_per_carrier_snp": {
+      "n_carriers": 6409,
+      "total_snp_mutations": 9240,
+      "mean": 1.4417225776252145,
+      "min": 1,
+      "q25": 1.0,
+      "median": 1.0,
+      "q75": 2.0,
+      "max": 8
+    },
+    "top_15": [
+      {
+        "gene": "DNMT3A",
+        "count": 2330,
+        "weight": 0.25216450216450215
+      },
+      {
+        "gene": "TET2",
+        "count": 495,
+        "weight": 0.05357142857142857
+      },
+      {
+        "gene": "PPM1D",
+        "count": 348,
+        "weight": 0.03766233766233766
+      },
+      {
+        "gene": "TP53",
+        "count": 256,
+        "weight": 0.027705627705627706
+      },
+      {
+        "gene": "CHEK2",
+        "count": 201,
+        "weight": 0.021753246753246754
+      },
+      {
+        "gene": "ASXL1",
+        "count": 160,
+        "weight": 0.017316017316017316
+      },
+      {
+        "gene": "ATM",
+        "count": 152,
+        "weight": 0.01645021645021645
+      },
+      {
+        "gene": "SF3B1",
+        "count": 119,
+        "weight": 0.012878787878787878
+      },
+      {
+        "gene": "FAT1",
+        "count": 114,
+        "weight": 0.012337662337662338
+      },
+      {
+        "gene": "KMT2D",
+        "count": 85,
+        "weight": 0.0091991341991342
+      },
+      {
+        "gene": "JAK2",
+        "count": 83,
+        "weight": 0.008982683982683983
+      },
+      {
+        "gene": "GRIN2A",
+        "count": 63,
+        "weight": 0.006818181818181818
+      },
+      {
+        "gene": "SRSF2",
+        "count": 63,
+        "weight": 0.006818181818181818
+      },
+      {
+        "gene": "KMT2C",
+        "count": 59,
+        "weight": 0.006385281385281385
+      },
+      {
+        "gene": "NF1",
+        "count": 59,
+        "weight": 0.006385281385281385
+      }
+    ],
+    "weights": {
+      "DNMT3A": 0.25216450216450215,
+      "TET2": 0.05357142857142857,
+      "PPM1D": 0.03766233766233766,
+      "TP53": 0.027705627705627706,
+      "CHEK2": 0.021753246753246754,
+      "ASXL1": 0.017316017316017316,
+      "ATM": 0.01645021645021645,
+      "SF3B1": 0.012878787878787878,
+      "FAT1": 0.012337662337662338,
+      "KMT2D": 0.0091991341991342,
+      "JAK2": 0.008982683982683983,
+      "GRIN2A": 0.006818181818181818,
+      "SRSF2": 0.006818181818181818,
+      "KMT2C": 0.006385281385281385,
+      "NF1": 0.006385281385281385
+    },
+    "counts": {
+      "DNMT3A": 2330,
+      "TET2": 495,
+      "PPM1D": 348,
+      "TP53": 256,
+      "CHEK2": 201,
+      "ASXL1": 160,
+      "ATM": 152,
+      "SF3B1": 119,
+      "FAT1": 114,
+      "KMT2D": 85,
+      "JAK2": 83,
+      "GRIN2A": 63,
+      "SRSF2": 63,
+      "KMT2C": 59,
+      "NF1": 59
+    },
+    "top_15_share": 0.49642857142857144,
+    "remaining_genes_share": 0.5035714285714286,
+    "n_genes_total": 443,
+    "tp53_snp_mutations": 256,
+    "tp53_snp_carriers": 237,
+    "tp53_note": "msk_ch_2020 MAF contains t_alt_count and t_ref_count header columns, but they are empty in all 11076 rows (non-empty: t_alt_count=0, t_ref_count=0); this cBioPortal extract has no VAF column. All single-base SNPs (Variant_Type == SNP, ref/alt single A/C/G/T, ref != alt) were retained without applying a 2% VAF filter; TP53 SNP observations = 256 across 237 carriers. The TP53 low-VAF (<2%) distribution cannot be verified from the msk_ch_2020 extract and is not fabricated; msk_ch_2020 informs gene weights and carrier prevalence only, while VAF distribution comes from cfdna_msk_2019.",
+    "vaf_counts_available": false
+  },
+  "cfdna_input_ng": {
+    "source_study": "nsclc_tracerx_2017",
+    "source_file": "04.RAWDATA/01.nsclc_tracerx_2017/data_clinical_patient.txt",
+    "source_column": "CFDNA_INPUT_NG",
+    "unit": "ng",
+    "n": 96,
+    "n_total": 100,
+    "n_missing": 4,
+    "min": 0.21,
+    "max": 362.0,
+    "range": [
+      0.21,
+      362.0
+    ],
+    "median": 32.75,
+    "mean": 47.56166666666666,
+    "q25": 20.35,
+    "q75": 51.2375,
+    "iqr": 30.887499999999996,
+    "quantiles": {
+      "p05": 7.9,
+      "p10": 10.535,
+      "p25": 20.35,
+      "p50": 32.75,
+      "p75": 51.2375,
+      "p90": 96.50999999999999,
+      "p95": 143.39999999999998
+    },
+    "quantile_method": "linear interpolation at p*(n-1) on sorted values (equivalent to numpy default / Hyndman-Fan type 7)",
+    "right_skewed": true,
+    "skewness": 3.2356241997615593,
+    "skewness_method": "Bias-corrected sample skewness G1 = n/((n-1)(n-2)) * sum(((x-mean)/s)^3), with s = sample standard deviation (n-1).",
+    "pipeline_default_input_ng": 30.0
+  },
+  "filter_audit": {
+    "cleaning_rules": {
+      "tissue_snv_filter": "Variant_Type == 'SNP'; Reference_Allele and Tumor_Seq_Allele2 single A/C/G/T with ref != alt; parseable finite numeric t_alt_count and t_ref_count; t_alt_count >= 5; t_alt_count + t_ref_count >= 30; VAF = t_alt_count/(t_alt_count + t_ref_count) >= 0.05. Rows with parseable numeric t_alt_count < 0 or t_ref_count < 0 are anomalous and excluded in exclusions.negative_counts (never retained; negative_count_rows_retained and vaf_gt_1_rows_retained remain 0). FILTER column is not used for exclusion; non-PASS kept rows are counted for audit only.",
+      "tracerx_ctdna_exclusion": "Rows whose Tumor_Sample_Barcode contains 'ctdna' (case-insensitive) are excluded before tissue spectrum/k_avail/clonal calculations; tissue spectrum uses non-ctDNA R + LN samples; k_avail and clonal sharing use primary -R\\d+$ samples only.",
+      "chip_vaf_cfdna_filter": "Single-base SNP (Variant_Type == 'SNP', ref/alt single A/C/G/T, ref != alt); parseable t_alt_count >= 5 and t_alt_count + t_ref_count >= 30; negative counts excluded in exclusions.negative_counts; no tissue VAF >= 0.05 threshold. Paired tumor variants use the same filter; not_in_tumor = cfDNA key absent from same-patient paired tumor key set (CHIP-enrichment proxy; cfdna_msk_2019 has no WBC variant labels).",
+      "msk_ch_snp_filter": "Single-base SNP (Variant_Type == 'SNP', ref/alt single A/C/G/T, ref != alt); no count/VAF filter because t_alt_count/t_ref_count are empty and no VAF column exists; all single-base SNPs retained."
+    },
+    "exclusion_order": [
+      "non_snp",
+      "invalid_alleles",
+      "counts_unparseable",
+      "negative_counts",
+      "alt_lt_5",
+      "depth_lt_30",
+      "vaf_lt_0.05"
+    ],
+    "studies": {
+      "nsclc_tracerx_2017": {
+        "raw_rows": 209017,
+        "exclusions": {
+          "non_snp": 7940,
+          "invalid_alleles": 0,
+          "counts_unparseable": 7004,
+          "negative_counts": 11,
+          "alt_lt_5": 9942,
+          "depth_lt_30": 0,
+          "vaf_lt_0.05": 25244
+        },
+        "kept_rows": 156142,
+        "filter_column_present": false,
+        "filter_non_pass_rows_retained": 0,
+        "negative_count_rows_retained": 0,
+        "vaf_gt_1_rows_retained": 0,
+        "ctdna_rows_excluded": 2734,
+        "kept_rows_primary_R": 155496,
+        "kept_rows_LN": 646,
+        "ctdna_unique_samples_excluded": 120,
+        "rows_after_ctdna_exclusion": 206283,
+        "clinical_samples": 447,
+        "clinical_patients": 100,
+        "clinical_primary_R_regions": 323,
+        "clinical_LN_samples": 4,
+        "clinical_ctdna_samples": 120,
+        "n_patients": 100
+      },
+      "luad_tcga_pan_can_atlas_2018": {
+        "raw_rows": 225653,
+        "exclusions": {
+          "non_snp": 6358,
+          "invalid_alleles": 0,
+          "counts_unparseable": 0,
+          "negative_counts": 0,
+          "alt_lt_5": 21402,
+          "depth_lt_30": 16896,
+          "vaf_lt_0.05": 3259
+        },
+        "kept_rows": 177738,
+        "filter_column_present": true,
+        "filter_non_pass_rows_retained": 19525,
+        "negative_count_rows_retained": 0,
+        "vaf_gt_1_rows_retained": 0,
+        "clinical_samples": 566,
+        "clinical_patients": 566,
+        "n_patients": 566
+      },
+      "lusc_tcga_pan_can_atlas_2018": {
+        "raw_rows": 185067,
+        "exclusions": {
+          "non_snp": 5232,
+          "invalid_alleles": 0,
+          "counts_unparseable": 0,
+          "negative_counts": 0,
+          "alt_lt_5": 16384,
+          "depth_lt_30": 14214,
+          "vaf_lt_0.05": 2563
+        },
+        "kept_rows": 146674,
+        "filter_column_present": true,
+        "filter_non_pass_rows_retained": 5497,
+        "negative_count_rows_retained": 0,
+        "vaf_gt_1_rows_retained": 0,
+        "clinical_samples": 487,
+        "clinical_patients": 487,
+        "n_patients": 487
+      },
+      "cfdna_msk_2019": {
+        "raw_rows": 3890,
+        "raw_rows_cfdna": 2990,
+        "raw_rows_tumor": 900,
+        "exclusions": {
+          "non_snp": 507,
+          "invalid_alleles": 0,
+          "counts_unparseable": 0,
+          "negative_counts": 0,
+          "alt_lt_5": 260,
+          "depth_lt_30": 0
+        },
+        "kept_rows": 3123,
+        "kept_rows_cfdna": 2427,
+        "kept_rows_paired_tumor": 696,
+        "filter_column_present": false,
+        "filter_non_pass_rows_retained": 0,
+        "negative_count_rows_retained": 0,
+        "vaf_gt_1_rows_retained": 0,
+        "vaf_threshold_0.05_applied": false,
+        "n_samples": 248,
+        "n_patients": 124,
+        "n_cfdna_samples": 124,
+        "n_tumor_samples": 124,
+        "n_patients_with_cfdna": 124,
+        "n_patients_with_tumor": 124,
+        "n_paired_patients": 124,
+        "main_subset_n": 368
+      },
+      "msk_ch_2020": {
+        "raw_rows": 11076,
+        "header_line": 3,
+        "exclusions": {
+          "non_snp": 1836,
+          "invalid_alleles": 0
+        },
+        "kept_rows": 9240,
+        "variant_type_counts": {
+          "DEL": 1305,
+          "DNP": 24,
+          "INS": 507,
+          "SNP": 9240
+        },
+        "t_alt_count_nonempty_rows": 0,
+        "t_ref_count_nonempty_rows": 0,
+        "negative_count_rows_retained": 0,
+        "vaf_gt_1_rows_retained": 0,
+        "t_alt_count_present": true,
+        "t_ref_count_present": true,
+        "t_alt_count_all_empty": true,
+        "t_ref_count_all_empty": true,
+        "counts_columns_all_empty": true,
+        "vaf_filter_applied": false,
+        "n_patients_total": 24146,
+        "n_carriers_snp": 6409,
+        "n_carriers_any_variant": 7216,
+        "tp53_snp_mutations": 256,
+        "tp53_snp_carriers": 237,
+        "n_samples": 24146
+      }
+    }
+  },
+  "method_notes": {
+    "quantile_method": "linear interpolation at p*(n-1) on sorted values (equivalent to numpy default / Hyndman-Fan type 7)",
+    "spectrum_projection": "Reverse-complement purine-reference variants and project all single-base substitutions onto pyrimidine 6 channels in fixed order C>A,C>T,T>C,T>G,C>G,T>A; 12 directed classes map via complement rule.",
+    "k_avail_definition": "Per-patient unique QC-passed single-base SNP keys (Chromosome, Start_Position, Reference_Allele, Tumor_Seq_Allele2); TRACERx -R primary regions only; TCGA SAMPLE_ID->PATIENT_ID; zero counts included; histogram bins 0,1-50,51-100,101-250,251-500,501-1000,>1000.",
+    "clonal_definition": "TRACERx primary multi-region samples matching -R\\d+$ only; per patient and variant key (Chromosome, Start_Position, Reference_Allele, Tumor_Seq_Allele2) record the set of R regions carrying the filtered SNP; clonal if observed in all R regions of that patient (region count from clinical sample table), otherwise subclonal; pooled share = clonal mutation-patient pairs / all mutation-patient pairs; per-patient fractions use the same R-region denominator; top-K ranks variant-patient pairs by mean observed VAF across regions carrying the variant (descending, deterministic key tie-break) and takes the first K per patient.",
+    "chip_vaf_proxy": "not_in_tumor marks a cfDNA single-base SNP key (Chromosome, Start_Position, Reference_Allele, Tumor_Seq_Allele2) absent from the same patient's paired tumor sample filtered variant key set (same single-base SNP, t_alt_count >= 5 and t_alt_count+t_ref_count >= 30 rules, without the tissue VAF >= 0.05 threshold). cfdna_msk_2019 MAF has no WBC variant labels; Matched_Norm_Sample_Barcode points to _wbc only, so not_in_tumor is a CHIP-enrichment proxy rather than a WBC gold standard.",
+    "cfdna_input_location": "CFDNA_INPUT_NG is a column of nsclc_tracerx_2017 data_clinical_patient.txt (patient table), not the sample table.",
+    "fallback_policy": "No built-in Plan A §3.3 fallback priors are used; every numeric prior is computed from the five registered cBioPortal studies."
+  },
+  "notes": [
+    "Data sources and cleaning: values were computed from the five registered cBioPortal studies in 04.RAWDATA/; sources[] records actual md5/rows. Tissue spectra use Variant_Type == 'SNP', single-base A/C/G/T ref != alt, parseable t_alt_count >= 5, total depth >= 30 and VAF >= 0.05; FILTER was not used for exclusion (non-PASS kept rows audited only).",
+    "Filter counts (data rows; sequential exclusion order non_snp, invalid_alleles, counts_unparseable, negative_counts, alt_lt_5, depth_lt_30, vaf_lt_0.05): nsclc_tracerx_2017 raw_rows=209017, ctDNA_rows_excluded=2734 (120 unique ctDNA samples), rows_after_ctdna_exclusion=206283, kept_rows=156142 (exclusions: non_snp=7940, invalid_alleles=0, counts_unparseable=7004, negative_counts=11, alt_lt_5=9942, depth_lt_30=0, vaf_lt_0.05=25244); luad_tcga_pan_can_atlas_2018 raw_rows=225653, kept_rows=177738 (exclusions: non_snp=6358, invalid_alleles=0, counts_unparseable=0, negative_counts=0, alt_lt_5=21402, depth_lt_30=16896, vaf_lt_0.05=3259), filter_non_pass_rows_retained=19525; lusc_tcga_pan_can_atlas_2018 raw_rows=185067, kept_rows=146674 (exclusions: non_snp=5232, invalid_alleles=0, counts_unparseable=0, negative_counts=0, alt_lt_5=16384, depth_lt_30=14214, vaf_lt_0.05=2563), filter_non_pass_rows_retained=5497.",
+    "TRACERx handling: ctDNA rows (2734, 120 unique samples) are removed from tissue spectrum, k_avail and clonal statistics. Tissue spectrum uses all non-ctDNA tissue samples (primary -R plus lymph node -LN: kept primary R rows=155496, LN rows=646); k_avail and clonal sharing use only primary multi-region -R\\d+$ samples (clinical sample table: 100 patients, 323 primary R regions, 4 LN samples). Negative parsed counts (t_alt_count < 0 or t_ref_count < 0) are treated as anomalous rows and excluded via exclusions.negative_counts (TRACERx=11, LUAD=0, LUSC=0, cfdna_msk_2019=0); negative_count_rows_retained=0 and vaf_gt_1_rows_retained=0 after exclusion.",
+    "LUAD/LUSC patient universe comes from data_clinical_sample.txt unique PATIENT_ID (566 LUAD patients / 566 samples; 487 LUSC patients / 487 samples) using SAMPLE_ID->PATIENT_ID mapping; patients with zero QC-passed SNVs remain in k_avail with count 0. FILTER non-PASS kept rows were retained without exclusion (LUAD=19525, LUSC=5497).",
+    "mutation_spectrum_6 (fixed order C>A,C>T,T>C,T>G,C>G,T>A): C>A proportion = 0.370618 (>0.30); total filtered tissue SNPs n = 480554; per-study n_kept = nsclc_tracerx_2017=156142, luad_tcga_pan_can_atlas_2018=177738, lusc_tcga_pan_can_atlas_2018=146674; proportions sum = 1.000000000000000 (strictly within 1e-12 of 1).",
+    "mutation_spectrum_12 stores 12 directed ref>alt proportions, counts, mapping_to_6 and normalization; its proportions sum = 1.000000000000000 (within 1e-12 of 1); purine-reference (A/G) variants are reverse-complemented and summed into the 6 pyrimidine channels.",
+    "k_avail: n=1153 patients (by_study: nsclc_tracerx_2017=100, luad_tcga_pan_can_atlas_2018=566, lusc_tcga_pan_can_atlas_2018=487), median=245.0, q25=130.0, q75=411.0, IQR=281.0, min=0, max=3143, mean=337.47; histogram counts sum to n=1153; quantile method = linear interpolation at p*(n-1) (numpy default equivalent); zero-count patients included; TRACERx uses primary -R samples only and TCGA uses clinical sample PATIENT_ID mapping.",
+    "clonal_fraction defaults are read unchanged from pipeline.yaml simulator.clonality: clonal_prob=0.8, clonal_c=0.5, subclonal_range=[0.1, 0.35], pipeline source='tracerx_empirical_with_literature_fallback'; aligned source='pipeline_default_checked_against_TRACERx_multi_region_sharing_with_literature_fallback'. Empirical TRACERx checks (100 patients, 323 primary R regions): n_mutation_patient_pairs=64692, clonal=35741, subclonal=28951, pooled_clonal_share=0.5525, per-patient mean=0.5774, median=0.6146. Full-filter pooled clonal share 0.5525 is below the pipeline default 0.80, while top-16 high-mean-VAF variants give pooled=0.7556, per-patient median=0.8125 (top-32: pooled=0.7519/median=0.8438; top-50: pooled=0.7602/median=0.8500), approximately compatible with a customized 0.80 panel selection; pipeline defaults are kept unchanged pending D007 human review (no silent modification or fabricated 0.80).",
+    "chip_vaf source cfdna_msk_2019: cfDNA single-base SNP filter requires t_alt_count >= 5 and total depth >= 30 (negative counts excluded; no VAF >= 0.05 threshold); paired tumor sets use the same filter; cfdna_msk_2019 MAF has no WBC variant labels (Matched_Norm_Sample_Barcode points to _wbc only), so not_in_tumor is a CHIP-enrichment proxy, not a WBC gold standard. Main subset cfdna_msk_2019_cfdna_nsclc_not_in_tumor: n_obs=368, low_vaf_share(VAF<0.01)=0.858696, median=0.0024880461, min=0.00045837917, max=0.13629574, log10_vaf_mean=-2.514769, log10_vaf_sd=0.465246; distribution='log_uniform' from pipeline.yaml; params log_uniform_min=0.00045837917, log_uniform_max=0.13629574; bounds positive; all VAF values positive; by_subset n: cfdna_msk_2019_cfdna_nsclc_not_in_tumor=368, cfdna_msk_2019_cfdna_nsclc_all=594, cfdna_msk_2019_cfdna_all_cancers_not_in_tumor=1898, cfdna_msk_2019_cfdna_all_cancers_all=2427 (4) subsets; log-uniform vs log-normal log10 moment estimates documented in fit_note.",
+    "chip_gene_weights source msk_ch_2020: MAF has 2 leading '#' comment lines with header at line 3; input rows=11076, variant_type_counts={'DEL': 1305, 'DNP': 24, 'INS': 507, 'SNP': 9240}; t_alt_count and t_ref_count columns exist but are empty in all 11076 rows (non-empty counts: t_alt_count=0, t_ref_count=0); this cBioPortal extract has no VAF column. No 2% VAF filter was applied and the TP53 low-frequency VAF distribution cannot be verified from msk_ch_2020 (not fabricated); all single-base SNPs were retained (n_snp_mutations=9240). Carriers: 6409 SNP carriers and 7216 any-variant carriers of 24146 patients (prevalence 0.2654 and 0.2988); mutations_per_carrier_snp mean=1.4417, median=1.0; top5=DNMT3A=2330, TET2=495, PPM1D=348, TP53=256, CHEK2=201; top_15_share=0.496429 (weights denominator n_snp_mutations, sum of top-15 weights=top_15_share, remaining genes share=0.503571); TP53 SNP mutations=256, TP53 carriers=237; TP53/VAF note: no count/VAF columns, no 2% VAF filter, TP53 low-VAF cannot be verified and is not fabricated.",
+    "cfDNA input (ng): CFDNA_INPUT_NG is in nsclc_tracerx_2017 data_clinical_patient.txt (patient clinical table, not the sample table); n=96 numeric of n_total=100 patients, n_missing=4 NA/empty; min=0.21, max=362.0, median=32.75, mean=47.5617, q25=20.35, q75=51.2375, IQR=30.8875; quantiles p05=7.9, p10=10.535, p25=20.35, p50=32.75, p75=51.2375, p90=96.50999999999999, p95=143.39999999999998; right_skewed=True (mean>median), sample skewness G1=3.2356; pipeline default_input_ng=30 ng reference (right-skewed distribution).",
+    "Provenance and fallback: schema_version=1.0, generated_at=2026-12-17T06:02:49Z; sources[] lists 5 studies and 11 actually-read inventory files; all numeric values are finite (no NaN/Inf) and JSON was written with allow_nan=False; no fallback to built-in Plan A §3.3 priors was used (no fallback; all values computed from the five registered studies)."
+  ]
+}
